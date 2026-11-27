@@ -163,7 +163,34 @@ a.r-name:hover { color: var(--accent); }
 .pill { font-size: .7rem; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
 .pill.g { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
 .pill.tag { color: var(--accent); }
-.r-note { font-size: .74rem; color: var(--muted); }
+.r-desc { font-size: .78rem; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.sel .r-desc, .card.sel .r-desc, .row.sel > .acts { display: none; }
+.row, .card { cursor: pointer; }
+
+/* detail (shown for the selected item) */
+.detail { grid-column: 1 / -1; margin: 10px 0 4px 54px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; cursor: default; animation: pop .18s ease-out; display: flex; flex-direction: column; gap: 12px; }
+.card .detail { margin: 0; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.d-label { font-size: .68rem; letter-spacing: .12em; color: var(--faint); font-weight: 700; margin: 0 0 4px; }
+.d-desc { margin: 0; font-size: .9rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-desc.empty-desc { color: var(--faint); font-size: .84rem; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.d-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px 16px; margin: 0; }
+.d-info dt { font-size: .68rem; color: var(--faint); letter-spacing: .06em; }
+.d-info dd { margin: 0; font-size: .84rem; font-weight: 500; }
+.d-path { font-family: var(--font-mono); font-size: .76rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; user-select: all; color: var(--muted); }
+.d-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-actions .btn { height: 36px; font-size: .84rem; }
+
+/* hover popover for quick-access tiles */
+#peek { position: fixed; z-index: 20; width: 300px; max-width: calc(100vw - 32px); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 14px 16px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+#peek.show { opacity: 1; transform: none; }
+#peek .pk-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+#peek .pk-name { font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+#peek .pk-type { font-size: .72rem; color: var(--faint); }
+#peek .pk-desc { font-size: .84rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+#peek .pk-desc.none { color: var(--faint); }
+#peek .pk-path { font-family: var(--font-mono); font-size: .7rem; color: var(--faint); overflow-wrap: anywhere; }
 .r-stat { font-size: .7rem; color: var(--faint); font-family: var(--font-mono); }
 .acts { display: flex; gap: 4px; opacity: .0; transition: opacity .15s; }
 .row:hover .acts, .row.sel .acts, .row:focus-within .acts, .card:hover .acts, .card:focus-within .acts { opacity: 1; }
@@ -214,8 +241,10 @@ dialog form { display: flex; flex-direction: column; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: .78rem; font-weight: 500; color: var(--muted); }
 .field input, .field textarea { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .9rem; color: var(--ink); font-weight: 400; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); background: var(--surface); }
+.field textarea.plain { font-family: var(--font-body); font-size: .9rem; min-height: 84px; line-height: 1.7; }
 .field textarea { min-height: 110px; resize: vertical; font-family: var(--font-mono); font-size: .82rem; line-height: 1.7; }
 .field .mono { font-family: var(--font-mono); font-size: .82rem; }
+.field textarea.plain { font-family: var(--font-body); font-size: .9rem; min-height: 84px; line-height: 1.7; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hint { font-size: .74rem; color: var(--faint); margin: 0; line-height: 1.6; }
 .preview { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; max-height: 210px; overflow: auto; }
@@ -255,6 +284,7 @@ dialog form { display: flex; flex-direction: column; }
   .stat b { font-size: 1.2rem; }
   .row { grid-template-columns: 40px minmax(0, 1fr); }
   .row .acts { grid-column: 2; justify-content: flex-start; }
+  .detail { margin-left: 0; }
   .grid2 { grid-template-columns: 1fr; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 12px 12px; gap: 8px; }
   .tile { padding: 12px; }
@@ -306,7 +336,7 @@ dialog form { display: flex; flex-direction: column; }
         <div class="hero-search-row">
           <label class="searchbox">
             <svg class="lead" width="20" height="20"><use href="#i-search"/></svg>
-            <input type="search" id="search" placeholder="資料名・パス・タグ・メモで検索" aria-label="検索" autocomplete="off">
+            <input type="search" id="search" placeholder="資料名・パス・タグ・説明で検索" aria-label="検索" autocomplete="off">
             <span class="kbd-hint">/</span>
           </label>
           <button class="add-btn" id="btn-add" type="button"><svg width="18" height="18"><use href="#i-plus"/></svg>資料を追加</button>
@@ -362,7 +392,7 @@ dialog form { display: flex; flex-direction: column; }
     </section>
 
     <div class="foot">
-      <span><span><kbd>/</kbd> 検索</span><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>Enter</kbd> 開く</span><span><kbd>C</kbd> パスをコピー</span><span><kbd>N</kbd> 追加</span><span>ページに貼り付けでも追加できます</span></span>
+      <span><span><kbd>/</kbd> 検索</span><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>Enter</kbd> 開く</span><span><kbd>C</kbd> パスをコピー</span><span>クリックで説明を表示</span><span><kbd>N</kbd> 追加</span><span>ページに貼り付けでも追加できます</span></span>
       <span>データはこのブラウザに保存されます</span>
     </div>
   </main>
@@ -380,6 +410,9 @@ dialog form { display: flex; flex-direction: column; }
       </label>
       <p class="hint">エクスプローラーでファイルを選び <kbd>Shift</kbd>＋右クリック →「パスとしてコピー」したものをそのまま貼れます。<code>表示名 | パス</code> と書くと名前を指定できます。</p>
       <ul class="preview" id="a-preview"></ul>
+      <label class="field" id="a-desc-wrap" hidden>説明（任意・選んだときに表示されます）
+        <textarea id="a-desc" class="plain" placeholder="例: 見積を作るときはこれをコピーして使う"></textarea>
+      </label>
       <label class="field">グループ（任意）
         <input type="text" id="a-group" list="group-list" placeholder="例: 経理 / 営業 / 案件A">
       </label>
@@ -405,7 +438,7 @@ dialog form { display: flex; flex-direction: column; }
         <label class="field">グループ<input type="text" id="e-group" list="group-list" placeholder="例: 経理"></label>
       </div>
       <label class="field">タグ（スペース区切り）<input type="text" id="e-tags" placeholder="例: 月次 テンプレ"></label>
-      <label class="field">メモ<input type="text" id="e-note" placeholder="例: 毎月5日に更新"></label>
+      <label class="field">説明（選んだときに表示されます）<textarea id="e-note" class="plain" placeholder="例: 毎月5日に経理から更新される最新版。過去分は同じフォルダの「旧」にあります。"></textarea></label>
     </div>
     <div class="d-foot">
       <button class="btn danger" type="button" id="e-delete">削除</button>
@@ -417,6 +450,7 @@ dialog form { display: flex; flex-direction: column; }
 </dialog>
 <datalist id="group-list"></datalist>
 
+<div id="peek" aria-hidden="true"></div>
 <div id="toast" role="status"><span class="tick"><svg width="14" height="14"><use href="#i-check"/></svg></span><span class="msg"></span></div>
 
 <script>
@@ -511,7 +545,7 @@ dialog form { display: flex; flex-direction: column; }
     return { name: "", target: clean(line) };
   }
   const keyOf = (t) => clean(t).toLowerCase();
-  function addMany(lines, groupName) {
+  function addMany(lines, groupName, desc) {
     const known = new Set(items.map((i) => keyOf(i.target)));
     let added = 0, dup = 0;
     for (const line of lines) {
@@ -520,7 +554,7 @@ dialog form { display: flex; flex-direction: column; }
       if (!target) continue;
       if (known.has(keyOf(target))) { dup++; continue; }
       known.add(keyOf(target));
-      const it = makeItem(target, { group: (groupName || "").trim() });
+      const it = makeItem(target, { group: (groupName || "").trim(), note: desc || "" });
       if (name) it.name = name;
       items.push(it); added++;
     }
@@ -577,11 +611,35 @@ dialog form { display: flex; flex-direction: column; }
     return [
       it.group && filter.startsWith("__") ? `<span class="pill g">${esc(it.group)}</span>` : "",
       ...(it.tags || []).map((t) => `<span class="pill tag">#${esc(t)}</span>`),
-      it.note ? `<span class="r-note">${esc(it.note)}</span>` : "",
       it.opens ? `<span class="r-stat">${it.opens}回 · ${ago(it.lastOpened)}</span>` : ""
     ].join("");
   }
   const starBtn = (it) => `<button class="star" type="button" data-fav="${it.id}" aria-pressed="${!!it.fav}" title="お気に入り" aria-label="お気に入り">${icon("i-star", 16)}</button>`;
+
+  function fmtDate(t) { return t ? new Date(t).toLocaleDateString("ja-JP", { year: "numeric", month: "short", day: "numeric" }) : "—"; }
+  function detailHtml(it, p) {
+    const t = typeOf(p);
+    const desc = it.note
+      ? `<p class="d-desc">${esc(it.note)}</p>`
+      : `<p class="d-desc empty-desc">説明はまだありません。<button type="button" class="linkish" data-edit="${it.id}">説明を書く</button></p>`;
+    return `<div class="detail" data-detail>
+      <div><p class="d-label">説明</p>${desc}</div>
+      <dl class="d-info">
+        <div><dt>種類</dt><dd>${esc(t.label)}</dd></div>
+        <div><dt>グループ</dt><dd>${esc(it.group || "未分類")}</dd></div>
+        <div><dt>開いた回数</dt><dd>${it.opens || 0} 回</dd></div>
+        <div><dt>最後に開いた</dt><dd>${it.lastOpened ? ago(it.lastOpened) : "—"}</dd></div>
+        <div><dt>登録日</dt><dd>${fmtDate(it.created)}</dd></div>
+      </dl>
+      <div class="d-path">${esc(it.target)}</div>
+      <div class="d-actions">
+        <a class="btn" style="text-decoration:none" ${linkAttrs(it, p)}>開く</a>
+        <button class="btn ghost" type="button" data-copy="${it.id}">${icon("i-copy")}パスをコピー</button>
+        ${p.kind === "file" && !p.isDir ? `<a class="btn ghost" style="text-decoration:none" href="${esc(p.href.replace(/\/[^/]*$/, "/"))}" target="_blank" rel="noopener" data-folder="${it.id}">${icon("i-folder")}保存先フォルダ</a>` : ""}
+        <button class="btn ghost" type="button" data-edit="${it.id}">${icon("i-edit")}編集</button>
+      </div>
+    </div>`;
+  }
 
   let shown = [];
   function render() {
@@ -610,7 +668,7 @@ dialog form { display: flex; flex-direction: column; }
     if (showTiles) {
       $("tiles").innerHTML = favs.slice().sort((a, b) => b.opens - a.opens).slice(0, 8).map((it) => {
         const p = parse(it.target);
-        return `<a class="tile" ${linkAttrs(it, p)} title="${esc(it.target)}">${ficon(p, "lg")}<div style="min-width:0"><div class="t-name">${esc(it.name || p.base)}</div><div class="t-sub">${esc(it.group || typeOf(p).label)}</div></div></a>`;
+        return `<a class="tile" ${linkAttrs(it, p)} data-peek="${it.id}">${ficon(p, "lg")}<div style="min-width:0"><div class="t-name">${esc(it.name || p.base)}</div><div class="t-sub">${esc(it.group || typeOf(p).label)}</div></div></a>`;
       }).join("");
     }
 
@@ -637,8 +695,9 @@ dialog form { display: flex; flex-direction: column; }
           <div class="c-top">${ficon(p, "lg")}${starBtn(it)}</div>
           <div class="r-main"><a class="r-name" ${linkAttrs(it, p)}>${esc(it.name || p.base)}</a>
           <div class="r-path" title="${esc(it.target)}">${esc(it.target)}</div>
+          ${it.note ? `<div class="r-desc">${esc(it.note.split(/\r?\n/)[0])}</div>` : ""}
           <div class="r-meta">${metaHtml(it)}</div></div>
-          ${actions(it, p)}</li>`;
+          ${idx === sel ? detailHtml(it, p) : actions(it, p)}</li>`;
       }).join("") + `</ul>`;
     } else {
       list.innerHTML = `<ul class="items">` + shown.map((it, idx) => {
@@ -649,9 +708,10 @@ dialog form { display: flex; flex-direction: column; }
           <div class="r-main">
             <div class="r-top"><a class="r-name" ${linkAttrs(it, p)}>${esc(it.name || p.base)}</a>${starBtn(it)}</div>
             <div class="r-path" title="${esc(it.target)}">${esc(it.target)}</div>
+            ${it.note ? `<div class="r-desc">${esc(it.note.split(/\r?\n/)[0])}</div>` : ""}
             ${meta ? `<div class="r-meta">${meta}</div>` : ""}
           </div>
-          ${actions(it, p)}</li>`;
+          ${actions(it, p)}${idx === sel ? detailHtml(it, p) : ""}</li>`;
       }).join("") + `</ul>`;
     }
   }
@@ -702,9 +762,11 @@ dialog form { display: flex; flex-direction: column; }
         ${dup ? `<span class="dup">登録済み</span>` : p.kind === "unknown" ? `<span class="dup">形式不明</span>` : `<span class="ok">${esc(typeOf(p).label)}</span>`}</li>`;
     }).join("");
     $("a-ok").textContent = fresh > 1 ? `${fresh} 件を追加する` : "追加する";
+    $("a-desc-wrap").hidden = lines.length !== 1;
   }
   function openAdd(prefill) {
     $("a-text").value = prefill || "";
+    $("a-desc").value = "";
     $("a-group").value = filter.startsWith("g:") ? filter.slice(2) : "";
     renderPreview();
     $("add").showModal();
@@ -713,7 +775,16 @@ dialog form { display: flex; flex-direction: column; }
   $("a-text").addEventListener("input", renderPreview);
   $("a-text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("add").close("ok"); } });
   $("add").addEventListener("close", function () {
-    if (this.returnValue === "ok" && $("a-text").value.trim()) addMany($("a-text").value.split(/\r?\n/), $("a-group").value);
+    if (this.returnValue !== "ok" || !$("a-text").value.trim()) return;
+    const lines = $("a-text").value.split(/\r?\n/);
+    const desc = $("a-desc-wrap").hidden ? "" : $("a-desc").value.trim();
+    const before = items.length;
+    if (addMany(lines, $("a-group").value, desc) === 1) {
+      // Show the new item's detail right away.
+      const id = items[before].id;
+      sel = shown.findIndex((i) => i.id === id);
+      render();
+    }
   });
 
   function openEdit(it) {
@@ -747,7 +818,15 @@ dialog form { display: flex; flex-direction: column; }
   $("btn-bulk").addEventListener("click", () => openAdd());
   document.querySelector(".main").addEventListener("click", function (e) {
     const t = e.target.closest("[data-fav],[data-copy],[data-edit],[data-open],[data-folder],[data-act]");
-    if (!t) return;
+    if (!t) {
+      // Clicking empty space on a row/card selects it and shows its description (click again to close).
+      const li = e.target.closest("li[data-id]");
+      if (!li || e.target.closest("[data-detail]")) return;
+      const idx = shown.findIndex((i) => i.id === li.dataset.id);
+      sel = idx === sel ? -1 : idx;
+      render();
+      return;
+    }
     if (t.dataset.act === "add") return openAdd();
     if (t.dataset.act === "sample") return addSamples();
     if (t.dataset.fav) { const it = byId(t.dataset.fav); it.fav = !it.fav; save(); render(); toast(it.fav ? "お気に入りに追加しました" : "お気に入りから外しました"); return; }
@@ -795,6 +874,8 @@ dialog form { display: flex; flex-direction: column; }
       e.preventDefault(); copyItem(shown[sel]);
     } else if (e.key === "Escape" && ae === $("search")) {
       $("search").value = ""; sel = -1; render(); $("search").blur();
+    } else if (e.key === "Escape" && sel >= 0) {
+      sel = -1; render();
     }
   });
   // Paste a path anywhere on the page (outside inputs) → add dialog, prefilled.
@@ -812,6 +893,36 @@ dialog form { display: flex; flex-direction: column; }
     if (uri) { openAdd(uri.trim()); return; }
     if (dt.files && dt.files.length) toast("ファイルの場所はブラウザから取得できません。Shift＋右クリック →「パスとしてコピー」して貼り付けてください");
   });
+
+  // Quick-access tiles: hover (or keyboard focus) shows a small card with the description.
+  let peekT;
+  function showPeek(tile) {
+    const it = byId(tile.dataset.peek); if (!it) return;
+    const p = parse(it.target), pk = $("peek");
+    pk.innerHTML = `<div class="pk-head">${ficon(p)}<div style="min-width:0"><div class="pk-name">${esc(it.name || p.base)}</div><div class="pk-type">${esc(typeOf(p).label)}${it.group ? " · " + esc(it.group) : ""}</div></div></div>
+      <p class="pk-desc${it.note ? "" : " none"}">${it.note ? esc(it.note) : "説明はまだありません"}</p>
+      <div class="pk-path">${esc(it.target)}</div>`;
+    const r = tile.getBoundingClientRect();
+    const w = Math.min(300, window.innerWidth - 32);
+    pk.style.left = Math.max(16, Math.min(r.left, window.innerWidth - w - 16)) + "px";
+    pk.style.top = "0px";
+    pk.classList.add("show");
+    const h = pk.offsetHeight;
+    pk.style.top = (r.bottom + 8 + h < window.innerHeight ? r.bottom + 8 : Math.max(8, r.top - h - 8)) + "px";
+  }
+  function hidePeek() { clearTimeout(peekT); $("peek").classList.remove("show"); }
+  $("tiles").addEventListener("mouseover", (e) => {
+    const t = e.target.closest("[data-peek]"); if (!t) return;
+    clearTimeout(peekT); peekT = setTimeout(() => showPeek(t), 250);
+  });
+  $("tiles").addEventListener("mouseout", (e) => {
+    const from = e.target.closest("[data-peek]");
+    const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-peek]") : null;
+    if (from !== to) hidePeek();
+  });
+  $("tiles").addEventListener("focusin", (e) => { const t = e.target.closest("[data-peek]"); if (t) showPeek(t); });
+  $("tiles").addEventListener("focusout", hidePeek);
+  window.addEventListener("scroll", hidePeek, { passive: true });
 
   // ---------- import / export ----------
   $("btn-export").addEventListener("click", function () {
@@ -849,14 +960,14 @@ dialog form { display: flex; flex-direction: column; }
 
   function addSamples() {
     const s = [
-      ["見積書テンプレート", "C:\\Users\\you\\Documents\\テンプレート\\見積書.xlsx", "テンプレ", ["見積"], true, 12],
-      ["月次報告 2026-11", "\\\\fileserver\\共有\\経営企画\\月次報告\\2026-11.pptx", "経営企画", ["月次"], true, 7],
-      ["就業規則", "C:\\Users\\you\\Documents\\社内規程\\就業規則.pdf", "社内規程", [], false, 2],
-      ["案件フォルダ", "\\\\fileserver\\共有\\案件\\", "案件", [], true, 9],
-      ["提案書ひな形", "C:\\Users\\you\\Documents\\テンプレート\\提案書.docx", "テンプレ", ["提案"], false, 4],
-      ["社内ポータル", "https://example.com/portal", "", [], true, 15]
+      ["見積書テンプレート", "C:\\Users\\you\\Documents\\テンプレート\\見積書.xlsx", "テンプレ", ["見積"], true, 12, "見積を作るときの最新ひな形。\nコピーしてから使い、元ファイルは上書きしないこと。"],
+      ["月次報告 2026-11", "\\\\fileserver\\共有\\経営企画\\月次報告\\2026-11.pptx", "経営企画", ["月次"], true, 7, "経営会議向けの月次報告。毎月5営業日目までに更新。"],
+      ["就業規則", "C:\\Users\\you\\Documents\\社内規程\\就業規則.pdf", "社内規程", [], false, 2, "2026年4月改定版。休暇・勤怠の確認はここ。"],
+      ["案件フォルダ", "\\\\fileserver\\共有\\案件\\", "案件", [], true, 9, "進行中案件の共有フォルダ。案件ごとにサブフォルダあり。"],
+      ["提案書ひな形", "C:\\Users\\you\\Documents\\テンプレート\\提案書.docx", "テンプレ", ["提案"], false, 4, ""],
+      ["社内ポータル", "https://example.com/portal", "", [], true, 15, "申請・お知らせ・各種マニュアルの入口。"]
     ];
-    s.forEach(([name, target, group, tags, fav, opens], i) => items.push(makeItem(target, { name, group, tags, fav, opens, lastOpened: Date.now() - i * 5400e3 })));
+    s.forEach(([name, target, group, tags, fav, opens, note], i) => items.push(makeItem(target, { name, group, tags, fav, opens, note, lastOpened: Date.now() - i * 5400e3 })));
     save(); render(); toast("サンプルを入れました。不要になったら編集から削除できます");
   }
 
