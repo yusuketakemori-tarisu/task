@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d91">
 <title>資料ハブ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<!-- 外部への通信はしません（フォントもPCに入っているものを使用）。オフラインでもそのまま動きます。 -->
 <style>
 /* Layout: blue gradient hero with a command-style search; below, a group sidebar beside the content (quick-access tiles, then the list/card view) */
 :root {
@@ -32,9 +30,10 @@
   --shadow: 0 1px 2px rgb(14 26 46 / .05), 0 4px 16px rgb(14 26 46 / .06);
   --shadow-lg: 0 12px 40px rgb(7 31 77 / .18);
   --hero: linear-gradient(135deg, #071f4d 0%, #0b3d91 45%, #1e63d6 100%);
-  --font-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
-  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  /* PC に標準で入っているフォントだけを使う（Windows: 游ゴシック/メイリオ、Mac: ヒラギノ） */
+  --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-mono: Consolas, "SF Mono", Menlo, "Cascadia Mono", ui-monospace, "BIZ UDGothic", "MS Gothic", monospace;
   /* file types */
   --t-pdf: #e0464e; --t-xls: #1f9d5a; --t-doc: #2f6fe4; --t-ppt: #e5732b; --t-web: #0ea5c6; --t-dir: #d99a1b; --t-app: #7a5af0; --t-etc: #6b7c95;
   color-scheme: light;
@@ -257,6 +256,11 @@ dialog form { display: flex; flex-direction: column; }
 .preview .dup { font-size: .7rem; color: var(--danger); }
 .preview .ok { font-size: .7rem; color: var(--t-xls); }
 
+.choice { display: flex; flex-direction: column; gap: 4px; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--ink); }
+.choice:hover { border-color: var(--accent); background: var(--blue-50); }
+.choice b { color: var(--accent); }
+.choice span { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
 #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); background: var(--blue-900); color: #fff; padding: 10px 18px 10px 14px; border-radius: 12px; font-size: .84rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); box-shadow: var(--shadow-lg); display: flex; gap: 10px; align-items: center; z-index: 10; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #toast .tick { width: 22px; height: 22px; border-radius: 50%; background: var(--blue-500); display: grid; place-items: center; flex-shrink: 0; }
@@ -324,6 +328,7 @@ dialog form { display: flex; flex-direction: column; }
         <div><h1>資料ハブ</h1><p>DOCUMENT HUB</p></div>
       </div>
       <div class="top-actions">
+        <a class="glass-btn" href="manual.html" target="_blank" rel="noopener" title="使い方・仕様書" style="text-decoration:none"><svg width="16" height="16"><use href="#i-info"/></svg><span>使い方</span></a>
         <button class="glass-btn" id="btn-bulk" type="button" title="まとめて追加"><svg width="16" height="16"><use href="#i-stack"/></svg><span>まとめて追加</span></button>
         <button class="glass-btn" id="btn-export" type="button" title="書き出し（バックアップ）"><svg width="16" height="16"><use href="#i-down"/></svg><span>書き出し</span></button>
         <button class="glass-btn" id="btn-import" type="button" title="読み込み"><svg width="16" height="16"><use href="#i-up"/></svg><span>読み込み</span></button>
@@ -408,7 +413,7 @@ dialog form { display: flex; flex-direction: column; }
       <label class="field">パス／URL
         <textarea id="a-text" placeholder="C:\資料\2026年度\予算.xlsx&#10;週報テンプレ | \\fileserver\共有\テンプレ\週報.docx&#10;https://example.com/wiki"></textarea>
       </label>
-      <p class="hint">エクスプローラーでファイルを選び <kbd>Shift</kbd>＋右クリック →「パスとしてコピー」したものをそのまま貼れます。<code>表示名 | パス</code> と書くと名前を指定できます。</p>
+      <p class="hint">Windows はファイルを右クリック →「パスのコピー」（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>）、Mac は <kbd>Option</kbd> を押しながら右クリック →「パス名をコピー」で取ったものをそのまま貼れます。<code>表示名 | パス</code> と書くと名前を指定できます。</p>
       <ul class="preview" id="a-preview"></ul>
       <label class="field" id="a-desc-wrap" hidden>説明（任意・選んだときに表示されます）
         <textarea id="a-desc" class="plain" placeholder="例: 見積を作るときはこれをコピーして使う"></textarea>
@@ -450,9 +455,31 @@ dialog form { display: flex; flex-direction: column; }
 </dialog>
 <datalist id="group-list"></datalist>
 
+<dialog id="export">
+  <form method="dialog">
+    <div class="d-head">
+      <div class="ficon"><svg width="20" height="20"><use href="#i-down"/></svg></div>
+      <div><h2>書き出し</h2><p>用途に合わせて選んでください。</p></div>
+    </div>
+    <div class="d-body">
+      <button class="choice" value="json">
+        <b>バックアップ用（.json）</b>
+        <span>開いた回数なども含めて丸ごと保存します。「読み込み」で元に戻せます。PC の移行にも使えます。</span>
+      </button>
+      <button class="choice" value="preset">
+        <b>配布用（hub-data.js）</b>
+        <span>他の人に配るためのファイルです。資料ハブのフォルダにある hub-data.js と差し替えて zip にすると、開いた人の画面に同じ資料が自動で登録されます。</span>
+      </button>
+    </div>
+    <div class="d-foot"><span class="spacer"></span><button class="btn ghost" value="cancel">キャンセル</button></div>
+  </form>
+</dialog>
+
 <div id="peek" aria-hidden="true"></div>
 <div id="toast" role="status"><span class="tick"><svg width="14" height="14"><use href="#i-check"/></svg></span><span class="msg"></span></div>
 
+<!-- 配布用データ（同じフォルダの hub-data.js）。無くても動きます。 -->
+<script src="hub-data.js"></script>
 <script>
 (function () {
   "use strict";
@@ -475,7 +502,7 @@ dialog form { display: flex; flex-direction: column; }
   // ---------- path parsing ----------
   function clean(raw) {
     let s = String(raw || "").trim();
-    if (/^".*"$/.test(s) || /^'.*'$/.test(s)) s = s.slice(1, -1).trim(); // 「パスとしてコピー」は "" 付き
+    if (/^".*"$/.test(s) || /^'.*'$/.test(s)) s = s.slice(1, -1).trim(); // Windows の「パスのコピー」は "" 付き
     return s;
   }
   const encSegs = (segs) => segs.map((p) => encodeURIComponent(p)).join("/");
@@ -891,7 +918,7 @@ dialog form { display: flex; flex-direction: column; }
     const dt = e.dataTransfer;
     const uri = dt.getData("text/uri-list") || dt.getData("text/plain");
     if (uri) { openAdd(uri.trim()); return; }
-    if (dt.files && dt.files.length) toast("ファイルの場所はブラウザから取得できません。Shift＋右クリック →「パスとしてコピー」して貼り付けてください");
+    if (dt.files && dt.files.length) toast("ファイルの場所はブラウザから取得できません。右クリック →「パスのコピー」で取得して貼り付けてください");
   });
 
   // Quick-access tiles: hover (or keyboard focus) shows a small card with the description.
@@ -925,14 +952,39 @@ dialog form { display: flex; flex-direction: column; }
   window.addEventListener("scroll", hidePeek, { passive: true });
 
   // ---------- import / export ----------
-  $("btn-export").addEventListener("click", function () {
-    const blob = new Blob([JSON.stringify({ app: "shiryo-hub", version: 1, exported: new Date().toISOString(), items }, null, 2)], { type: "application/json" });
+  function download(text, filename, type) {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "shiryo-hub-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast(`${items.length} 件を書き出しました`);
+  }
+  function stamp() {
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  }
+  $("btn-export").addEventListener("click", () => $("export").showModal());
+  $("export").addEventListener("close", function () {
+    if (this.returnValue === "json") {
+      download(JSON.stringify({ app: "shiryo-hub", version: 1, exported: new Date().toISOString(), items }, null, 2),
+        "shiryo-hub-" + stamp().slice(0, 10) + ".json", "application/json");
+      toast(`${items.length} 件をバックアップしました`);
+    } else if (this.returnValue === "preset") {
+      const list = items.map((i) => ({ name: i.name, target: i.target, group: i.group || "", tags: i.tags || [], note: i.note || "", fav: !!i.fav }));
+      const body = list.map((i) => "    " + JSON.stringify(i)).join(",\n");
+      const text = `// 資料ハブ 配布用データ（${stamp()} に書き出し）
+// このファイルを資料ハブのフォルダの hub-data.js と差し替えて配布してください。
+// 内容を変えて配り直すときは version を変えてください（変えないと追加分が反映されません）。
+window.HUB_PRESET = {
+  version: ${JSON.stringify(stamp())},
+  items: [
+${body}
+  ]
+};
+`;
+      download("\ufeff" + text, "hub-data.js", "text/javascript");
+      toast(`${list.length} 件を配布用に書き出しました（hub-data.js）`);
+    }
   });
   $("btn-import").addEventListener("click", () => $("import-file").click());
   $("import-file").addEventListener("change", async function () {
@@ -970,6 +1022,28 @@ dialog form { display: flex; flex-direction: column; }
     s.forEach(([name, target, group, tags, fav, opens, note], i) => items.push(makeItem(target, { name, group, tags, fav, opens, note, lastOpened: Date.now() - i * 5400e3 })));
     save(); render(); toast("サンプルを入れました。不要になったら編集から削除できます");
   }
+
+  // 配布用データ（hub-data.js）の取り込み。version が変わったときだけ、未登録のものを追加する。
+  (function applyPreset() {
+    const P = window.HUB_PRESET;
+    if (!P || !Array.isArray(P.items) || !P.items.length) return;
+    const ver = String(P.version || "1");
+    if (pref("preset") === ver) return;
+    const known = new Set(items.map((i) => keyOf(i.target)));
+    let n = 0;
+    for (const r of P.items) {
+      if (!r || !r.target || known.has(keyOf(r.target))) continue;
+      known.add(keyOf(r.target));
+      const it = makeItem(r.target, {
+        group: String(r.group || ""), note: String(r.note || ""),
+        tags: Array.isArray(r.tags) ? r.tags.map(String) : [], fav: !!r.fav
+      });
+      if (r.name) it.name = String(r.name);
+      items.push(it); n++;
+    }
+    pref("preset", ver);
+    if (n) { save(); setTimeout(() => toast(`配布データから ${n} 件の資料を登録しました`), 300); }
+  })();
 
   if (location.protocol !== "file:") $("web-notice").hidden = false;
   render();

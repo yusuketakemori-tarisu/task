@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資料ハブ 使い方・仕様書</title>
+<style>
+/* Layout: blue title band, sticky table of contents on the left, numbered sections on the right; prints as a plain document */
+:root {
+  --bg: #f2f6fc; --surface: #fff; --surface-2: #f7f9fd; --ink: #0e1a2e; --muted: #5a6b85; --faint: #8a99b0; --line: #e1e8f3;
+  --accent: #1e63d6; --accent-soft: #e3edfd; --navy: #0b3d91;
+  --ok: #1f9d5a; --warn-bg: #fff6e5; --warn-ink: #7a4b00; --ng: #d1343b;
+  --hero: linear-gradient(135deg, #071f4d 0%, #0b3d91 45%, #1e63d6 100%);
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --mono: Consolas, "SF Mono", Menlo, ui-monospace, "BIZ UDGothic", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #6f82a3; --line: #1c2c48;
+    --accent: #5b9bff; --accent-soft: #15305e; --ok: #4fd18b; --warn-bg: #3a2c12; --warn-ink: #f3d08b; --ng: #ff7a80;
+    --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #6f82a3; --line: #1c2c48;
+  --accent: #5b9bff; --accent-soft: #15305e; --ok: #4fd18b; --warn-bg: #3a2c12; --warn-ink: #f3d08b; --ng: #ff7a80;
+  --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.85; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.hero { background: var(--hero); color: #fff; padding: 40px 0 72px; }
+.hero small { letter-spacing: .14em; font-size: .72rem; opacity: .75; }
+.hero h1 { margin: 4px 0 8px; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: .03em; line-height: 1.3; }
+.hero p { margin: 0; opacity: .85; max-width: 640px; }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-top: -40px; padding-bottom: 80px; }
+nav.toc { position: sticky; top: 16px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; box-shadow: 0 4px 16px rgb(14 26 46 / .06); }
+nav.toc b { display: block; font-size: .7rem; letter-spacing: .12em; color: var(--faint); margin: 0 10px 6px; }
+nav.toc a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: .86rem; line-height: 1.5; }
+nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgb(14 26 46 / .05); scroll-margin-top: 16px; }
+h2 { margin: 0 0 14px; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; line-height: 1.4; }
+h2 .no { font-family: var(--mono); font-size: .8rem; color: #fff; background: var(--accent); border-radius: 8px; padding: 2px 8px; }
+h3 { font-size: 1rem; margin: 22px 0 8px; color: var(--accent); }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 10px; padding-left: 1.4em; }
+li { margin: 3px 0; }
+code, kbd { font-family: var(--mono); font-size: .86em; }
+code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; background: var(--surface); }
+pre { background: #0b1528; color: #dbe6fb; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.7; margin: 0 0 12px; }
+.steps { list-style: none; padding: 0; counter-reset: s; display: flex; flex-direction: column; gap: 10px; }
+.steps > li { counter-increment: s; position: relative; padding: 12px 14px 12px 56px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; margin: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-family: var(--mono); font-size: .9rem; }
+.steps b { display: block; }
+.note { background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; margin: 10px 0; font-size: .9rem; }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 12px 16px; margin: 10px 0; font-size: .9rem; }
+.note > :last-child, .warn > :last-child { margin-bottom: 0; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--surface-2); border-top: 0; font-size: .78rem; color: var(--muted); white-space: nowrap; }
+td.ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
+td.ng { color: var(--ng); font-weight: 700; white-space: nowrap; }
+td.mid { color: var(--warn-ink); font-weight: 700; white-space: nowrap; }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.file { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.file code { background: none; border: 0; padding: 0; font-weight: 700; color: var(--accent); font-size: .92rem; }
+.file p { margin: 4px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.faq dt { font-weight: 700; margin-top: 14px; }
+.faq dt::before { content: "Q. "; color: var(--accent); }
+.faq dd { margin: 4px 0 0; padding-left: 1.6em; color: var(--muted); }
+.faq dd::before { content: "A. "; margin-left: -1.6em; color: var(--accent); font-weight: 700; }
+footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bottom: 32px; }
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; display: flex; flex-wrap: wrap; gap: 2px; }
+  nav.toc b { width: 100%; }
+  section { padding: 20px 18px; }
+}
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .hero { background: none; color: #000; padding: 0 0 12px; border-bottom: 2px solid #1e63d6; }
+  .layout { display: block; margin: 0; }
+  nav.toc { display: none; }
+  section { box-shadow: none; border: 0; border-radius: 0; padding: 12px 0; break-inside: avoid-page; }
+  pre { background: #f3f6fb; color: #000; border: 1px solid #ccd; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <small>DOCUMENT HUB ― MANUAL</small>
+    <h1>資料ハブ 使い方・仕様書</h1>
+    <p>よく使うファイル・フォルダ・URL を1か所にまとめ、ワンクリックで開いたりパスをコピーしたりするためのツールです。インストール不要、インターネット接続も不要で、どのパソコンでも動きます。</p>
+  </div>
+</header>
+
+<div class="container layout">
+  <nav class="toc" aria-label="目次">
+    <b>目次</b>
+    <a href="#start">1. はじめかた</a>
+    <a href="#env">2. 動作環境</a>
+    <a href="#files">3. ファイル構成</a>
+    <a href="#use">4. 基本の使い方</a>
+    <a href="#path">5. パスの取り方</a>
+    <a href="#data">6. データの保存とバックアップ</a>
+    <a href="#share">7. チームに配る</a>
+    <a href="#limits">8. 制限事項・注意</a>
+    <a href="#faq">9. 困ったときは</a>
+    <a href="#spec">10. 技術仕様</a>
+  </nav>
+
+  <main>
+    <section id="start">
+      <h2><span class="no">1</span>はじめかた（3分）</h2>
+      <ol class="steps">
+        <li><b>zip を展開する</b>zip ファイルを右クリック →「すべて展開」を選びます（Mac はダブルクリック）。
+          <div class="warn">zip を開いた画面から直接 hub.html をダブルクリックすると、一時フォルダで開かれてデータが残らないことがあります。<strong>必ず展開してから</strong>使ってください。</div></li>
+        <li><b>フォルダを置き場所に移す</b>展開してできた <code>shiryo-hub</code> フォルダを、ドキュメントなど消えない場所に置きます。ダウンロードフォルダのままだと、整理したときに消してしまいがちです。</li>
+        <li><b>hub.html をダブルクリック</b>いつも使っているブラウザで資料ハブが開きます。<strong>Microsoft Edge か Google Chrome を推奨</strong>します（<a href="#env">動作環境</a>）。</li>
+        <li><b>すぐ開けるようにしておく（おすすめ）</b>開いた画面をブラウザの<strong>お気に入り（ブックマーク）</strong>に登録するか、ホームページに設定しておくと、次から1クリックで開けます。
+          <br>Windows なら hub.html を右クリック →「送る」→「デスクトップ（ショートカットを作成）」で、デスクトップから開くこともできます。</li>
+        <li><b>資料を登録する</b>「資料を追加」を押して、ファイルのパスや URL を貼り付けます（パスの取り方は<a href="#path">5章</a>）。何行かまとめて貼れば一度に登録できます。</li>
+      </ol>
+      <div class="note">特別な設定は要りません。サーバーの用意や、管理者権限が必要なインストールもありません。</div>
+    </section>
+
+    <section id="env">
+      <h2><span class="no">2</span>動作環境</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ブラウザ</th><th>対応</th><th>補足</th></tr></thead>
+        <tbody>
+          <tr><td>Microsoft Edge（Windows / Mac）</td><td class="ok">推奨</td><td>すべての機能が使えます。</td></tr>
+          <tr><td>Google Chrome（Windows / Mac）</td><td class="ok">推奨</td><td>すべての機能が使えます。</td></tr>
+          <tr><td>Firefox</td><td class="mid">利用可</td><td>使えますが、hub.html のフォルダを移動すると登録データが引き継がれないことがあります（移動前に<a href="#data">書き出し</a>を）。</td></tr>
+          <tr><td>Safari（Mac）</td><td class="mid">一部制限</td><td>セキュリティ設定によりローカルファイルのリンクが開かない場合があります。その場合も「パスをコピー」は使えます。</td></tr>
+          <tr><td>Internet Explorer</td><td class="ng">非対応</td><td>サポートが終了しているため動きません。</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>OS：</strong>Windows 10 / 11、macOS。ブラウザが上記を満たしていれば、ほかの OS でも動きます。</li>
+        <li><strong>インターネット：</strong>不要です。外部との通信は一切しません（社外秘のパスを登録しても外に送られません）。</li>
+        <li><strong>スマートフォン：</strong>画面は表示できますが、PC 上のファイルは開けません。URL の登録・閲覧用としてなら使えます。</li>
+      </ul>
+    </section>
+
+    <section id="files">
+      <h2><span class="no">3</span>ファイル構成</h2>
+      <div class="files">
+        <div class="file"><code>hub.html</code><p>資料ハブ本体。これをダブルクリックして使います。</p></div>
+        <div class="file"><code>hub-data.js</code><p>チームに資料リストを配るためのデータ。個人で使うだけなら触らなくてOK（<a href="#share">7章</a>）。</p></div>
+        <div class="file"><code>manual.html</code><p>この説明書です。資料ハブ画面右上の「使い方」からも開けます。</p></div>
+        <div class="file"><code>README.txt</code><p>はじめにお読みください（手順の要約）。</p></div>
+      </div>
+      <p>4つのファイルは<strong>同じフォルダに入れたまま</strong>使ってください。hub-data.js が無くても動きますが、manual.html が無いと「使い方」ボタンが開けなくなります。</p>
+    </section>
+
+    <section id="use">
+      <h2><span class="no">4</span>基本の使い方</h2>
+      <h3>資料を登録する</h3>
+      <ul>
+        <li>「資料を追加」を押すか、画面のどこかで <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac は <kbd>⌘</kbd>+<kbd>V</kbd>）でパスを貼り付けると、登録画面が開きます。</li>
+        <li>貼り付けた内容から種類（Excel・PDF・フォルダ・Web など）を自動で判定し、登録前に一覧で確認できます。<strong>登録済みのものは自動でスキップ</strong>されます。</li>
+        <li>複数行を貼るとまとめて登録できます。<code>表示名 | パス</code> と書くと表示名を指定できます。</li>
+        <li>1件だけ登録するときは「説明」も一緒に書けます。グループを入れておくと、左のメニューで絞り込めます。</li>
+      </ul>
+      <h3>資料を開く・使う</h3>
+      <ul>
+        <li><strong>資料名をクリック</strong>するとファイル（または URL）を開きます。</li>
+        <li><strong>行の空いているところをクリック</strong>すると、説明・種類・開いた回数などの<strong>詳細</strong>が開きます。もう一度クリックか <kbd>Esc</kbd> で閉じます。</li>
+        <li>行にマウスを乗せると出るボタン：<strong>コピー</strong>（パスをクリップボードへ）／<strong>フォルダ</strong>（その資料が入っているフォルダを開く）／<strong>編集</strong>。</li>
+        <li>★ を押すと<strong>お気に入り</strong>になり、上部の「クイックアクセス」にタイルで並びます。タイルにマウスを乗せると説明が出ます。</li>
+        <li>右上の切り替えで<strong>リスト表示／カード表示</strong>、並び順（よく開く順・最近開いた順・名前順・追加が新しい順）を変えられます。</li>
+      </ul>
+      <h3>説明・グループ・タグを付ける</h3>
+      <p>各資料の「編集」から、表示名・グループ・タグ（スペース区切り）・説明（複数行OK）を変更できます。資料の削除もここから行います。</p>
+      <h3>キーボード操作</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>キー</th><th>動作</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>/</kbd></td><td>検索欄にカーソルを移す（名前・パス・タグ・説明で検索）</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>資料を選ぶ（選んだ資料の詳細が開く）</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>選んでいる資料を開く</td></tr>
+          <tr><td><kbd>C</kbd></td><td>選んでいる資料のパスをコピー</td></tr>
+          <tr><td><kbd>N</kbd></td><td>資料を追加</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>検索をクリア／詳細を閉じる</td></tr>
+        </tbody>
+      </table></div>
+      <p>よく使う流れ：<kbd>/</kbd> → キーワードを入力 → <kbd>Enter</kbd> で、マウスを使わずに資料を開けます。</p>
+    </section>
+
+    <section id="path">
+      <h2><span class="no">5</span>パスの取り方</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>環境</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>Windows 11</td><td>エクスプローラーでファイルを右クリック →「パスのコピー」（または選んで <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>）</td></tr>
+          <tr><td>Windows 10</td><td><kbd>Shift</kbd> を押しながら右クリック →「パスのコピー」</td></tr>
+          <tr><td>フォルダ（Windows）</td><td>フォルダを開き、エクスプローラー上部のアドレス欄をクリックしてコピー</td></tr>
+          <tr><td>Mac</td><td>Finder で <kbd>Option</kbd> を押しながら右クリック →「“○○”のパス名をコピー」</td></tr>
+          <tr><td>Web ページ・SharePoint など</td><td>ブラウザのアドレス欄の URL をコピー（アドレス欄から資料ハブへドラッグしても登録できます）</td></tr>
+        </tbody>
+      </table></div>
+      <p>Windows の「パスのコピー」では前後に <code>"</code> が付きますが、そのまま貼り付けて大丈夫です（自動で取り除きます）。</p>
+      <h3>登録できる形式</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>形式</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>PC 内のファイル・フォルダ</td><td><code>C:\Users\yamada\Documents\見積書.xlsx</code></td></tr>
+          <tr><td>共有フォルダ（ファイルサーバー）</td><td><code>\\fileserver\共有\経理\月次報告.pptx</code></td></tr>
+          <tr><td>Mac のファイル</td><td><code>/Users/yamada/Documents/企画書.pdf</code></td></tr>
+          <tr><td>Web ページ</td><td><code>https://example.com/portal</code></td></tr>
+          <tr><td>アプリのリンク</td><td><code>ms-excel:ofe|u|https://…</code>、<code>mailto:…</code> など</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="data">
+      <h2><span class="no">6</span>データの保存とバックアップ</h2>
+      <p>登録した資料は、<strong>そのパソコンのブラウザの中</strong>（localStorage という保存領域）に保存されます。hub.html ファイル自体には書き込まれません。</p>
+      <ul>
+        <li>パソコンごと・ブラウザごとに<strong>別々のデータ</strong>になります（Edge と Chrome でも別です）。</li>
+        <li>ブラウザの「閲覧履歴データの削除」で<strong>Cookie とサイトデータ</strong>を消すと、登録データも消えます。</li>
+        <li>保存はサーバーに送られません。他の人から見られることもありません。</li>
+      </ul>
+      <h3>バックアップ・PC の移行</h3>
+      <ol>
+        <li>右上の「書き出し」→「バックアップ用（.json）」を選ぶと、すべての登録内容がファイルに保存されます。</li>
+        <li>新しい PC（または別のブラウザ）で資料ハブを開き、「読み込み」でそのファイルを選びます。</li>
+      </ol>
+      <div class="note">定期的（月に1回など）に書き出しておくと安心です。読み込みは追加方式で、すでにある資料は重複して登録されません。</div>
+    </section>
+
+    <section id="share">
+      <h2><span class="no">7</span>チームに配る（同じ資料リストを全員に）</h2>
+      <p>hub-data.js に資料を書いておくと、zip を受け取った人が hub.html を開いたときに、その資料が<strong>自動で登録</strong>されます。</p>
+      <h3>いちばん簡単な方法</h3>
+      <ol class="steps">
+        <li><b>自分の資料ハブで配りたい資料を登録する</b>説明やグループもこのとき付けておきます。</li>
+        <li><b>「書き出し」→「配布用（hub-data.js）」</b>hub-data.js がダウンロードされます。</li>
+        <li><b>差し替えて zip にする</b>shiryo-hub フォルダの hub-data.js を、ダウンロードしたものと差し替えます。フォルダを右クリック →「送る」→「圧縮（zip 形式）フォルダー」で zip を作って配ります。</li>
+      </ol>
+      <h3>直接書く場合</h3>
+      <p>hub-data.js をメモ帳などで開いて、次のように書きます。<strong>パスの <code>\</code> は2つ重ねて <code>\\</code></strong> と書く点に注意してください。</p>
+<pre>window.HUB_PRESET = {
+  version: "2026-12-01",
+  items: [
+    { name: "見積書テンプレート", target: "\\\\fileserver\\共有\\テンプレ\\見積書.xlsx",
+      group: "テンプレ", tags: ["見積"], note: "コピーしてから使うこと", fav: true },
+    { name: "社内ポータル", target: "https://example.com/portal" },
+  ]
+};</pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>項目</th><th>必須</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><code>version</code></td><td>○</td><td>配布データの版。内容を変えて配り直すときは<strong>必ず別の値に変更</strong>（日付がおすすめ）</td></tr>
+          <tr><td><code>target</code></td><td>○</td><td>ファイル・フォルダのパス、または URL</td></tr>
+          <tr><td><code>name</code></td><td></td><td>表示名（省略するとファイル名）</td></tr>
+          <tr><td><code>group</code></td><td></td><td>グループ名</td></tr>
+          <tr><td><code>tags</code></td><td></td><td>タグの一覧。例 <code>["月次", "経理"]</code></td></tr>
+          <tr><td><code>note</code></td><td></td><td>説明。改行は <code>\n</code></td></tr>
+          <tr><td><code>fav</code></td><td></td><td><code>true</code> でお気に入り（クイックアクセスに表示）</td></tr>
+        </tbody>
+      </table></div>
+      <h3>配り直したときの動き</h3>
+      <ul>
+        <li><code>version</code> が前回と違うときだけ取り込みます。取り込むのは<strong>まだ登録されていない資料だけ</strong>です（同じパスのものは追加しません）。</li>
+        <li>利用者が自分で登録した資料、付けた説明・お気に入り・開いた回数は<strong>消えません</strong>。</li>
+        <li>配布データから資料を削除しても、利用者の画面からは消えません（不要になったものは各自で削除してもらいます）。</li>
+      </ul>
+      <div class="warn">共有フォルダのパス（<code>\\サーバー名\…</code>）を配る場合、受け取った人もそのフォルダへのアクセス権が必要です。個人フォルダ（<code>C:\Users\自分の名前\…</code>）のパスは他の人の PC では開けません。</div>
+    </section>
+
+    <section id="limits">
+      <h2><span class="no">8</span>制限事項・注意</h2>
+      <ul>
+        <li><strong>Excel・Word・PowerPoint は、ブラウザによってはダウンロードとして扱われます。</strong>ダウンロードフォルダにコピーが作られ、元のファイルは変わりません。<strong>元のファイルを直接編集したいとき</strong>は「コピー」でパスをコピーし、エクスプローラーのアドレス欄か <kbd>Win</kbd>+<kbd>R</kbd>（ファイル名を指定して実行）に貼り付けて <kbd>Enter</kbd> で開いてください。</li>
+        <li><strong>PDF・画像・テキスト</strong>はブラウザの新しいタブで開きます。<strong>フォルダ</strong>はブラウザ内に中身の一覧として表示されます（エクスプローラーで開きたいときはパスをコピーして使います）。</li>
+        <li><strong>ファイルのドラッグ＆ドロップでは登録できません。</strong>ブラウザの仕組み上、ファイルの場所が取得できないためです。パスをコピーして貼り付けてください。</li>
+        <li>hub.html を<strong>Web サーバーや社内ポータル上に置いて開いた場合</strong>、ブラウザの制限でローカル・共有フォルダのファイルは直接開けません（クリックするとパスのコピーになります）。<strong>PC 上の hub.html をダブルクリックして開く</strong>のが前提です。</li>
+        <li>パスにファイルが実在するかどうかは確認しません。ファイルを移動・改名したら、資料ハブ側も「編集」でパスを直してください。</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2><span class="no">9</span>困ったときは</h2>
+      <dl class="faq">
+        <dt>資料名をクリックしても何も起きない</dt>
+        <dd>hub.html をダブルクリックして開いているか確認してください（アドレス欄が <code>file:///</code> で始まっていれば OK）。ブラウザのポップアップブロックが出ていれば許可してください。それでも開かない場合は「コピー」で取ったパスをエクスプローラーに貼り付けて開けます。</dd>
+        <dt>Excel を開こうとするとダウンロードされる</dt>
+        <dd>ブラウザの仕様です。<a href="#limits">8章</a>のとおり、パスをコピーして <kbd>Win</kbd>+<kbd>R</kbd> に貼り付けると Excel で直接開けます。</dd>
+        <dt>登録した資料が消えた</dt>
+        <dd>別のブラウザで開いていないか、ブラウザのデータ削除（Cookie とサイトデータ）をしていないか確認してください。書き出したバックアップがあれば「読み込み」で戻せます。</dd>
+        <dt>別の PC でも同じリストを使いたい</dt>
+        <dd>「書き出し」→「バックアップ用」で保存したファイルを、もう一方の PC で「読み込み」してください。複数人で使うなら<a href="#share">7章</a>の配布用データが便利です。</dd>
+        <dt>hub-data.js に書いた資料が表示されない</dt>
+        <dd>① hub-data.js が hub.html と同じフォルダにあるか ② <code>version</code> を前回と違う値に変えたか ③ パスの <code>\</code> を <code>\\</code> にしているか ④ <code>"</code> や <code>,</code> の抜けがないか を確認してください。書き方が不安なときは、画面で登録してから「配布用」で書き出すのが確実です。</dd>
+        <dt>共有フォルダのファイルが開けない</dt>
+        <dd>そのフォルダにエクスプローラーから開けるか（VPN 接続・アクセス権）を確認してください。資料ハブはパスを開くだけなので、エクスプローラーで開けないものは開けません。</dd>
+        <dt>文字の見た目が人によって違う</dt>
+        <dd>PC に入っているフォント（Windows は游ゴシック／メイリオ、Mac はヒラギノ）を使うためです。動作には影響ありません。</dd>
+      </dl>
+    </section>
+
+    <section id="spec">
+      <h2><span class="no">10</span>技術仕様（管理者向け）</h2>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th>構成</th><td>HTML / CSS / JavaScript のみ（1ファイル）。ビルド・ライブラリ・外部通信なし</td></tr>
+          <tr><th>起動方法</th><td><code>file://</code> で開く静的ページ。サーバー不要</td></tr>
+          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1:group</code> / <code>:sort</code> / <code>:view</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
+          <tr><th>配布データ</th><td>同じフォルダの <code>hub-data.js</code> を <code>&lt;script&gt;</code> で読み込み、<code>window.HUB_PRESET</code> を参照。<code>file://</code> でも読めるよう JSON ではなく JS 形式</td></tr>
+          <tr><th>パスの変換</th><td><code>C:\a b\c.xlsx</code> → <code>file:///C:/a%20b/c.xlsx</code>、<code>\\srv\share\x</code> → <code>file://srv/share/x</code>。各階層を URL エンコード（日本語・空白・<code>#</code> を含むパスに対応）</td></tr>
+          <tr><th>重複判定</th><td>前後の <code>"</code> と空白を除いたパス／URL を、大文字小文字を区別せずに比較</td></tr>
+          <tr><th>セキュリティ</th><td>外部送信なし。<code>javascript:</code> などの危険なリンクは登録時に無効化。表示はすべてエスケープ処理</td></tr>
+        </tbody>
+      </table></div>
+      <h3>資料データの項目（バックアップ JSON の items）</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>項目</th><th>型</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>文字列</td><td>内部ID</td></tr>
+          <tr><td><code>target</code></td><td>文字列</td><td>パス／URL（登録時の表記のまま）</td></tr>
+          <tr><td><code>name</code></td><td>文字列</td><td>表示名</td></tr>
+          <tr><td><code>group</code></td><td>文字列</td><td>グループ（空は未分類）</td></tr>
+          <tr><td><code>tags</code></td><td>文字列の配列</td><td>タグ</td></tr>
+          <tr><td><code>note</code></td><td>文字列</td><td>説明</td></tr>
+          <tr><td><code>fav</code></td><td>真偽値</td><td>お気に入り</td></tr>
+          <tr><td><code>opens</code> / <code>lastOpened</code> / <code>created</code></td><td>数値</td><td>開いた回数／最後に開いた日時／登録日時（ミリ秒のタイムスタンプ）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+<footer>資料ハブ ― 使い方・仕様書</footer>
+</body>
+</html>
