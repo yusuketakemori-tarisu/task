@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f8b">
+<title>資料ハブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one working column — quick-add bar, search + group chips, then a dense list of links with open / copy actions */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --ink: #18222d; --muted: #5d6b79; --line: #d5dce3;
+  --accent: #1f5f8b; --accent-soft: #dceaf4; --star: #b7791f; --warn-bg: #fff4e0; --warn-ink: #7a4b00; --danger: #b42318;
+  --font-display: "Zen Kaku Gothic Antique", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* file-type badge colors */
+  --t-pdf: #c0392b; --t-xls: #1e7145; --t-doc: #2b579a; --t-ppt: #c4471f; --t-web: #1f5f8b; --t-dir: #8a6d1f; --t-etc: #5d6b79;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #19212a; --ink: #e4eaf0; --muted: #94a3b2; --line: #2b3641;
+    --accent: #6fb0dd; --accent-soft: #1d3446; --star: #e0b252; --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #f27a6f;
+    --t-pdf: #f0877a; --t-xls: #6cc495; --t-doc: #86aef0; --t-ppt: #f0a07a; --t-web: #6fb0dd; --t-dir: #e0c06a; --t-etc: #94a3b2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #19212a; --ink: #e4eaf0; --muted: #94a3b2; --line: #2b3641;
+  --accent: #6fb0dd; --accent-soft: #1d3446; --star: #e0b252; --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #f27a6f;
+  --t-pdf: #f0877a; --t-xls: #6cc495; --t-doc: #86aef0; --t-ppt: #f0a07a; --t-web: #6fb0dd; --t-dir: #e0c06a; --t-etc: #94a3b2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+h1 { font-family: var(--font-display); font-weight: 900; font-size: 2rem; letter-spacing: .02em; margin: 0; }
+.sub { font-size: .82rem; color: var(--muted); margin: 2px 0 0; }
+.head-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+input, select, button, textarea { font: inherit; color: inherit; }
+input[type="text"], input[type="search"], select, textarea {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-height: 40px; width: 100%;
+}
+textarea { min-height: 120px; font-family: var(--font-mono); font-size: .85rem; resize: vertical; }
+input:focus-visible, select:focus-visible, button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn { background: var(--accent); color: var(--surface); border: 0; border-radius: 6px; padding: 8px 16px; min-height: 40px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn.small { min-height: 32px; padding: 4px 10px; font-size: .82rem; }
+.btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+
+.notice { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px; font-size: .85rem; }
+.notice[hidden] { display: none; }
+
+form.quick { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+form.quick #q-target { flex: 3 1 320px; min-width: 0; font-family: var(--font-mono); font-size: .88rem; }
+form.quick #q-group { flex: 1 1 140px; min-width: 0; width: auto; }
+form.quick.drag { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#search { flex: 1 1 260px; min-width: 0; width: auto; }
+#sort { flex: 0 0 auto; width: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips button { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; color: var(--muted); font-size: .85rem; }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 700; }
+.chips .n { font-family: var(--font-mono); font-size: .72rem; margin-left: 4px; }
+
+ul.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+li.item { display: grid; grid-template-columns: auto 52px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 8px 10px 8px 6px; border-top: 1px solid var(--line); }
+li.item:first-child { border-top: 0; }
+li.item.sel { background: var(--accent-soft); }
+.fav { background: none; border: 0; cursor: pointer; font-size: 1.1rem; color: var(--line); width: 32px; height: 32px; border-radius: 6px; }
+.fav[aria-pressed="true"] { color: var(--star); }
+.fav:hover { background: var(--bg); }
+.badge { font-family: var(--font-mono); font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-align: center; border: 1.5px solid currentColor; border-radius: 5px; padding: 2px 0; }
+.main { min-width: 0; }
+.name { font-weight: 700; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+a.name:hover { color: var(--accent); text-decoration: underline; }
+.path { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .76rem; color: var(--muted); }
+.meta .tag { color: var(--accent); }
+.meta .note { color: var(--ink); opacity: .8; }
+.acts { display: flex; gap: 4px; }
+.icon-btn { background: transparent; border: 1px solid var(--line); border-radius: 6px; min-width: 34px; height: 34px; cursor: pointer; color: var(--muted); font-size: .78rem; padding: 0 8px; }
+.icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+.empty { padding: 40px 16px; text-align: center; color: var(--muted); }
+.empty p { margin: 0 0 12px; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: .78rem; color: var(--muted); }
+kbd { font-family: var(--font-mono); font-size: .72rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface); }
+
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 0; width: min(560px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgb(0 0 0 / .4); }
+dialog form { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+dialog h2 { font-family: var(--font-display); font-size: 1.2rem; margin: 0; }
+dialog label { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; color: var(--muted); }
+dialog .hint { font-size: .76rem; color: var(--muted); margin: 0; }
+dialog .row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+dialog .row .spacer { flex: 1; }
+
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 560px) {
+  li.item { grid-template-columns: auto 44px minmax(0, 1fr); }
+  .acts { grid-column: 2 / -1; justify-content: flex-end; margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>資料ハブ</h1>
+      <p class="sub">よく使う資料・フォルダ・URL をまとめて、すぐ開く／パスをコピーする</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn ghost small" id="btn-bulk" type="button">まとめて追加</button>
+      <button class="btn ghost small" id="btn-export" type="button">書き出し</button>
+      <button class="btn ghost small" id="btn-import" type="button">読み込み</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <p class="notice" id="web-notice" hidden>
+    このページは Web サーバー経由で開かれているため、ブラウザの制限でローカルファイル（<code>C:\…</code> や <code>\\サーバー\…</code>）へのリンクは開けません。
+    「コピー」でパスをコピーしてエクスプローラーに貼り付けるか、<strong>hub.html をダブルクリックしてローカルで開いて</strong>ください。
+  </p>
+
+  <form class="quick" id="quick" autocomplete="off">
+    <input type="text" id="q-target" placeholder="パスまたはURLを貼り付けて Enter（例: C:\資料\見積書.xlsx）" aria-label="パスまたはURL">
+    <input type="text" id="q-group" list="group-list" placeholder="グループ（任意）" aria-label="グループ">
+    <button class="btn" type="submit">追加</button>
+  </form>
+  <datalist id="group-list"></datalist>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="検索（名前・パス・タグ・メモ）  /" aria-label="検索">
+    <select id="sort" aria-label="並び順">
+      <option value="freq">よく開く順</option>
+      <option value="recent">最近開いた順</option>
+      <option value="name">名前順</option>
+      <option value="added">追加順</option>
+    </select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="グループで絞り込み"></div>
+
+  <ul class="list" id="list" aria-live="polite"></ul>
+
+  <div class="foot">
+    <span><kbd>/</kbd> 検索　<kbd>↑</kbd><kbd>↓</kbd> 選択　<kbd>Enter</kbd> 開く　<kbd>C</kbd> パスをコピー</span>
+    <span id="count"></span>
+  </div>
+</div>
+
+<dialog id="edit">
+  <form method="dialog" id="edit-form" autocomplete="off">
+    <h2 id="edit-title">資料を編集</h2>
+    <label>パス／URL
+      <input type="text" id="e-target" required style="font-family:var(--font-mono);font-size:.85rem">
+    </label>
+    <label>表示名
+      <input type="text" id="e-name" placeholder="空欄ならファイル名">
+    </label>
+    <label>グループ
+      <input type="text" id="e-group" list="group-list" placeholder="例: 営業 / 経理 / 案件A">
+    </label>
+    <label>タグ（スペース区切り）
+      <input type="text" id="e-tags" placeholder="例: 月次 テンプレ">
+    </label>
+    <label>メモ
+      <input type="text" id="e-note">
+    </label>
+    <div class="row">
+      <button class="btn danger small" type="button" id="e-delete">削除</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn" value="ok" id="e-ok">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bulk">
+  <form method="dialog" id="bulk-form" autocomplete="off">
+    <h2>まとめて追加</h2>
+    <p class="hint">1行に1件。<code>表示名 | パス</code> の形でも書けます。エクスプローラーで複数ファイルを選び Shift+右クリック →「パスとしてコピー」したものをそのまま貼り付けられます。</p>
+    <textarea id="b-text" placeholder="C:\資料\2026年度\予算.xlsx&#10;週報テンプレ | \\fileserver\共有\テンプレ\週報.docx&#10;https://example.com/wiki"></textarea>
+    <label>グループ（任意）
+      <input type="text" id="b-group" list="group-list">
+    </label>
+    <div class="row">
+      <button class="btn ghost" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn" value="ok">追加</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  const KEY = "shiryo-hub-v1";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- storage ----------
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { toast("保存できませんでした（ブラウザの保存領域が使えません）"); } }
+  let items = load();
+  let group = "__all";
+  let sel = -1;
+  let editingId = null;
+  try { group = localStorage.getItem(KEY + ":group") || "__all"; $("sort").value = localStorage.getItem(KEY + ":sort") || "freq"; } catch {}
+
+  // ---------- path parsing ----------
+  // Turns whatever the user pasted into { kind, href, display, ext, label }.
+  function clean(raw) {
+    let s = String(raw || "").trim();
+    if (/^".*"$/.test(s) || /^'.*'$/.test(s)) s = s.slice(1, -1).trim(); // Windows「パスとしてコピー」は "" で囲まれる
+    return s;
+  }
+  const encSegs = (segs) => segs.map((p) => encodeURIComponent(p)).join("/");
+  function parse(raw) {
+    const s = clean(raw);
+    let kind = "unknown", href = null;
+    if (/^file:/i.test(s)) { kind = "file"; href = s; }
+    else if (/^https?:\/\//i.test(s)) { kind = "web"; href = s; }
+    else if (/^[a-z]:([\\/]|$)/i.test(s)) {               // C:\foo\bar
+      kind = "file";
+      const segs = s.slice(2).split(/[\\/]+/).filter(Boolean);
+      href = "file:///" + s[0].toUpperCase() + ":/" + encSegs(segs) + (/[\\/]$/.test(s) ? "/" : "");
+    }
+    else if (/^(\\\\|\/\/)[^\\/]/.test(s)) {              // \\server\share\foo
+      kind = "file";
+      const segs = s.slice(2).split(/[\\/]+/).filter(Boolean);
+      href = "file://" + segs.shift() + "/" + encSegs(segs) + (/[\\/]$/.test(s) ? "/" : "");
+    }
+    else if (/^\//.test(s)) {                              // /Users/me/foo (mac / linux)
+      kind = "file";
+      href = "file:///" + encSegs(s.split("/").filter(Boolean)) + (/\/$/.test(s) ? "/" : "");
+    }
+    else if (/^[a-z][a-z0-9+.-]*:/i.test(s) && !/^javascript:/i.test(s)) { kind = "app"; href = s; } // ms-excel:, notion:, mailto: …
+    else if (/^www\.|^[\w-]+(\.[\w-]+)+(\/|$)/i.test(s)) { kind = "web"; href = "https://" + s; }
+
+    let lastSeg = "";
+    try {
+      const u = href ? new URL(href) : null;
+      const p = u ? decodeURIComponent(u.pathname) : s;
+      lastSeg = p.split(/[\\/]/).filter(Boolean).pop() || (u ? u.hostname : s);
+    } catch { lastSeg = s.split(/[\\/]/).filter(Boolean).pop() || s; }
+    const m = /\.([a-z0-9]{1,6})$/i.exec(lastSeg);
+    let ext = m ? m[1].toLowerCase() : "";
+    const isDir = kind === "file" && (!ext || /[\\/]$/.test(s));
+    if (kind === "web" && !/\.(pdf|xlsx?|xlsm|csv|docx?|pptx?)$/i.test(lastSeg)) ext = "";
+    return { raw: s, kind, href, ext, isDir, base: lastSeg };
+  }
+  function badge(p) {
+    if (p.isDir) return ["DIR", "--t-dir"];
+    const e = p.ext;
+    if (e === "pdf") return ["PDF", "--t-pdf"];
+    if (/^(xlsx?|xlsm|csv|tsv)$/.test(e)) return [e === "csv" ? "CSV" : "XLS", "--t-xls"];
+    if (/^(docx?|rtf)$/.test(e)) return ["DOC", "--t-doc"];
+    if (/^pptx?$/.test(e)) return ["PPT", "--t-ppt"];
+    if (p.kind === "web") return ["WEB", "--t-web"];
+    if (p.kind === "app") return ["APP", "--t-web"];
+    if (e) return [e.slice(0, 4).toUpperCase(), "--t-etc"];
+    return ["?", "--t-etc"];
+  }
+  function stripExt(name) { return name.replace(/\.[a-z0-9]{1,6}$/i, "") || name; }
+
+  // ---------- model ----------
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function makeItem(target, extra) {
+    const p = parse(target);
+    return Object.assign({
+      id: uid(), target: p.raw, name: stripExt(p.base), group: "", tags: [], note: "",
+      fav: false, opens: 0, lastOpened: 0, created: Date.now()
+    }, extra || {});
+  }
+  function addMany(lines, groupName) {
+    const known = new Set(items.map((i) => clean(i.target).toLowerCase()));
+    let added = 0, dup = 0;
+    for (let line of lines) {
+      line = line.trim();
+      if (!line) continue;
+      let name = "";
+      const bar = line.indexOf("|");
+      // "表示名 | パス"。行頭が URL スキーム（https:, ms-excel: など。C: のような1文字ドライブは除く）なら | は区切りとみなさない
+      if (bar > 0 && !/^[a-z][a-z0-9+.-]+:/i.test(line)) { name = line.slice(0, bar).trim(); line = line.slice(bar + 1).trim(); }
+      const key = clean(line).toLowerCase();
+      if (!key) continue;
+      if (known.has(key)) { dup++; continue; }
+      known.add(key);
+      const it = makeItem(line, { group: (groupName || "").trim() });
+      if (name) it.name = name;
+      items.push(it); added++;
+    }
+    save(); render();
+    toast(added + " 件追加しました" + (dup ? "（重複 " + dup + " 件はスキップ）" : ""));
+    return added;
+  }
+
+  // ---------- render ----------
+  function groups() {
+    const map = new Map();
+    for (const i of items) { const g = i.group || ""; map.set(g, (map.get(g) || 0) + 1); }
+    return [...map.entries()].sort((a, b) => (a[0] === "") - (b[0] === "") || a[0].localeCompare(b[0], "ja"));
+  }
+  function visible() {
+    const q = $("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let arr = items.filter((i) => {
+      if (group === "__fav" && !i.fav) return false;
+      if (group !== "__all" && group !== "__fav" && (i.group || "") !== group) return false;
+      if (!q.length) return true;
+      const hay = [i.name, i.target, i.group, i.note, (i.tags || []).join(" ")].join(" ").toLowerCase();
+      return q.every((w) => hay.includes(w.replace(/^#/, "")));
+    });
+    const s = $("sort").value;
+    const by = {
+      freq: (a, b) => b.opens - a.opens || b.lastOpened - a.lastOpened || a.name.localeCompare(b.name, "ja"),
+      recent: (a, b) => b.lastOpened - a.lastOpened || b.created - a.created,
+      name: (a, b) => a.name.localeCompare(b.name, "ja", { numeric: true }),
+      added: (a, b) => b.created - a.created
+    }[s] || (() => 0);
+    return arr.sort((a, b) => (b.fav - a.fav) || by(a, b));
+  }
+  function ago(t) {
+    if (!t) return "";
+    const d = (Date.now() - t) / 1000;
+    if (d < 60) return "たった今";
+    if (d < 3600) return Math.floor(d / 60) + "分前";
+    if (d < 86400) return Math.floor(d / 3600) + "時間前";
+    if (d < 86400 * 30) return Math.floor(d / 86400) + "日前";
+    return new Date(t).toLocaleDateString("ja-JP");
+  }
+  let shown = [];
+  function render() {
+    const gs = groups();
+    if (group !== "__all" && group !== "__fav" && !gs.some(([g]) => g === group)) group = "__all";
+    const favN = items.filter((i) => i.fav).length;
+    const chip = (val, label, n) => `<button type="button" data-g="${esc(val)}" aria-pressed="${group === val}">${esc(label)}<span class="n">${n}</span></button>`;
+    $("chips").innerHTML = chip("__all", "すべて", items.length) + (favN ? chip("__fav", "★ お気に入り", favN) : "") +
+      gs.map(([g, n]) => chip(g, g || "未分類", n)).join("");
+    $("group-list").innerHTML = gs.filter(([g]) => g).map(([g]) => `<option value="${esc(g)}">`).join("");
+
+    shown = visible();
+    if (sel >= shown.length) sel = shown.length - 1;
+    const list = $("list");
+    if (!items.length) {
+      list.innerHTML = `<li class="empty"><p>まだ資料が登録されていません。<br>上の欄にファイルやフォルダのパス、URL を貼り付けて追加してください。</p>
+        <button class="btn ghost small" type="button" id="btn-sample">サンプルを入れてみる</button></li>`;
+    } else if (!shown.length) {
+      list.innerHTML = `<li class="empty"><p>条件に合う資料はありません。</p></li>`;
+    } else {
+      list.innerHTML = shown.map((i, idx) => {
+        const p = parse(i.target);
+        const [bl, bc] = badge(p);
+        const nameHtml = p.href
+          ? `<a class="name" href="${esc(p.href)}" target="_blank" rel="noopener" data-open="${i.id}">${esc(i.name || p.base)}</a>`
+          : `<span class="name">${esc(i.name || p.base)}</span>`;
+        const meta = [
+          i.group ? `<span>${esc(i.group)}</span>` : "",
+          ...(i.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`),
+          i.note ? `<span class="note">${esc(i.note)}</span>` : "",
+          i.opens ? `<span>${i.opens}回・${ago(i.lastOpened)}</span>` : ""
+        ].join("");
+        return `<li class="item${idx === sel ? " sel" : ""}" data-id="${i.id}">
+          <button class="fav" type="button" data-fav="${i.id}" aria-pressed="${!!i.fav}" title="お気に入り" aria-label="お気に入り">★</button>
+          <span class="badge" style="color:var(${bc})">${bl}</span>
+          <div class="main">${nameHtml}<div class="path" title="${esc(i.target)}">${esc(i.target)}</div>${meta ? `<div class="meta">${meta}</div>` : ""}</div>
+          <div class="acts">
+            <button class="icon-btn" type="button" data-copy="${i.id}" title="パスをコピー">コピー</button>
+            ${p.kind === "file" && !p.isDir ? `<a class="icon-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(p.href.replace(/\/[^/]*$/, "/"))}" target="_blank" rel="noopener" title="入っているフォルダを開く">フォルダ</a>` : ""}
+            <button class="icon-btn" type="button" data-edit="${i.id}" title="編集">編集</button>
+          </div>
+        </li>`;
+      }).join("");
+    }
+    $("count").textContent = items.length ? `${shown.length} / ${items.length} 件` : "";
+  }
+
+  // ---------- actions ----------
+  const byId = (id) => items.find((i) => i.id === id);
+  function touch(it) { it.opens = (it.opens || 0) + 1; it.lastOpened = Date.now(); save(); setTimeout(render, 50); }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    }
+  }
+  async function copyItem(it) {
+    const ok = await copyText(clean(it.target));
+    toast(ok ? "パスをコピーしました：" + clean(it.target) : "コピーできませんでした");
+    if (ok) touch(it);
+  }
+  function openItem(it) {
+    const p = parse(it.target);
+    if (!p.href) { copyItem(it); return; }
+    if (p.kind === "file" && location.protocol !== "file:") { copyItem(it); return; }
+    window.open(p.href, "_blank", "noopener");
+    touch(it);
+  }
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
+
+  function openEdit(it) {
+    editingId = it ? it.id : null;
+    $("edit-title").textContent = it ? "資料を編集" : "資料を追加";
+    $("e-target").value = it ? it.target : "";
+    $("e-name").value = it ? it.name : "";
+    $("e-group").value = it ? it.group : "";
+    $("e-tags").value = it ? (it.tags || []).join(" ") : "";
+    $("e-note").value = it ? it.note : "";
+    $("e-delete").hidden = !it;
+    $("edit").showModal();
+  }
+  $("edit").addEventListener("close", function () {
+    if (this.returnValue !== "ok") return;
+    const target = clean($("e-target").value);
+    if (!target) return;
+    const fields = {
+      target, name: $("e-name").value.trim() || stripExt(parse(target).base), group: $("e-group").value.trim(),
+      tags: $("e-tags").value.split(/[\s,、]+/).map((t) => t.replace(/^#/, "")).filter(Boolean), note: $("e-note").value.trim()
+    };
+    const it = editingId && byId(editingId);
+    if (it) Object.assign(it, fields); else items.push(makeItem(target, fields));
+    save(); render();
+  });
+  $("e-delete").addEventListener("click", function () {
+    const it = byId(editingId);
+    if (!it || !confirm(`「${it.name}」を削除しますか？`)) return;
+    items = items.filter((i) => i !== it);
+    save(); $("edit").close("cancel"); render(); toast("削除しました");
+  });
+
+  $("quick").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const lines = $("q-target").value.split(/\r?\n/);
+    if (!lines.join("").trim()) { $("q-target").focus(); return; }
+    if (addMany(lines, $("q-group").value)) $("q-target").value = "";
+  });
+  // Pasting several lines into the single-line box: add them all at once.
+  $("q-target").addEventListener("paste", function (e) {
+    const t = (e.clipboardData || window.clipboardData).getData("text");
+    if (/\r?\n./.test(t.trim())) { e.preventDefault(); addMany(t.split(/\r?\n/), $("q-group").value); }
+  });
+  // Drop a link (from the browser address bar, Outlook, etc.) onto the add bar.
+  const quick = $("quick");
+  quick.addEventListener("dragover", (e) => { e.preventDefault(); quick.classList.add("drag"); });
+  quick.addEventListener("dragleave", () => quick.classList.remove("drag"));
+  quick.addEventListener("drop", function (e) {
+    e.preventDefault(); quick.classList.remove("drag");
+    const dt = e.dataTransfer;
+    const uri = dt.getData("text/uri-list") || dt.getData("text/plain");
+    if (uri) { addMany(uri.split(/\r?\n/).filter((l) => !l.startsWith("#")), $("q-group").value); return; }
+    if (dt.files && dt.files.length) {
+      toast("ブラウザの制限でファイルの場所は取得できません。パスをコピーして貼り付けてください（Shift+右クリック →「パスとしてコピー」）");
+    }
+  });
+
+  $("list").addEventListener("click", function (e) {
+    const t = e.target.closest("[data-fav],[data-copy],[data-edit],[data-open],#btn-sample");
+    if (!t) return;
+    if (t.id === "btn-sample") { addSamples(); return; }
+    if (t.dataset.fav) { const it = byId(t.dataset.fav); it.fav = !it.fav; save(); render(); return; }
+    if (t.dataset.copy) { copyItem(byId(t.dataset.copy)); return; }
+    if (t.dataset.edit) { openEdit(byId(t.dataset.edit)); return; }
+    if (t.dataset.open) {
+      const it = byId(t.dataset.open), p = parse(it.target);
+      if (p.kind === "file" && location.protocol !== "file:") { e.preventDefault(); copyItem(it); return; }
+      touch(it);
+    }
+  });
+  $("chips").addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-g]"); if (!b) return;
+    group = b.dataset.g; sel = -1;
+    try { localStorage.setItem(KEY + ":group", group); } catch {}
+    render();
+  });
+  $("search").addEventListener("input", () => { sel = $("search").value.trim() ? 0 : -1; render(); });
+  $("sort").addEventListener("change", () => { try { localStorage.setItem(KEY + ":sort", $("sort").value); } catch {} render(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (document.querySelector("dialog[open]")) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); $("search").select(); return; }
+    if (typing && document.activeElement !== $("search")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!shown.length) return;
+      e.preventDefault();
+      sel = e.key === "ArrowDown" ? Math.min(shown.length - 1, sel + 1) : Math.max(0, sel - 1);
+      render();
+      const li = $("list").children[sel]; if (li) li.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && sel >= 0 && shown[sel]) {
+      e.preventDefault(); openItem(shown[sel]);
+    } else if ((e.key === "c" || e.key === "C") && !typing && sel >= 0 && shown[sel]) {
+      e.preventDefault(); copyItem(shown[sel]);
+    } else if (e.key === "Escape" && document.activeElement === $("search")) {
+      $("search").value = ""; sel = -1; render(); $("search").blur();
+    }
+  });
+
+  // ---------- bulk / import / export ----------
+  $("btn-bulk").addEventListener("click", () => { $("b-text").value = ""; $("b-group").value = ""; $("bulk").showModal(); });
+  $("bulk").addEventListener("close", function () {
+    if (this.returnValue === "ok") addMany($("b-text").value.split(/\r?\n/), $("b-group").value);
+  });
+  $("btn-export").addEventListener("click", function () {
+    const blob = new Blob([JSON.stringify({ app: "shiryo-hub", version: 1, exported: new Date().toISOString(), items }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "shiryo-hub-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $("btn-import").addEventListener("click", () => $("import-file").click());
+  $("import-file").addEventListener("change", async function () {
+    const f = this.files[0]; this.value = "";
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const arr = Array.isArray(data) ? data : data.items;
+      if (!Array.isArray(arr)) throw new Error();
+      const known = new Set(items.map((i) => clean(i.target).toLowerCase()));
+      let n = 0;
+      for (const r of arr) {
+        if (!r || !r.target || known.has(clean(r.target).toLowerCase())) continue;
+        known.add(clean(r.target).toLowerCase());
+        items.push(makeItem(r.target, {
+          name: String(r.name || ""), group: String(r.group || ""), note: String(r.note || ""),
+          tags: Array.isArray(r.tags) ? r.tags.map(String) : [], fav: !!r.fav,
+          opens: +r.opens || 0, lastOpened: +r.lastOpened || 0, created: +r.created || Date.now()
+        }));
+        if (!items[items.length - 1].name) items[items.length - 1].name = stripExt(parse(r.target).base);
+        n++;
+      }
+      save(); render(); toast(n + " 件読み込みました（重複はスキップ）");
+    } catch { toast("読み込めませんでした。書き出したJSONファイルを選んでください"); }
+  });
+
+  function addSamples() {
+    const s = [
+      ["見積書テンプレート", "C:\\Users\\you\\Documents\\テンプレート\\見積書.xlsx", "テンプレ", ["見積"]],
+      ["月次報告（共有）", "\\\\fileserver\\共有\\経営企画\\月次報告\\2026-11.pptx", "経営企画", ["月次"]],
+      ["就業規則", "C:\\Users\\you\\Documents\\社内規程\\就業規則.pdf", "社内規程", []],
+      ["案件フォルダ", "\\\\fileserver\\共有\\案件\\", "案件", []],
+      ["社内ポータル", "https://example.com/portal", "", []]
+    ];
+    for (const [name, target, g, tags] of s) items.push(makeItem(target, { name, group: g, tags }));
+    save(); render(); toast("サンプルを入れました。不要になったら「編集」から削除できます");
+  }
+
+  if (location.protocol !== "file:") $("web-notice").hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>
