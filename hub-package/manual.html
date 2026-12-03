@@ -105,6 +105,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
     <a href="#env">2. 動作環境</a>
     <a href="#files">3. ファイル構成</a>
     <a href="#use">4. 基本の使い方</a>
+    <a href="#project">　プロジェクト・並び順・お気に入り</a>
     <a href="#path">5. パスの取り方</a>
     <a href="#data">6. データの保存とバックアップ</a>
     <a href="#share">7. チームに配る</a>
@@ -177,6 +178,27 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
       </ul>
       <h3>説明・グループ・タグを付ける</h3>
       <p>各資料の「編集」から、表示名・グループ・タグ（スペース区切り）・説明（複数行OK）を変更できます。資料の削除もここから行います。</p>
+      <h3 id="project">プロジェクトで使い分ける</h3>
+      <p>仕事やプロジェクトによって使う資料が違う場合は、<strong>プロジェクト</strong>を作って切り替えられます。</p>
+      <ul>
+        <li>画面上部の <strong>PROJECT</strong> の「＋ プロジェクト」で作成します。名前と説明を付けられ、説明は選んだときに上部に表示されます。</li>
+        <li>資料の追加・編集画面の<strong>「使うプロジェクト」</strong>で、その資料を使うプロジェクトを選びます（複数選択可・その場で新しいプロジェクト名も入力可）。</li>
+        <li><strong>どのプロジェクトも選ばない資料は「共通」</strong>になり、どのプロジェクトを選んでいても表示されます。社内ポータルや就業規則など、いつも使う資料は共通にしておくのがおすすめです。</li>
+        <li>プロジェクトを選ぶと、そのプロジェクトの資料＋共通の資料だけが表示されます。左のメニューの「専用の資料」「共通の資料」でさらに絞り込めます。「すべて」タブに戻すと全資料が表示されます。</li>
+        <li>選んでいるプロジェクトのタブ横の鉛筆ボタンで、名前・説明の変更や削除ができます。削除するときは、専用の資料を「共通に移す」か「一緒に削除する」かを選べます。</li>
+      </ul>
+      <h3>並び順を自分で決める</h3>
+      <ul>
+        <li>並び順を<strong>「自分で決めた順」</strong>にすると、各資料の左に <strong>⋮⋮（つまみ）</strong>が出ます。つまみを<strong>ドラッグして好きな位置に移動</strong>できます（スマホ・タブレットは指で押したまま動かします）。</li>
+        <li>資料を選んで開いた詳細の「並び順」ボタン（一番上へ／1つ上へ／1つ下へ）や、キーボードの <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> でも動かせます。</li>
+        <li>並び順はリスト表示・カード表示・クイックアクセス・すべてのプロジェクトで共通です。よく使うものを上にしておくと探す手間が減ります。</li>
+        <li>「よく開く順」「名前順」などに切り替えても、自分で決めた順は保存されたままです。</li>
+      </ul>
+      <h3>お気に入り（いつでも設定・解除）</h3>
+      <ul>
+        <li>次のどこからでも、お気に入りの追加・解除ができます：資料名の横の ★／カード右上の ★／クイックアクセスのタイル（マウスを乗せると出る ★）／詳細の「お気に入りに追加」ボタン／追加・編集画面の「お気に入り」／資料を選んで <kbd>F</kbd> キー。</li>
+        <li>お気に入りは上部の<strong>クイックアクセス</strong>に、自分で決めた順で最大12件並びます。タイルの ⋮⋮ をドラッグして順番を入れ替えられます。</li>
+      </ul>
       <h3>キーボード操作</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>キー</th><th>動作</th></tr></thead>
@@ -186,6 +208,8 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
           <tr><td><kbd>Enter</kbd></td><td>選んでいる資料を開く</td></tr>
           <tr><td><kbd>C</kbd></td><td>選んでいる資料のパスをコピー</td></tr>
           <tr><td><kbd>N</kbd></td><td>資料を追加</td></tr>
+          <tr><td><kbd>F</kbd></td><td>選んでいる資料をお気に入りに追加／解除</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>選んでいる資料を上下に移動（並び順が「自分で決めた順」のとき）</td></tr>
           <tr><td><kbd>Esc</kbd></td><td>検索をクリア／詳細を閉じる</td></tr>
         </tbody>
       </table></div>
@@ -247,12 +271,18 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
       <p>hub-data.js をメモ帳などで開いて、次のように書きます。<strong>パスの <code>\</code> は2つ重ねて <code>\\</code></strong> と書く点に注意してください。</p>
 <pre>window.HUB_PRESET = {
   version: "2026-12-01",
+  projects: [
+    { name: "A社サイトリニューアル", note: "2027年3月公開予定" },
+  ],
   items: [
     { name: "見積書テンプレート", target: "\\\\fileserver\\共有\\テンプレ\\見積書.xlsx",
       group: "テンプレ", tags: ["見積"], note: "コピーしてから使うこと", fav: true },
+    { name: "要件定義書", target: "\\\\fileserver\\共有\\案件\\A社\\要件定義書.docx",
+      projects: ["A社サイトリニューアル"] },
     { name: "社内ポータル", target: "https://example.com/portal" },
   ]
 };</pre>
+      <p>items に書いた順番が、受け取った人の画面での並び順（自分で決めた順）になります。</p>
       <div class="table-wrap"><table>
         <thead><tr><th>項目</th><th>必須</th><th>内容</th></tr></thead>
         <tbody>
@@ -263,6 +293,8 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
           <tr><td><code>tags</code></td><td></td><td>タグの一覧。例 <code>["月次", "経理"]</code></td></tr>
           <tr><td><code>note</code></td><td></td><td>説明。改行は <code>\n</code></td></tr>
           <tr><td><code>fav</code></td><td></td><td><code>true</code> でお気に入り（クイックアクセスに表示）</td></tr>
+          <tr><td><code>projects</code></td><td></td><td>使うプロジェクト名の一覧。例 <code>["A社サイトリニューアル"]</code>。省略すると共通</td></tr>
+          <tr><td>（上の階層の）<code>projects</code></td><td></td><td>プロジェクトの一覧。<code>{ name: "名前", note: "説明" }</code> の形で書くと、説明付きでタブが作られます</td></tr>
         </tbody>
       </table></div>
       <h3>配り直したときの動き</h3>
@@ -311,13 +343,14 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
         <tbody>
           <tr><th>構成</th><td>HTML / CSS / JavaScript のみ（1ファイル）。ビルド・ライブラリ・外部通信なし</td></tr>
           <tr><th>起動方法</th><td><code>file://</code> で開く静的ページ。サーバー不要</td></tr>
-          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1:group</code> / <code>:sort</code> / <code>:view</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
+          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1-projects</code>（プロジェクト一覧）、<code>shiryo-hub-v1:project</code> / <code>:group</code> / <code>:sort</code> / <code>:view</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
           <tr><th>配布データ</th><td>同じフォルダの <code>hub-data.js</code> を <code>&lt;script&gt;</code> で読み込み、<code>window.HUB_PRESET</code> を参照。<code>file://</code> でも読めるよう JSON ではなく JS 形式</td></tr>
           <tr><th>パスの変換</th><td><code>C:\a b\c.xlsx</code> → <code>file:///C:/a%20b/c.xlsx</code>、<code>\\srv\share\x</code> → <code>file://srv/share/x</code>。各階層を URL エンコード（日本語・空白・<code>#</code> を含むパスに対応）</td></tr>
           <tr><th>重複判定</th><td>前後の <code>"</code> と空白を除いたパス／URL を、大文字小文字を区別せずに比較</td></tr>
           <tr><th>セキュリティ</th><td>外部送信なし。<code>javascript:</code> などの危険なリンクは登録時に無効化。表示はすべてエスケープ処理</td></tr>
         </tbody>
       </table></div>
+      <p>バックアップ JSON は <code>{ app, version: 2, exported, projects, items }</code> の形です（version 1 の資料だけの形式も読み込めます）。古いデータは開いたときに自動で <code>projects</code>（空＝共通）と <code>order</code> が補われます。</p>
       <h3>資料データの項目（バックアップ JSON の items）</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>項目</th><th>型</th><th>内容</th></tr></thead>
@@ -329,6 +362,8 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
           <tr><td><code>tags</code></td><td>文字列の配列</td><td>タグ</td></tr>
           <tr><td><code>note</code></td><td>文字列</td><td>説明</td></tr>
           <tr><td><code>fav</code></td><td>真偽値</td><td>お気に入り</td></tr>
+          <tr><td><code>projects</code></td><td>文字列の配列</td><td>使うプロジェクト名（空なら共通）</td></tr>
+          <tr><td><code>order</code></td><td>数値</td><td>自分で決めた順での位置（小さいほど上）</td></tr>
           <tr><td><code>opens</code> / <code>lastOpened</code> / <code>created</code></td><td>数値</td><td>開いた回数／最後に開いた日時／登録日時（ミリ秒のタイムスタンプ）</td></tr>
         </tbody>
       </table></div>
