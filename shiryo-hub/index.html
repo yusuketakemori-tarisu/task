@@ -1,15 +1,484 @@
 <!doctype html>
+<!--
+============================================================
+  資料ハブ（index.html）  ― この1ファイルで動きます ―
+------------------------------------------------------------
+  このファイルの中身（上から順に）
+    1) <style>  見た目（CSS）
+         ■ 1. テーマ（色・フォント）  ← 色を変えるならここ
+         ■ 2〜24. 各部品のレイアウト（ヘッダー・一覧・カード・ダイアログ など）
+    2) <body>   画面の部品（HTML）
+         【アイコン】【ヘッダー】【サイドバー】【メイン】【ダイアログ】…
+    3) <script> 動き（JavaScript）
+         ■ JS-1. 設定（件数・表示時間など）  ← 動きの数字を変えるならここ
+         ■ JS-2〜15. 保存・パスの読み取り・描画・操作 など
+  ・変更はメモ帳や VS Code などで開いて編集 → 保存 → ブラウザで F5。
+  ・同じフォルダの hub-data.js（配布用データ）は無くても動きます。
+  ・外部への通信はしません（フォントもPCに入っているものを使用）。
+============================================================
+-->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d91">
 <title>資料ハブ</title>
-<!-- 外部への通信はしません（フォントもPCに入っているものを使用）。オフラインでもそのまま動きます。 -->
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/hub.css">
+<style>
+/* ============================================================
+   ■ 1. テーマ（色・フォント）  ★見た目を変えるときはまずここ
+     ここの値を変えると資料ハブ全体の色・フォントが変わります。
+     ・メインの色を変える … 「メインカラー（青）」の --blue-○○ を変更
+     ・ヘッダーの背景      … --hero（グラデーション）を変更
+     ・ダークモードの色    … この節の後半「ダークモード」を変更
+     ・変更したらブラウザで再読み込み（F5。反映されなければ Ctrl+F5）
+     ※ manual.html にも同じテーマがあります。揃えたいときは両方を同じ値にしてください。
+   ============================================================ */
+
+:root {
+  /* ---- 背景・文字・線 ---- */
+  --bg: #f2f6fc;          /* ページの背景 */
+  --surface: #ffffff;     /* パネル・カードの背景 */
+  --surface-2: #f7f9fd;   /* 入力欄・一段沈んだ背景 */
+  --ink: #0e1a2e;         /* 本文の文字 */
+  --muted: #5a6b85;       /* 補足の文字 */
+  --faint: #93a3bb;       /* さらに薄い文字（パス・件数など） */
+  --line: #e1e8f3;        /* 枠線・区切り線 */
+
+  /* ---- メインカラー（青） ---- */
+  --blue-900: #071f4d;    /* いちばん濃い（通知の背景など） */
+  --blue-800: #0b3d91;    /* 濃い（ボタンのホバー・ヘッダー） */
+  --blue-600: #1e63d6;    /* 基本の青（ボタン・リンク） */
+  --blue-500: #3b82f6;    /* 明るい青（フォーカス枠など） */
+  --blue-100: #e3edfd;    /* 薄い青（選択中の背景） */
+  --blue-50: #f0f5ff;     /* ごく薄い青（ホバー時の背景） */
+  --accent: var(--blue-600);
+  --accent-soft: var(--blue-100);
+
+  /* ---- ヘッダー（上部の帯）の背景 ---- */
+  --hero: linear-gradient(135deg, #071f4d 0%, #0b3d91 45%, #1e63d6 100%);
+
+  /* ---- お気に入り・状態の色 ---- */
+  --star: #f2b01e;  --star-ink: #8a5d00;
+  --danger: #d1343b;
+  --ok: #1f9d5a;
+  --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+
+  /* ---- 影 ---- */
+  --shadow: 0 1px 2px rgb(14 26 46 / .05), 0 4px 16px rgb(14 26 46 / .06);
+  --shadow-lg: 0 12px 40px rgb(7 31 77 / .18);
+
+  /* ---- フォント（PC に標準で入っているものだけを使用。Windows: 游ゴシック/メイリオ、Mac: ヒラギノ） ---- */
+  --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-mono: Consolas, "SF Mono", Menlo, "Cascadia Mono", ui-monospace, "BIZ UDGothic", "MS Gothic", monospace;
+
+  /* ---- ファイルの種類ごとのアイコン色 ---- */
+  --t-pdf: #e0464e;  /* PDF */
+  --t-xls: #1f9d5a;  /* Excel・CSV */
+  --t-doc: #2f6fe4;  /* Word */
+  --t-ppt: #e5732b;  /* PowerPoint */
+  --t-web: #0ea5c6;  /* Web ページ */
+  --t-dir: #d99a1b;  /* フォルダ */
+  --t-app: #7a5af0;  /* アプリのリンク */
+  --t-etc: #6b7c95;  /* その他 */
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   ダークモード（PC の設定がダークモードのときに使われる色）
+   下の2か所は同じ内容です。変えるときは両方変えてください。
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
+    --accent: #5b9bff; --accent-soft: #15305e; --blue-50: #0f2142; --star-ink: #f2c14e;
+    --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
+    --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
+    --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
+  --accent: #5b9bff; --accent-soft: #15305e; --blue-50: #0f2142; --star-ink: #f2c14e;
+  --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
+  --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
+  --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   ■ 2. 全体の基本設定
+     ページ全体の文字・背景・幅など
+   ============================================================ */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14.5px; line-height: 1.6; }
+.container { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }  /* 画面の最大幅 */
+input, select, button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+svg { flex-shrink: 0; }
+
+/* ============================================================
+   ■ 3. ヘッダー（上部の青い帯）
+     ロゴ・右上のボタン・見出し・検索欄・件数の表示
+   ============================================================ */
+.hero { background: var(--hero); color: #fff; position: relative; overflow: hidden; }
+.hero::before { /* 右上のぼんやりした光 */
+  content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(120 180 255 / .35), transparent 65%); pointer-events: none;
+}
+.hero::after { /* 方眼の模様 */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: linear-gradient(to bottom, #000, transparent 90%);
+}
+.hero-inner { position: relative; z-index: 1; padding-top: 26px; padding-bottom: 64px; }  /* 帯の上下の余白 */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .25); display: grid; place-items: center; backdrop-filter: blur(6px); }
+.brand h1 { font-family: var(--font-display); font-weight: 900; font-size: 1.45rem; letter-spacing: .04em; margin: 0; line-height: 1.2; }
+.brand p { margin: 0; font-size: .76rem; color: rgb(255 255 255 / .72); letter-spacing: .04em; }
+.top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.glass-btn { display: inline-flex; align-items: center; gap: 6px; background: rgb(255 255 255 / .1); color: #fff; border: 1px solid rgb(255 255 255 / .22); border-radius: 10px; padding: 7px 12px; font-size: .8rem; font-weight: 500; }
+.glass-btn:hover { background: rgb(255 255 255 / .18); }
+
+.hero-main { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.hero-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.1rem); line-height: 1.35; margin: 0 0 16px; letter-spacing: .02em; text-wrap: balance; }
+.hero-title .pj { display: inline-flex; align-items: center; gap: 10px; }
+.hero-title .pj small { font-size: .7rem; font-weight: 700; letter-spacing: .14em; background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; padding: 2px 10px; }
+.hero-desc { margin: -8px 0 16px; max-width: 680px; font-size: .88rem; color: rgb(255 255 255 / .82); white-space: pre-wrap; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hero-desc[hidden] { display: none; }
+.hero-title em { font-style: normal; background: linear-gradient(90deg, #9cc8ff, #ffffff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.searchbox { position: relative; display: flex; align-items: center; background: #fff; border-radius: 14px; box-shadow: var(--shadow-lg); max-width: 720px; }
+.searchbox svg.lead { position: absolute; left: 16px; color: #6b7c95; pointer-events: none; }
+.searchbox input { flex: 1; min-width: 0; border: 0; background: transparent; color: #0e1a2e; padding: 15px 12px 15px 48px; font-size: 1rem; border-radius: 14px; }
+.searchbox input::placeholder { color: #8a99b0; }
+.searchbox input:focus-visible { outline: none; }
+.searchbox:focus-within { box-shadow: var(--shadow-lg), 0 0 0 4px rgb(91 155 255 / .45); }
+.searchbox .kbd-hint { margin-right: 10px; }
+.add-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--blue-800); border: 0; border-radius: 12px; padding: 0 18px; height: 52px; font-weight: 700; box-shadow: var(--shadow-lg); white-space: nowrap; }
+.add-btn:hover { background: var(--blue-50); }
+.hero-search-row { display: flex; gap: 10px; align-items: stretch; }
+.hero-search-row .searchbox { flex: 1; }
+.stats { display: flex; gap: 10px; }
+.stat { background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .18); border-radius: 12px; padding: 10px 16px; min-width: 96px; backdrop-filter: blur(6px); }
+.stat b { display: block; font-family: var(--font-mono); font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .72rem; color: rgb(255 255 255 / .75); letter-spacing: .06em; }
+
+/* ============================================================
+   ■ 4. 本文のレイアウト（左のメニュー＋右の一覧）
+   ============================================================ */
+.content { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-top: -36px; position: relative; z-index: 2; padding-bottom: 64px; }  /* 220px = 左メニューの幅 */
+.side { position: sticky; top: 16px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); }
+.side h3 { font-size: .7rem; letter-spacing: .12em; color: var(--faint); margin: 12px 10px 6px; font-weight: 700; }
+.side h3:first-child { margin-top: 4px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 10px; padding: 8px 10px; color: var(--muted); font-size: .88rem; }
+.nav button:hover { background: var(--surface-2); color: var(--ink); }
+.nav button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.nav .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav .n { font-family: var(--font-mono); font-size: .72rem; color: var(--faint); }
+.nav button[aria-pressed="true"] .n { color: var(--accent); }
+.nav .dot { width: 8px; height: 8px; border-radius: 3px; background: currentColor; opacity: .55; margin: 0 4px; }
+
+.main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }  /* 白い四角（パネル）。角の丸み = border-radius */
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 16px 10px 18px; }
+.panel-head h2 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; }
+.panel-head h2 .n { font-family: var(--font-mono); font-size: .75rem; color: var(--faint); font-weight: 500; }
+.tools { display: flex; gap: 8px; align-items: center; }
+.select { background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; font-size: .82rem; color: var(--muted); }
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+.seg button { background: transparent; border: 0; border-radius: 7px; width: 32px; height: 28px; display: grid; place-items: center; color: var(--faint); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgb(14 26 46 / .12); }
+
+/* ============================================================
+   ■ 5. お知らせ（Web 経由で開いたときの注意書き）
+   ============================================================ */
+.notice { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 12px 16px; font-size: .84rem; margin: 0; display: flex; gap: 10px; align-items: flex-start; }
+.notice[hidden] { display: none; }
+
+/* ============================================================
+   ■ 6. クイックアクセス（お気に入りのタイル）
+   ============================================================ */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; padding: 0 16px 16px; }  /* 170px = タイル1枚の最小幅 */
+.tile { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: transform .15s, border-color .15s, box-shadow .15s; min-width: 0; }
+.tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
+.tile .t-name { font-weight: 700; font-size: .88rem; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.tile .t-sub { font-size: .72rem; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ============================================================
+   ■ 7. ファイルの種類アイコン（PDF・XLS などの四角）
+     色は 1. テーマの --t-○○ で変更できます
+   ============================================================ */
+.ficon { --c: var(--t-etc); width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); font-family: var(--font-mono); font-size: .62rem; font-weight: 700; letter-spacing: .02em; flex-shrink: 0; }
+.ficon.lg { width: 44px; height: 44px; border-radius: 12px; }
+
+/* ============================================================
+   ■ 8. 一覧（リスト表示）
+   ============================================================ */
+.items { list-style: none; margin: 0; padding: 0 8px 8px; }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 10px; border-radius: 12px; position: relative; }
+.row + .row::before { content: ""; position: absolute; left: 64px; right: 10px; top: 0; border-top: 1px solid var(--line); }
+.row:hover, .row.sel { background: var(--blue-50); }
+.row:hover + .row::before, .row.sel + .row::before, .row:hover::before, .row.sel::before { border-color: transparent; }
+.row.sel { box-shadow: inset 3px 0 0 var(--accent); }
+.r-main { min-width: 0; }
+.r-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.r-name { font-weight: 700; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.r-name:hover { color: var(--accent); }
+.r-path { font-family: var(--font-mono); font-size: .72rem; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.r-meta { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; align-items: center; }
+.pill { font-size: .7rem; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+.pill.g { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
+.pill.tag { color: var(--accent); }
+.r-desc { font-size: .78rem; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.sel .r-desc, .card.sel .r-desc, .row.sel > .acts { display: none; }
+.row, .card { cursor: pointer; }
+
+/* ============================================================
+   ■ 9. 詳細（資料をクリックしたときに開く部分）
+   ============================================================ */
+.detail { grid-column: 1 / -1; margin: 10px 0 4px 54px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; cursor: default; animation: pop .18s ease-out; display: flex; flex-direction: column; gap: 12px; }
+.card .detail { margin: 0; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.d-label { font-size: .68rem; letter-spacing: .12em; color: var(--faint); font-weight: 700; margin: 0 0 4px; }
+.d-desc { margin: 0; font-size: .9rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-desc.empty-desc { color: var(--faint); font-size: .84rem; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.d-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px 16px; margin: 0; }
+.d-info dt { font-size: .68rem; color: var(--faint); letter-spacing: .06em; }
+.d-info dd { margin: 0; font-size: .84rem; font-weight: 500; }
+.d-path { font-family: var(--font-mono); font-size: .76rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; user-select: all; color: var(--muted); }
+.d-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-actions .btn { height: 36px; font-size: .84rem; }
+
+/* ============================================================
+   ■ 10. タイルにマウスを乗せたときのポップアップ
+   ============================================================ */
+#peek { position: fixed; z-index: 20; width: 300px; max-width: calc(100vw - 32px); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 14px 16px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+#peek.show { opacity: 1; transform: none; }
+#peek .pk-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+#peek .pk-name { font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+#peek .pk-type { font-size: .72rem; color: var(--faint); }
+#peek .pk-desc { font-size: .84rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+#peek .pk-desc.none { color: var(--faint); }
+#peek .pk-path { font-family: var(--font-mono); font-size: .7rem; color: var(--faint); overflow-wrap: anywhere; }
+
+/* ============================================================
+   ■ 11. 一覧の小さなボタン（コピー・フォルダ・編集・★）
+   ============================================================ */
+.r-stat { font-size: .7rem; color: var(--faint); font-family: var(--font-mono); }
+.acts { display: flex; gap: 4px; opacity: .0; transition: opacity .15s; }
+.row:hover .acts, .row.sel .acts, .row:focus-within .acts, .card:hover .acts, .card:focus-within .acts { opacity: 1; }
+@media (hover: none) { .acts { opacity: 1; } }
+.ibtn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: inline-grid; place-items: center; text-decoration: none; }
+.ibtn:hover { color: var(--accent); border-color: var(--accent); background: var(--blue-50); }
+.star { background: none; border: 0; padding: 2px; color: var(--line); display: inline-grid; place-items: center; border-radius: 6px; }
+.star:hover { color: var(--star); }
+.star[aria-pressed="true"] { color: var(--star); }
+
+/* ============================================================
+   ■ 12. カード表示
+   ============================================================ */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 0 16px 16px; list-style: none; margin: 0; }  /* 230px = カード1枚の最小幅 */
+.card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); min-width: 0; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card:hover, .card.sel { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); box-shadow: var(--shadow); }
+.card.sel { box-shadow: 0 0 0 2px var(--accent); }
+.card .c-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card .r-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.card .acts { margin-top: auto; justify-content: flex-end; }
+
+/* ============================================================
+   ■ 13. 資料が無いとき・見つからないときの表示
+   ============================================================ */
+.empty { padding: 56px 20px; text-align: center; color: var(--muted); }
+.empty .big { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.empty h4 { font-family: var(--font-display); color: var(--ink); font-size: 1.05rem; margin: 0 0 6px; }
+.empty p { margin: 0 0 16px; font-size: .86rem; }
+
+/* ============================================================
+   ■ 14. ボタン
+   ============================================================ */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--blue-600); color: #fff; border: 0; border-radius: 10px; padding: 0 16px; height: 40px; font-weight: 700; white-space: nowrap; }
+.btn:hover { background: var(--blue-800); }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--blue-50); border-color: var(--accent); }
+.btn.danger { background: transparent; color: var(--danger); border: 1px solid transparent; padding: 0 10px; }
+.btn.danger:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+/* ============================================================
+   ■ 15. 画面下のヒント・キーボード表記
+   ============================================================ */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: .74rem; color: var(--faint); padding: 0 4px; }
+.foot span { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: var(--surface); color: var(--muted); }
+.kbd-hint { font-family: var(--font-mono); font-size: .72rem; color: #6b7c95; border: 1px solid #d6dfec; border-radius: 6px; padding: 1px 7px; }
+
+/* ============================================================
+   ■ 16. ダイアログ（追加・編集・書き出しなどの画面）
+   ============================================================ */
+dialog { border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); padding: 0; width: min(600px, calc(100vw - 32px)); box-shadow: var(--shadow-lg); }
+dialog::backdrop { background: rgb(7 20 45 / .5); backdrop-filter: blur(3px); }
+dialog form { display: flex; flex-direction: column; }
+.d-head { padding: 20px 22px 0; display: flex; align-items: center; gap: 12px; }
+.d-head .ficon { --c: var(--accent); }
+.d-head h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.d-head p { margin: 0; font-size: .78rem; color: var(--muted); }
+.d-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+.d-foot { padding: 14px 22px; display: flex; gap: 8px; justify-content: flex-end; align-items: center; background: var(--surface-2); border-top: 1px solid var(--line); border-radius: 0 0 18px 18px; }
+.d-foot .spacer { flex: 1; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: .78rem; font-weight: 500; color: var(--muted); }
+.field input, .field textarea { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .9rem; color: var(--ink); font-weight: 400; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); background: var(--surface); }
+.field textarea { min-height: 110px; resize: vertical; font-family: var(--font-mono); font-size: .82rem; line-height: 1.7; }
+.field .mono { font-family: var(--font-mono); font-size: .82rem; }
+.field textarea.plain { font-family: var(--font-body); font-size: .9rem; min-height: 84px; line-height: 1.7; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hint { font-size: .74rem; color: var(--faint); margin: 0; line-height: 1.6; }
+.preview { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; max-height: 210px; overflow: auto; }
+.preview:empty { display: none; }
+.preview li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); font-size: .82rem; }
+.preview li:first-child { border-top: 0; }
+.preview .ficon { width: 32px; height: 32px; border-radius: 9px; font-size: .56rem; }
+.preview .pn { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preview .pp { font-family: var(--font-mono); font-size: .7rem; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preview .dup { font-size: .7rem; color: var(--danger); }
+.preview .ok { font-size: .7rem; color: var(--t-xls); }
+
+/* ============================================================
+   ■ 17. 書き出し・削除の選択肢ボタン
+   ============================================================ */
+.choice { display: flex; flex-direction: column; gap: 4px; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--ink); }
+.choice:hover { border-color: var(--accent); background: var(--blue-50); }
+.choice b { color: var(--accent); }
+.choice span { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+/* ============================================================
+   ■ 18. プロジェクトのタブ（ヘッダー内）
+   ============================================================ */
+.projbar { margin-top: 22px; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.projbar::-webkit-scrollbar { display: none; }
+.projbar .plabel { font-size: .68rem; letter-spacing: .14em; color: rgb(255 255 255 / .6); margin-right: 4px; white-space: nowrap; font-weight: 700; }
+.ptab { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; background: rgb(255 255 255 / .08); color: #fff; border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; padding: 5px 14px; font-size: .84rem; }
+.ptab:hover { background: rgb(255 255 255 / .16); }
+.ptab[aria-pressed="true"] { background: #fff; color: var(--blue-800); border-color: #fff; font-weight: 700; box-shadow: 0 4px 14px rgb(7 31 77 / .25); }
+.ptab .n { font-family: var(--font-mono); font-size: .7rem; opacity: .7; }
+.ptab.new { background: transparent; border-style: dashed; color: rgb(255 255 255 / .85); }
+.ptab-edit { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; display: inline-grid; place-items: center; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .2); color: #fff; margin-left: -2px; }
+.ptab-edit:hover { background: rgb(255 255 255 / .2); }
+
+/* ============================================================
+   ■ 19. 並べ替え（⋮⋮ のつまみ・ドラッグ中の表示）
+   ============================================================ */
+.grip { width: 20px; height: 36px; border: 0; background: none; color: var(--faint); cursor: grab; touch-action: none; display: grid; place-items: center; border-radius: 6px; opacity: .45; padding: 0; }
+.grip:hover { background: var(--surface-2); color: var(--accent); opacity: 1; }
+.row:hover .grip, .card:hover .grip, .row.sel .grip { opacity: 1; }
+@media (hover: none) { .grip { opacity: 1; } }
+.row.manual { grid-template-columns: 20px 40px minmax(0, 1fr) auto; gap: 12px; padding-left: 2px; }
+.row.manual .detail { margin-left: 72px; }
+.row.manual + .row::before { left: 74px; }
+.card { position: relative; }
+.c-tools { display: flex; align-items: center; gap: 2px; }
+.dragging { opacity: .4; }
+body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
+.drop-before::after, .drop-after::after { content: ""; position: absolute; background: var(--accent); border-radius: 3px; z-index: 3; pointer-events: none; }
+.row.drop-before::after { left: 8px; right: 8px; top: -2px; height: 3px; }
+.row.drop-after::after { left: 8px; right: 8px; bottom: -2px; height: 3px; }
+.card.drop-before::after, .tile.drop-before::after { top: 8px; bottom: 8px; left: -7px; width: 3px; }
+.card.drop-after::after, .tile.drop-after::after { top: 8px; bottom: 8px; right: -7px; width: 3px; }
+
+/* ============================================================
+   ■ 20. タイルの ⋮⋮ と ★
+   ============================================================ */
+.tile-link { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; min-width: 0; }
+.tile-tools { position: absolute; top: 8px; right: 8px; display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+.tile:hover .tile-tools, .tile:focus-within .tile-tools { opacity: 1; }
+@media (hover: none) { .tile-tools { opacity: 1; } }
+.tile-tools .grip { height: 28px; width: 22px; }
+
+/* ============================================================
+   ■ 21. プロジェクトの表示・選択（ラベル・選択ボタン・お気に入り切り替え）
+   ============================================================ */
+.pill.p { background: transparent; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--accent); }
+.pill.c { background: transparent; color: var(--faint); }
+.chipset { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 4px 12px; font-size: .82rem; color: var(--muted); font-weight: 400; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.chip-new { border: 1px dashed var(--line); border-radius: 999px; padding: 4px 12px; width: 190px; max-width: 100%; background: transparent; font-size: .82rem; color: var(--ink); }
+.chip-new:focus { outline: none; border-color: var(--accent); border-style: solid; }
+.field .sub { font-weight: 400; color: var(--faint); font-size: .74rem; }
+.favtoggle { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 7px 14px; color: var(--muted); font-size: .86rem; font-weight: 500; }
+.favtoggle svg { color: var(--faint); }
+.favtoggle[aria-pressed="true"] { border-color: var(--star); background: color-mix(in srgb, var(--star) 14%, transparent); color: var(--star-ink); }
+.favtoggle[aria-pressed="true"] svg { color: var(--star); }
+.err { color: var(--danger); font-size: .8rem; margin: -6px 0 0; }
+.err[hidden] { display: none; }
+.d-order { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.d-order span { font-size: .72rem; color: var(--faint); margin-right: 2px; }
+.d-actions .ibtn { width: 36px; height: 36px; }
+.btn.fav-on { color: var(--star-ink); border-color: var(--star); background: color-mix(in srgb, var(--star) 12%, transparent); }
+
+/* ============================================================
+   ■ 22. 使い方（manual.html）へのリンク
+   ============================================================ */
+.hint a, .foot a, .d-head p a, .notice a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+.notice a { color: inherit; }
+
+/* ============================================================
+   ■ 23. 画面下に出る通知（「保存しました」など）
+   ============================================================ */
+#toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); background: var(--blue-900); color: #fff; padding: 10px 18px 10px 14px; border-radius: 12px; font-size: .84rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); box-shadow: var(--shadow-lg); display: flex; gap: 10px; align-items: center; z-index: 10; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast .tick { width: 22px; height: 22px; border-radius: 50%; background: var(--blue-500); display: grid; place-items: center; flex-shrink: 0; }
+#toast .msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ============================================================
+   ■ 24. タブレット・スマホ向けの調整
+     860px 以下：サイドバーを上に横並び
+     560px 以下：スマホ向けに縦並び
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero-main { grid-template-columns: 1fr; }
+  .stats { order: -1; }
+  .content { grid-template-columns: minmax(0, 1fr); margin-top: -28px; }
+  .side { position: static; padding: 8px; min-width: 0; }
+  .side h3 { display: none; }
+  .navs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav { flex-direction: row; gap: 4px; }
+  .nav button { width: auto; white-space: nowrap; padding: 6px 12px; }
+  .nav .dot { display: none; }
+  .nav + .nav { border-left: 1px solid var(--line); padding-left: 4px; }
+}
+@media (max-width: 560px) {
+  .hero-inner { padding-top: 18px; padding-bottom: 52px; }
+  .hero-main { margin-top: 22px; }
+  .hero-search-row { flex-direction: column; }
+  .add-btn { height: 46px; justify-content: center; }
+  .searchbox .kbd-hint { display: none; }
+  .stat { min-width: 0; flex: 1; padding: 8px 12px; }
+  .stat b { font-size: 1.2rem; }
+  .row { grid-template-columns: 40px minmax(0, 1fr); }
+  .row .acts { grid-column: 2; justify-content: flex-start; }
+  .detail, .row.manual .detail { margin-left: 0; }
+  .row.manual { grid-template-columns: 20px 40px minmax(0, 1fr); }
+  .row.manual .acts { grid-column: 3; }
+  .d-order { margin-left: 0; }
+  .grid2 { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 12px 12px; gap: 8px; }
+  .tile { padding: 12px; }
+  .top-actions .glass-btn span { display: none; }
+}
+</style>
 </head>
 <body>
+<!-- ===== 【アイコン】画面で使う絵（SVG）。#i-○○ の名前で呼び出します ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
@@ -38,6 +507,7 @@
   </defs>
 </svg>
 
+<!-- ===== 【ヘッダー】タイトル・検索・追加ボタン・プロジェクトのタブ ===== -->
 <header class="hero">
   <div class="container hero-inner">
     <div class="topbar">
@@ -76,6 +546,7 @@
   </div>
 </header>
 
+<!-- ===== 【本文】左：サイドバー（絞り込み）／右：クイックアクセスと一覧 ===== -->
 <div class="container content">
   <aside class="side">
     <div class="navs">
@@ -124,6 +595,7 @@
   </main>
 </div>
 
+<!-- ===== 【ダイアログ】追加 ===== -->
 <dialog id="add">
   <form method="dialog" id="add-form" autocomplete="off">
     <div class="d-head">
@@ -155,6 +627,7 @@
   </form>
 </dialog>
 
+<!-- ===== 【ダイアログ】編集 ===== -->
 <dialog id="edit">
   <form method="dialog" id="edit-form" autocomplete="off">
     <div class="d-head">
@@ -184,6 +657,7 @@
 </dialog>
 <datalist id="group-list"></datalist>
 
+<!-- ===== 【ダイアログ】プロジェクトの追加・編集 ===== -->
 <dialog id="proj">
   <form method="dialog" id="proj-form" autocomplete="off">
     <div class="d-head">
@@ -205,6 +679,7 @@
   </form>
 </dialog>
 
+<!-- ===== 【ダイアログ】プロジェクトの削除確認 ===== -->
 <dialog id="pdel">
   <form method="dialog">
     <div class="d-head">
@@ -219,6 +694,7 @@
   </form>
 </dialog>
 
+<!-- ===== 【ダイアログ】書き出し・読み込み ===== -->
 <dialog id="export">
   <form method="dialog">
     <div class="d-head">
@@ -239,12 +715,941 @@
   </form>
 </dialog>
 
+<!-- ===== 【小窓】タイルの説明（peek）と画面下の通知（toast） ===== -->
 <div id="peek" aria-hidden="true"></div>
 <div id="toast" role="status"><span class="tick"><svg width="14" height="14"><use href="#i-check"/></svg></span><span class="msg"></span></div>
 
 <!-- 配布用データ（同じフォルダの hub-data.js）。無くても動きます。 -->
 <script src="hub-data.js"></script>
-<!-- 動作（js/hub.js） -->
-<script src="js/hub.js"></script>
+<!-- ===== 【動き】JavaScript ===== -->
+<script>
+(function () {
+  "use strict";
+  /* ============================================================
+     ■ JS-1. 設定（ここの数字を変えると動きが変わります）
+     ============================================================ */
+  const CONFIG = {
+    quickMax: 12,        // クイックアクセスに並べるお気に入りの最大数
+    recentMax: 30,       // 「最近開いた」に出す件数
+    newDays: 7,          // 追加してから何日間「NEW」扱いにするか
+    toastMs: 2600,       // 画面下の通知を表示しておく時間（ミリ秒）
+    peekDelayMs: 250,    // タイルにマウスを乗せてから説明を出すまでの時間（ミリ秒）
+    dragScrollEdge: 70,  // ドラッグ中、画面の上下端から何px以内で自動スクロールするか
+  };
+
+  // 保存先の名前（変えると今までのデータが見えなくなるので通常は変えない）
+  const KEY = "shiryo-hub-v1";
+  const PKEY = KEY + "-projects";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const icon = (id, size) => `<svg width="${size || 16}" height="${size || 16}"><use href="#${id}"/></svg>`;
+  const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem(KEY + ":" + k); localStorage.setItem(KEY + ":" + k, v); } catch {} return null; };
+  // ダイアログを開く（Esc で閉じたとき前回の「OK」が残らないよう毎回リセット）
+  const openDialog = (d) => { d.returnValue = ""; d.showModal(); };
+
+  /* ============================================================
+     ■ JS-2. データの保存・読み込み
+       localStorage に保存します。古い形式のデータもここで補います。
+     ============================================================ */
+  function load() { try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
+  function loadProjects() {
+    try {
+      const a = JSON.parse(localStorage.getItem(PKEY) || "[]");
+      return Array.isArray(a) ? a.filter((p) => p && p.name).map((p) => ({ name: String(p.name), note: String(p.note || "") })) : [];
+    } catch { return []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(PKEY, JSON.stringify(projects)); }
+    catch { toast("保存できませんでした（ブラウザの保存領域が使えません）"); }
+  }
+  let items = load();
+  let projects = loadProjects();
+  const hasProject = (name) => projects.some((p) => p.name === name);
+  function ensureProject(name, note) {
+    name = String(name || "").trim();
+    if (name && !hasProject(name)) projects.push({ name, note: note || "" });
+    return name;
+  }
+  // 古いデータにはプロジェクト・並び順がないので補う
+  (function normalize() {
+    let max = -1;
+    items.forEach((i) => { if (typeof i.order === "number") max = Math.max(max, i.order); });
+    items.forEach((i) => {
+      if (!Array.isArray(i.projects)) i.projects = [];
+      if (typeof i.order !== "number") i.order = ++max;
+      i.projects.forEach((p) => ensureProject(p));
+    });
+  })();
+
+  let cur = pref("project") || "";                 // "" = すべてのプロジェクト
+  if (cur && !hasProject(cur)) cur = "";
+  let filter = pref("group") || "__all";
+  let view = pref("view") || "list";
+  let sel = -1;
+  let editingId = null;
+  $("sort").value = pref("sort") || "manual";
+  if (!$("sort").value) $("sort").value = "manual";
+
+  /* ============================================================
+     ■ JS-3. パス・URL の読み取り
+       C:\… / \\サーバー\… / https://… などを判定し、開くためのリンクに変えます。
+       種類アイコン（PDF・Excel など）の割り当てもここです。
+     ============================================================ */
+  function clean(raw) {
+    let s = String(raw || "").trim();
+    if (/^".*"$/.test(s) || /^'.*'$/.test(s)) s = s.slice(1, -1).trim(); // Windows の「パスのコピー」は "" 付き
+    return s;
+  }
+  const encSegs = (segs) => segs.map((p) => encodeURIComponent(p)).join("/");
+  function parse(raw) {
+    const s = clean(raw);
+    let kind = "unknown", href = null;
+    if (/^file:/i.test(s)) { kind = "file"; href = s; }
+    else if (/^https?:\/\//i.test(s)) { kind = "web"; href = s; }
+    else if (/^[a-z]:([\\/]|$)/i.test(s)) {                // C:\foo\bar
+      kind = "file";
+      href = "file:///" + s[0].toUpperCase() + ":/" + encSegs(s.slice(2).split(/[\\/]+/).filter(Boolean)) + (/[\\/]$/.test(s) ? "/" : "");
+    }
+    else if (/^(\\\\|\/\/)[^\\/]/.test(s)) {               // \\server\share\foo
+      kind = "file";
+      const segs = s.slice(2).split(/[\\/]+/).filter(Boolean);
+      href = "file://" + segs.shift() + "/" + encSegs(segs) + (/[\\/]$/.test(s) ? "/" : "");
+    }
+    else if (/^\//.test(s)) {                               // /Users/me/foo
+      kind = "file";
+      href = "file:///" + encSegs(s.split("/").filter(Boolean)) + (/\/$/.test(s) ? "/" : "");
+    }
+    else if (/^[a-z][a-z0-9+.-]+:/i.test(s) && !/^(javascript|data|vbscript):/i.test(s)) { kind = "app"; href = s; }
+    else if (/^www\.|^[\w-]+(\.[\w-]+)+(\/|$)/i.test(s)) { kind = "web"; href = "https://" + s; }
+
+    let base = "";
+    try {
+      const u = href ? new URL(href) : null;
+      const p = u ? decodeURIComponent(u.pathname) : s;
+      base = p.split(/[\\/]/).filter(Boolean).pop() || (u ? u.hostname : s);
+      if (kind === "web" && u && (u.pathname === "/" || !u.pathname)) base = u.hostname;
+    } catch { base = s.split(/[\\/]/).filter(Boolean).pop() || s; }
+    const m = /\.([a-z0-9]{1,6})$/i.exec(base);
+    let ext = m ? m[1].toLowerCase() : "";
+    const isDir = kind === "file" && (!ext || /[\\/]$/.test(s));
+    if (kind === "web" && !/\.(pdf|xlsx?|xlsm|csv|docx?|pptx?)$/i.test(base)) ext = "";
+    return { raw: s, kind, href, ext, isDir, base };
+  }
+  function typeOf(p) {
+    if (p.isDir) return { c: "--t-dir", svg: "i-folder-fill", label: "フォルダ" };
+    const e = p.ext;
+    if (e === "pdf") return { c: "--t-pdf", txt: "PDF", label: "PDF" };
+    if (/^(xlsx?|xlsm|csv|tsv)$/.test(e)) return { c: "--t-xls", txt: e === "csv" ? "CSV" : "XLS", label: "Excel" };
+    if (/^(docx?|rtf)$/.test(e)) return { c: "--t-doc", txt: "DOC", label: "Word" };
+    if (/^pptx?$/.test(e)) return { c: "--t-ppt", txt: "PPT", label: "PowerPoint" };
+    if (p.kind === "web") return { c: "--t-web", svg: "i-globe", label: "Web" };
+    if (p.kind === "app") return { c: "--t-app", svg: "i-bolt", label: "アプリ" };
+    if (e) return { c: "--t-etc", txt: e.slice(0, 4).toUpperCase(), label: e.toUpperCase() };
+    return { c: "--t-etc", txt: "?", label: "不明" };
+  }
+  function ficon(p, cls) {
+    const t = typeOf(p);
+    return `<span class="ficon ${cls || ""}" style="--c:var(${t.c})" title="${esc(t.label)}">${t.svg ? icon(t.svg, 20) : t.txt}</span>`;
+  }
+  const stripExt = (name) => name.replace(/\.[a-z0-9]{1,6}$/i, "") || name;
+
+  /* ============================================================
+     ■ JS-4. 資料データの作成
+       1件の資料 {id, name, target, desc, group, projects, fav, order, …} を作ります。
+     ============================================================ */
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const nextOrder = () => items.reduce((m, i) => Math.max(m, typeof i.order === "number" ? i.order : -1), -1) + 1;
+  function makeItem(target, extra) {
+    const p = parse(target);
+    return Object.assign({
+      id: uid(), target: p.raw, name: stripExt(p.base), group: "", tags: [], note: "", projects: [],
+      fav: false, order: nextOrder(), opens: 0, lastOpened: 0, created: Date.now()
+    }, extra || {});
+  }
+  // "表示名 | パス" → {name, target}。行頭が URL スキーム（https:, ms-excel: など。1文字ドライブ C: は除く）なら | は区切りにしない
+  function splitLine(line) {
+    line = line.trim();
+    const bar = line.indexOf("|");
+    if (bar > 0 && !/^[a-z][a-z0-9+.-]+:/i.test(line)) return { name: line.slice(0, bar).trim(), target: clean(line.slice(bar + 1)) };
+    return { name: "", target: clean(line) };
+  }
+  const keyOf = (t) => clean(t).toLowerCase();
+  const cleanProjects = (arr) => [...new Set((Array.isArray(arr) ? arr : []).map((x) => String(x).trim()).filter(Boolean))];
+  function addMany(lines, opts) {
+    opts = opts || {};
+    const known = new Set(items.map((i) => keyOf(i.target)));
+    const projs = cleanProjects(opts.projects);
+    projs.forEach((p) => ensureProject(p));
+    let added = 0, dup = 0;
+    for (const line of lines) {
+      if (!line.trim() || line.trim().startsWith("#")) continue;
+      const { name, target } = splitLine(line);
+      if (!target) continue;
+      if (known.has(keyOf(target))) { dup++; continue; }
+      known.add(keyOf(target));
+      const it = makeItem(target, { group: (opts.group || "").trim(), note: opts.desc || "", projects: projs.slice(), fav: !!opts.fav });
+      if (name) it.name = name;
+      items.push(it); added++;
+    }
+    save(); render();
+    toast(added ? `${added} 件追加しました` + (dup ? `（重複 ${dup} 件はスキップ）` : "") : "すでに登録済みです");
+    return added;
+  }
+
+  /* ============================================================
+     ■ JS-5. 表示する資料の絞り込み・並べ替え
+       プロジェクト・グループ・検索・並び順で、画面に出す資料を決めます。
+     ============================================================ */
+  const isCommon = (i) => !i.projects.length;
+  const inScope = (i) => !cur || isCommon(i) || i.projects.includes(cur);
+  const scoped = () => items.filter(inScope);
+  const byOrder = (a, b) => a.order - b.order;
+  const isManual = () => $("sort").value === "manual" && filter !== "__recent";
+
+  function groups(list) {
+    const map = new Map();
+    for (const i of list) { const g = i.group || ""; map.set(g, (map.get(g) || 0) + 1); }
+    return [...map.entries()].sort((a, b) => (a[0] === "") - (b[0] === "") || a[0].localeCompare(b[0], "ja"));
+  }
+  function visible() {
+    const q = $("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const arr = scoped().filter((i) => {
+      if (filter === "__fav" && !i.fav) return false;
+      if (filter === "__recent" && !i.lastOpened) return false;
+      if (filter === "__only" && !(cur && i.projects.includes(cur))) return false;
+      if (filter === "__common" && !isCommon(i)) return false;
+      if (filter.startsWith("g:") && (i.group || "") !== filter.slice(2)) return false;
+      if (!q.length) return true;
+      const hay = [i.name, i.target, i.group, i.note, (i.tags || []).join(" "), i.projects.join(" ")].join(" ").toLowerCase();
+      return q.every((w) => hay.includes(w.replace(/^#/, "")));
+    });
+    if (filter === "__recent") return arr.sort((a, b) => b.lastOpened - a.lastOpened).slice(0, CONFIG.recentMax);
+    const by = {
+      manual: byOrder,
+      freq: (a, b) => b.opens - a.opens || b.lastOpened - a.lastOpened || byOrder(a, b),
+      recent: (a, b) => b.lastOpened - a.lastOpened || b.created - a.created,
+      name: (a, b) => a.name.localeCompare(b.name, "ja", { numeric: true }),
+      added: (a, b) => b.created - a.created
+    }[$("sort").value] || byOrder;
+    return arr.sort(by);
+  }
+
+  /* ============================================================
+     ■ JS-6. 画面部品の HTML
+       一覧の行・カード・詳細パネルの HTML を作ります。
+     ============================================================ */
+  function ago(t) {
+    if (!t) return "";
+    const d = (Date.now() - t) / 1000;
+    if (d < 60) return "たった今";
+    if (d < 3600) return Math.floor(d / 60) + "分前";
+    if (d < 86400) return Math.floor(d / 3600) + "時間前";
+    if (d < 86400 * 30) return Math.floor(d / 86400) + "日前";
+    return new Date(t).toLocaleDateString("ja-JP");
+  }
+  function fmtDate(t) { return t ? new Date(t).toLocaleDateString("ja-JP", { year: "numeric", month: "short", day: "numeric" }) : "—"; }
+  function linkAttrs(it, p) {
+    return p.href ? `href="${esc(p.href)}" target="_blank" rel="noopener" data-open="${it.id}"` : `href="#" data-open="${it.id}"`;
+  }
+  const folderHref = (p) => esc(p.href.replace(/\/[^/]*$/, "/"));
+  function actions(it, p) {
+    return `<div class="acts">
+      <button class="ibtn" type="button" data-copy="${it.id}" title="パスをコピー" aria-label="パスをコピー">${icon("i-copy")}</button>
+      ${p.kind === "file" && !p.isDir ? `<a class="ibtn" href="${folderHref(p)}" target="_blank" rel="noopener" data-folder="${it.id}" title="保存先フォルダを開く" aria-label="保存先フォルダを開く">${icon("i-folder")}</a>` : ""}
+      <button class="ibtn" type="button" data-edit="${it.id}" title="編集" aria-label="編集">${icon("i-edit")}</button>
+    </div>`;
+  }
+  function projPills(it) {
+    if (cur) {
+      if (isCommon(it)) return `<span class="pill c" title="すべてのプロジェクトに表示">共通</span>`;
+      return it.projects.filter((p) => p !== cur).map((p) => `<span class="pill p">${esc(p)}</span>`).join("");
+    }
+    return it.projects.map((p) => `<span class="pill p">${esc(p)}</span>`).join("");
+  }
+  function metaHtml(it) {
+    return [
+      projPills(it),
+      it.group && !filter.startsWith("g:") ? `<span class="pill g">${esc(it.group)}</span>` : "",
+      ...(it.tags || []).map((t) => `<span class="pill tag">#${esc(t)}</span>`),
+      it.opens ? `<span class="r-stat">${it.opens}回 · ${ago(it.lastOpened)}</span>` : ""
+    ].join("");
+  }
+  const starBtn = (it) => `<button class="star" type="button" data-fav="${it.id}" aria-pressed="${!!it.fav}" title="${it.fav ? "お気に入りから外す" : "お気に入りに追加"}" aria-label="お気に入り">${icon("i-star", 16)}</button>`;
+  const gripBtn = (it) => `<button class="grip" type="button" data-grip title="ドラッグで並べ替え" aria-label="${esc(it.name)} を並べ替え">${icon("i-grip", 16)}</button>`;
+
+  function detailHtml(it, p) {
+    const t = typeOf(p);
+    const desc = it.note
+      ? `<p class="d-desc">${esc(it.note)}</p>`
+      : `<p class="d-desc empty-desc">説明はまだありません。<button type="button" class="linkish" data-edit="${it.id}">説明を書く</button></p>`;
+    const order = isManual() ? `<span class="d-order"><span>並び順</span>
+        <button class="ibtn" type="button" data-move="top" data-mid="${it.id}" title="一番上へ" aria-label="一番上へ">${icon("i-top")}</button>
+        <button class="ibtn" type="button" data-move="up" data-mid="${it.id}" title="1つ上へ（Alt+↑）" aria-label="1つ上へ">${icon("i-chev-up")}</button>
+        <button class="ibtn" type="button" data-move="down" data-mid="${it.id}" title="1つ下へ（Alt+↓）" aria-label="1つ下へ">${icon("i-chev-down")}</button></span>` : "";
+    return `<div class="detail" data-detail>
+      <div><p class="d-label">説明</p>${desc}</div>
+      <dl class="d-info">
+        <div><dt>種類</dt><dd>${esc(t.label)}</dd></div>
+        <div><dt>プロジェクト</dt><dd>${it.projects.length ? esc(it.projects.join("、")) : "共通（すべて）"}</dd></div>
+        <div><dt>グループ</dt><dd>${esc(it.group || "未分類")}</dd></div>
+        <div><dt>開いた回数</dt><dd>${it.opens || 0} 回</dd></div>
+        <div><dt>最後に開いた</dt><dd>${it.lastOpened ? ago(it.lastOpened) : "—"}</dd></div>
+        <div><dt>登録日</dt><dd>${fmtDate(it.created)}</dd></div>
+      </dl>
+      <div class="d-path">${esc(it.target)}</div>
+      <div class="d-actions">
+        <a class="btn" style="text-decoration:none" ${linkAttrs(it, p)}>開く</a>
+        <button class="btn ghost" type="button" data-copy="${it.id}">${icon("i-copy")}パスをコピー</button>
+        ${p.kind === "file" && !p.isDir ? `<a class="btn ghost" style="text-decoration:none" href="${folderHref(p)}" target="_blank" rel="noopener" data-folder="${it.id}">${icon("i-folder")}保存先フォルダ</a>` : ""}
+        <button class="btn ghost${it.fav ? " fav-on" : ""}" type="button" data-fav="${it.id}">${icon("i-star")}${it.fav ? "お気に入り済み" : "お気に入りに追加"}</button>
+        <button class="btn ghost" type="button" data-edit="${it.id}">${icon("i-edit")}編集</button>
+        ${order}
+      </div>
+    </div>`;
+  }
+
+  /* ============================================================
+     ■ JS-7. 画面の描画
+       タブ・クイックアクセス・一覧をまとめて描き直します。
+     ============================================================ */
+  let shown = [];
+  function render() {
+    if (cur && !hasProject(cur)) cur = "";
+    if ((filter === "__only") && !cur) filter = "__all";
+    const sc = scoped();
+    const gs = groups(sc);
+    if (filter.startsWith("g:") && !gs.some(([g]) => g === filter.slice(2))) filter = "__all";
+    const favs = sc.filter((i) => i.fav);
+    const weekAgo = Date.now() - CONFIG.newDays * 86400e3;
+
+    // プロジェクトのタブ
+    const ptab = (val, label, n) => `<button type="button" class="ptab" data-proj="${esc(val)}" aria-pressed="${cur === val}">${val ? icon("i-case", 14) : icon("i-layers", 14)}${esc(label)}<span class="n">${n}</span></button>`;
+    $("projbar").innerHTML = `<span class="plabel">PROJECT</span>` +
+      ptab("", "すべて", items.length) +
+      projects.map((p) => ptab(p.name, p.name, items.filter((i) => i.projects.includes(p.name)).length) +
+        (cur === p.name ? `<button type="button" class="ptab-edit" data-proj-edit title="プロジェクトを編集" aria-label="プロジェクトを編集">${icon("i-edit", 14)}</button>` : "")).join("") +
+      `<button type="button" class="ptab new" data-proj-new>${icon("i-plus", 14)}プロジェクト</button>`;
+    const P = cur ? projects.find((p) => p.name === cur) : null;
+    $("hero-title").innerHTML = P ? `<span class="pj"><small>PROJECT</small></span> ${esc(P.name)}` : `必要な資料に、<em>すぐ届く。</em>`;
+    $("hero-desc").textContent = P ? P.note : "";
+    $("hero-desc").hidden = !(P && P.note);
+
+    $("st-all").textContent = sc.length;
+    $("st-fav").textContent = favs.length;
+    $("st-week").textContent = sc.filter((i) => i.lastOpened > weekAgo).length;
+
+    const navBtn = (val, label, n, ic) => `<button type="button" data-f="${esc(val)}" aria-pressed="${filter === val}">${ic}<span class="lbl">${esc(label)}</span><span class="n">${n}</span></button>`;
+    $("nav-lib").innerHTML =
+      navBtn("__all", "すべて", sc.length, icon("i-layers", 17)) +
+      (cur ? navBtn("__only", "専用の資料", sc.filter((i) => i.projects.includes(cur)).length, icon("i-case", 17)) +
+             navBtn("__common", "共通の資料", sc.filter(isCommon).length, icon("i-globe", 17)) : "") +
+      navBtn("__fav", "お気に入り", favs.length, icon("i-star", 17)) +
+      navBtn("__recent", "最近開いた", sc.filter((i) => i.lastOpened).length, icon("i-clock", 17));
+    $("nav-grp").innerHTML = gs.length && !(gs.length === 1 && gs[0][0] === "")
+      ? gs.map(([g, n]) => navBtn("g:" + g, g || "未分類", n, `<span class="dot"></span>`)).join("")
+      : `<p class="hint" style="padding:4px 10px">資料にグループを付けるとここに並びます</p>`;
+    $("group-list").innerHTML = groups(items).filter(([g]) => g).map(([g]) => `<option value="${esc(g)}">`).join("");
+
+    // クイックアクセス（お気に入りを自分で決めた順に表示。ドラッグで並べ替え）
+    const q = $("search").value.trim();
+    const showTiles = filter === "__all" && !q && favs.length > 0;
+    $("quick-panel").hidden = !showTiles;
+    if (showTiles) {
+      $("tiles").innerHTML = favs.slice().sort(byOrder).slice(0, CONFIG.quickMax).map((it) => {
+        const p = parse(it.target);
+        return `<div class="tile" data-id="${it.id}" data-peek="${it.id}">
+          <a class="tile-link" ${linkAttrs(it, p)}>${ficon(p, "lg")}<div style="min-width:0"><div class="t-name">${esc(it.name || p.base)}</div><div class="t-sub">${esc(it.group || typeOf(p).label)}</div></div></a>
+          <div class="tile-tools">${gripBtn(it)}${starBtn(it)}</div></div>`;
+      }).join("");
+    }
+
+    // 一覧
+    const titles = { __all: "すべての資料", __fav: "お気に入り", __recent: "最近開いた資料", __only: "このプロジェクト専用の資料", __common: "共通の資料" };
+    $("list-title").firstChild.textContent = (titles[filter] || (filter.slice(2) || "未分類")) + " ";
+    shown = visible();
+    if (sel >= shown.length) sel = shown.length - 1;
+    $("list-count").textContent = shown.length + " 件";
+    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    const manual = isManual();
+
+    const list = $("list");
+    if (!items.length) {
+      list.innerHTML = `<div class="empty"><div class="big">${icon("i-layers", 30)}</div><h4>まだ資料がありません</h4>
+        <p>よく使うファイルやフォルダのパス、URL を登録しておくと<br>ここからワンクリックで開けます。</p>
+        <button class="btn" type="button" data-act="add">${icon("i-plus")}資料を追加</button>
+        <button class="btn ghost" type="button" data-act="sample">サンプルで試す</button></div>`;
+    } else if (!shown.length) {
+      list.innerHTML = `<div class="empty"><div class="big">${icon("i-search", 28)}</div><h4>見つかりませんでした</h4><p>${cur && !q ? "このプロジェクトにはまだ資料がありません。資料の追加・編集で「使うプロジェクト」を選んでください。" : "別のキーワードやグループで探してみてください。"}</p>
+        ${cur && !q ? `<button class="btn" type="button" data-act="add">${icon("i-plus")}このプロジェクトに資料を追加</button>` : ""}</div>`;
+    } else if (view === "card") {
+      list.innerHTML = `<ul class="cards">` + shown.map((it, idx) => {
+        const p = parse(it.target);
+        return `<li class="card${idx === sel ? " sel" : ""}" data-id="${it.id}">
+          <div class="c-top">${ficon(p, "lg")}<div class="c-tools">${manual ? gripBtn(it) : ""}${starBtn(it)}</div></div>
+          <div class="r-main"><a class="r-name" ${linkAttrs(it, p)}>${esc(it.name || p.base)}</a>
+          <div class="r-path" title="${esc(it.target)}">${esc(it.target)}</div>
+          ${it.note ? `<div class="r-desc">${esc(it.note.split(/\r?\n/)[0])}</div>` : ""}
+          <div class="r-meta">${metaHtml(it)}</div></div>
+          ${idx === sel ? detailHtml(it, p) : actions(it, p)}</li>`;
+      }).join("") + `</ul>`;
+    } else {
+      list.innerHTML = `<ul class="items">` + shown.map((it, idx) => {
+        const p = parse(it.target);
+        const meta = metaHtml(it);
+        return `<li class="row${manual ? " manual" : ""}${idx === sel ? " sel" : ""}" data-id="${it.id}">
+          ${manual ? gripBtn(it) : ""}
+          ${ficon(p)}
+          <div class="r-main">
+            <div class="r-top"><a class="r-name" ${linkAttrs(it, p)}>${esc(it.name || p.base)}</a>${starBtn(it)}</div>
+            <div class="r-path" title="${esc(it.target)}">${esc(it.target)}</div>
+            ${it.note ? `<div class="r-desc">${esc(it.note.split(/\r?\n/)[0])}</div>` : ""}
+            ${meta ? `<div class="r-meta">${meta}</div>` : ""}
+          </div>
+          ${actions(it, p)}${idx === sel ? detailHtml(it, p) : ""}</li>`;
+      }).join("") + `</ul>`;
+    }
+  }
+  const selectedId = () => (sel >= 0 && shown[sel] ? shown[sel].id : null);
+  function renderKeep(id) {
+    render();
+    if (id) { const i = shown.findIndex((x) => x.id === id); if (i !== sel) { sel = i; render(); } }
+  }
+  const listEl = (id) => document.querySelector(`#list [data-id="${id}"]`);
+
+  /* ============================================================
+     ■ JS-8. 操作（開く・コピー・お気に入り・削除・通知）
+     ============================================================ */
+  const byId = (id) => items.find((i) => i.id === id);
+  const isLocalBlocked = (p) => p.kind === "file" && location.protocol !== "file:";
+  function touch(it) { it.opens = (it.opens || 0) + 1; it.lastOpened = Date.now(); save(); const k = selectedId(); setTimeout(() => renderKeep(k), 60); }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    }
+  }
+  async function copyItem(it) {
+    const ok = await copyText(clean(it.target));
+    toast(ok ? "パスをコピーしました：" + clean(it.target) : "コピーできませんでした");
+    if (ok) touch(it);
+  }
+  function openItem(it) {
+    const p = parse(it.target);
+    if (!p.href || isLocalBlocked(p)) { copyItem(it); return; }
+    window.open(p.href, "_blank", "noopener");
+    touch(it);
+  }
+  function toggleFav(it) {
+    const k = selectedId();
+    it.fav = !it.fav; save(); renderKeep(k);
+    toast(it.fav ? `「${it.name}」をお気に入りに追加しました` : `「${it.name}」をお気に入りから外しました`);
+  }
+  let toastT;
+  function toast(msg) {
+    const t = $("toast"); t.querySelector(".msg").textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), CONFIG.toastMs);
+  }
+
+  /* ============================================================
+     ■ JS-9. 自分で決めた順（並べ替え・ドラッグ）
+       ⋮⋮ をつかんで移動（マウス・タッチ両対応）、Alt+↑↓ でも移動できます。
+     ============================================================ */
+  // 資料 id を targetId の前／後ろへ移動（一覧・カード・クイックアクセスで共通の順番）
+  function moveItem(id, targetId, after) {
+    if (!id || id === targetId) return;
+    const ids = items.slice().sort(byOrder).map((i) => i.id).filter((x) => x !== id);
+    const at = ids.indexOf(targetId);
+    if (at < 0) return;
+    ids.splice(at + (after ? 1 : 0), 0, id);
+    ids.forEach((x, n) => { byId(x).order = n; });
+    save();
+  }
+  function nudge(id, dir) {
+    if (!isManual()) { toast("並べ替えは、並び順を「自分で決めた順」にすると使えます"); return; }
+    const i = shown.findIndex((x) => x.id === id);
+    if (i < 0) return;
+    if (dir === "top") { if (i === 0) return; moveItem(id, shown[0].id, false); }
+    else {
+      const j = i + (dir === "up" ? -1 : 1);
+      if (j < 0 || j >= shown.length) return;
+      moveItem(id, shown[j].id, dir === "down");
+    }
+    sel = -2; renderKeep(id);
+    const el = listEl(id); if (el) el.scrollIntoView({ block: "nearest" });
+  }
+
+  // ⋮⋮ をつかんでドラッグ（マウス・タッチ）。一覧・カード・クイックアクセスで使えます
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    const g = e.target.closest("[data-grip]");
+    if (!g || e.button > 0) return;
+    const el = g.closest("[data-id]");
+    if (!el) return;
+    e.preventDefault();
+    hidePeek();
+    drag = { id: el.dataset.id, el, root: el.parentElement, grid: el.parentElement.matches(".cards, .tiles"), target: null, after: false, keep: selectedId() };
+    el.classList.add("dragging");
+    document.body.classList.add("is-dragging");
+    try { g.setPointerCapture(e.pointerId); } catch {}
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    let t = under && under.closest("[data-id]");
+    if (t && (t.parentElement !== drag.root || t === drag.el)) t = null;
+    if (drag.target && drag.target !== t) drag.target.classList.remove("drop-before", "drop-after");
+    if (t) {
+      const r = t.getBoundingClientRect();
+      const after = drag.grid ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
+      t.classList.toggle("drop-after", after);
+      t.classList.toggle("drop-before", !after);
+      drag.after = after;
+    }
+    drag.target = t;
+    const edge = CONFIG.dragScrollEdge;
+    if (e.clientY < edge) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - edge) window.scrollBy(0, 14);
+  });
+  function endDrag(commit) {
+    if (!drag) return;
+    const d = drag; drag = null;
+    d.el.classList.remove("dragging");
+    document.body.classList.remove("is-dragging");
+    if (d.target) d.target.classList.remove("drop-before", "drop-after");
+    if (commit && d.target) {
+      moveItem(d.id, d.target.dataset.id, d.after);
+      renderKeep(d.keep);
+      toast("並び順を保存しました");
+    }
+  }
+  document.addEventListener("pointerup", () => endDrag(true));
+  document.addEventListener("pointercancel", () => endDrag(false));
+
+  /* ============================================================
+     ■ JS-10. プロジェクト選択ボタン（追加・編集ダイアログ内）
+     ============================================================ */
+  const chipState = { a: new Set(), e: new Set() };
+  function renderChips(k) {
+    const set = chipState[k];
+    const names = [...new Set([...projects.map((p) => p.name), ...set])];
+    $(k + "-proj").innerHTML = names.map((n) => `<button type="button" class="chip" data-chip="${esc(n)}" aria-pressed="${set.has(n)}">${esc(n)}</button>`).join("") +
+      `<input type="text" class="chip-new" data-chip-new placeholder="＋ 新しいプロジェクト名で Enter" maxlength="40" aria-label="新しいプロジェクト">`;
+    $(k + "-proj-hint").textContent = set.size ? "― 選んだプロジェクトでだけ表示されます" : "― どれも選ばないと「共通」（すべてのプロジェクトに表示）";
+  }
+  ["a", "e"].forEach((k) => {
+    $(k + "-proj").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-chip]"); if (!c) return;
+      const n = c.dataset.chip, set = chipState[k];
+      set.has(n) ? set.delete(n) : set.add(n);
+      renderChips(k);
+    });
+    $(k + "-proj").addEventListener("keydown", (e) => {
+      if (!e.target.matches("[data-chip-new]") || e.key !== "Enter") return;
+      e.preventDefault();
+      const n = e.target.value.trim(); if (!n) return;
+      chipState[k].add(n); renderChips(k);
+      $(k + "-proj").querySelector("[data-chip-new]").focus();
+    });
+    $(k + "-fav").addEventListener("click", function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); });
+  });
+  const favOn = (k) => $(k + "-fav").getAttribute("aria-pressed") === "true";
+
+  /* ============================================================
+     ■ JS-11. 追加ダイアログ
+       入力しながらプレビューを表示します。複数行で一括登録できます。
+     ============================================================ */
+  function renderPreview() {
+    const known = new Set(items.map((i) => keyOf(i.target)));
+    const seen = new Set();
+    const lines = $("a-text").value.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith("#")).slice(0, 50);
+    let fresh = 0;
+    $("a-preview").innerHTML = lines.map((l) => {
+      const { name, target } = splitLine(l);
+      const p = parse(target);
+      const dup = known.has(keyOf(target)) || seen.has(keyOf(target));
+      seen.add(keyOf(target));
+      if (!dup) fresh++;
+      return `<li>${ficon(p)}<div style="min-width:0"><div class="pn">${esc(name || stripExt(p.base))}</div><div class="pp">${esc(target)}</div></div>
+        ${dup ? `<span class="dup">登録済み</span>` : p.kind === "unknown" ? `<span class="dup">形式不明</span>` : `<span class="ok">${esc(typeOf(p).label)}</span>`}</li>`;
+    }).join("");
+    $("a-ok").textContent = fresh > 1 ? `${fresh} 件を追加する` : "追加する";
+    $("a-desc-wrap").hidden = lines.length !== 1;
+  }
+  function openAdd(prefill) {
+    $("a-text").value = prefill || "";
+    $("a-desc").value = "";
+    $("a-group").value = filter.startsWith("g:") ? filter.slice(2) : "";
+    chipState.a = new Set(cur && filter !== "__common" ? [cur] : []);
+    renderChips("a");
+    $("a-fav").setAttribute("aria-pressed", filter === "__fav");
+    renderPreview();
+    openDialog($("add"));
+    $("a-text").focus();
+  }
+  $("a-text").addEventListener("input", renderPreview);
+  $("a-text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("add").close("ok"); } });
+  $("add").addEventListener("close", function () {
+    if (this.returnValue !== "ok" || !$("a-text").value.trim()) return;
+    const lines = $("a-text").value.split(/\r?\n/);
+    const before = items.length;
+    const n = addMany(lines, {
+      group: $("a-group").value, desc: $("a-desc-wrap").hidden ? "" : $("a-desc").value.trim(),
+      projects: [...chipState.a], fav: favOn("a")
+    });
+    if (n === 1) { const id = items[before].id; sel = -2; renderKeep(id); }   // 1件だけ追加したときはその詳細をすぐ表示
+  });
+
+  /* ============================================================
+     ■ JS-12. 編集ダイアログ
+     ============================================================ */
+  function openEdit(it) {
+    editingId = it.id;
+    const p = parse(it.target), t = typeOf(p);
+    $("e-icon").outerHTML = ficon(p).replace('class="ficon ', 'id="e-icon" class="ficon ');
+    $("e-sub").textContent = `${t.label} · ${it.opens || 0}回開いた` + (it.lastOpened ? ` · 最終 ${ago(it.lastOpened)}` : "");
+    $("e-target").value = it.target; $("e-name").value = it.name; $("e-group").value = it.group;
+    $("e-tags").value = (it.tags || []).join(" "); $("e-note").value = it.note;
+    chipState.e = new Set(it.projects); renderChips("e");
+    $("e-fav").setAttribute("aria-pressed", !!it.fav);
+    openDialog($("edit"));
+  }
+  $("edit").addEventListener("close", function () {
+    if (this.returnValue !== "ok") return;
+    const it = byId(editingId), target = clean($("e-target").value);
+    if (!it || !target) return;
+    const projs = cleanProjects([...chipState.e]);
+    projs.forEach((p) => ensureProject(p));
+    Object.assign(it, {
+      target, name: $("e-name").value.trim() || stripExt(parse(target).base), group: $("e-group").value.trim(),
+      tags: $("e-tags").value.split(/[\s,、]+/).map((t) => t.replace(/^#/, "")).filter(Boolean), note: $("e-note").value.trim(),
+      projects: projs, fav: favOn("e")
+    });
+    save(); renderKeep(it.id); toast("保存しました");
+  });
+  $("e-delete").addEventListener("click", function () {
+    const it = byId(editingId);
+    if (!it || !confirm(`「${it.name}」を削除しますか？`)) return;
+    items = items.filter((i) => i !== it);
+    save(); $("edit").close("cancel"); render(); toast("削除しました");
+  });
+
+  /* ============================================================
+     ■ JS-13. プロジェクトの追加・名前変更・削除
+     ============================================================ */
+  let editingProject = null;   // null = 新しいプロジェクト
+  function openProject(name) {
+    editingProject = name || null;
+    const P = name ? projects.find((p) => p.name === name) : null;
+    $("p-title").textContent = P ? "プロジェクトを編集" : "プロジェクトを追加";
+    $("p-name").value = P ? P.name : "";
+    $("p-note").value = P ? P.note : "";
+    $("p-delete").hidden = !P;
+    $("p-err").hidden = true;
+    openDialog($("proj"));
+    $("p-name").focus();
+  }
+  $("proj-form").addEventListener("submit", function (e) {
+    if (!e.submitter || e.submitter.value !== "ok") return;
+    const n = $("p-name").value.trim();
+    const err = !n ? "プロジェクト名を入力してください" : (n !== editingProject && hasProject(n)) ? "同じ名前のプロジェクトがすでにあります" : "";
+    if (err) { e.preventDefault(); $("p-err").textContent = err; $("p-err").hidden = false; $("p-name").focus(); }
+  });
+  $("proj").addEventListener("close", function () {
+    if (this.returnValue !== "ok") return;
+    const n = $("p-name").value.trim(), note = $("p-note").value.trim();
+    if (editingProject) {
+      const P = projects.find((p) => p.name === editingProject);
+      if (!P) return;
+      if (n !== P.name) items.forEach((i) => { i.projects = i.projects.map((x) => (x === P.name ? n : x)); });
+      P.name = n; P.note = note;
+      toast("プロジェクトを保存しました");
+    } else {
+      projects.push({ name: n, note });
+      toast(`プロジェクト「${n}」を作りました。資料の追加・編集で「使うプロジェクト」に選ぶと表示されます`);
+    }
+    cur = n; pref("project", cur); filter = "__all"; sel = -1;
+    save(); render();
+  });
+  function removeProject(name, mode) {
+    if (mode === "delete") items = items.filter((i) => !(i.projects.length === 1 && i.projects[0] === name));
+    items.forEach((i) => { i.projects = i.projects.filter((x) => x !== name); });
+    projects = projects.filter((p) => p.name !== name);
+    if (cur === name) { cur = ""; pref("project", ""); }
+    filter = "__all"; sel = -1;
+    save(); render();
+    toast(`プロジェクト「${name}」を削除しました`);
+  }
+  $("p-delete").addEventListener("click", function () {
+    const name = editingProject; if (!name) return;
+    const only = items.filter((i) => i.projects.length === 1 && i.projects[0] === name).length;
+    if (!only) {
+      if (!confirm(`プロジェクト「${name}」を削除しますか？（資料は消えません）`)) return;
+      $("proj").close("cancel"); removeProject(name, "common"); return;
+    }
+    $("proj").close("cancel");
+    $("pdel-sub").textContent = `「${name}」には、このプロジェクト専用の資料が ${only} 件あります。どうしますか？`;
+    $("pdel-del").textContent = `専用の資料 ${only} 件も削除します（ほかのプロジェクトや共通の資料は残ります）。`;
+    $("pdel").dataset.name = name;
+    openDialog($("pdel"));
+  });
+  $("pdel").addEventListener("close", function () {
+    if (this.returnValue === "common" || this.returnValue === "delete") removeProject(this.dataset.name, this.returnValue);
+  });
+
+  /* ============================================================
+     ■ JS-14. クリック・キー操作・貼り付け・ドロップ
+       ボタンやショートカットキー（/ で検索、N で追加、F でお気に入り など）の処理です。
+     ============================================================ */
+  $("btn-add").addEventListener("click", () => openAdd());
+  $("btn-bulk").addEventListener("click", () => openAdd());
+  $("projbar").addEventListener("click", function (e) {
+    const t = e.target.closest("[data-proj],[data-proj-new],[data-proj-edit]"); if (!t) return;
+    if (t.hasAttribute("data-proj-new")) return openProject(null);
+    if (t.hasAttribute("data-proj-edit")) return openProject(cur);
+    cur = t.dataset.proj; pref("project", cur); sel = -1;
+    if (filter === "__only" || filter === "__common") filter = "__all";
+    render();
+  });
+  document.querySelector(".main").addEventListener("click", function (e) {
+    if (e.target.closest("[data-grip]")) return;
+    const t = e.target.closest("[data-fav],[data-copy],[data-edit],[data-open],[data-folder],[data-act],[data-move]");
+    if (!t) {
+      // 行・カードの余白をクリック → 選択して説明を表示（もう一度で閉じる）
+      const li = e.target.closest("li[data-id]");
+      if (!li || e.target.closest("[data-detail]")) return;
+      const idx = shown.findIndex((i) => i.id === li.dataset.id);
+      sel = idx === sel ? -1 : idx;
+      render();
+      return;
+    }
+    if (t.dataset.act === "add") return openAdd();
+    if (t.dataset.act === "sample") return addSamples();
+    if (t.dataset.fav) return toggleFav(byId(t.dataset.fav));
+    if (t.dataset.move) return nudge(t.dataset.mid, t.dataset.move);
+    if (t.dataset.copy) return copyItem(byId(t.dataset.copy));
+    if (t.dataset.edit) return openEdit(byId(t.dataset.edit));
+    if (t.dataset.folder && location.protocol !== "file:") {
+      e.preventDefault();
+      const it = byId(t.dataset.folder), dir = clean(it.target).replace(/[\\/][^\\/]*$/, "");
+      copyText(dir).then((ok) => toast(ok ? "フォルダのパスをコピーしました：" + dir : "コピーできませんでした"));
+      return;
+    }
+    if (t.dataset.open) {
+      const it = byId(t.dataset.open), p = parse(it.target);
+      if (!p.href || isLocalBlocked(p)) { e.preventDefault(); copyItem(it); return; }
+      touch(it);
+    }
+  });
+  document.querySelector(".side").addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    filter = b.dataset.f; sel = -1; pref("group", filter); render();
+  });
+  document.querySelector(".seg").addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-view]"); if (!b) return;
+    view = b.dataset.view; pref("view", view); render();
+  });
+  $("search").addEventListener("input", () => { sel = $("search").value.trim() ? 0 : -1; render(); });
+  $("sort").addEventListener("change", () => { pref("sort", $("sort").value); const k = selectedId(); renderKeep(k); });
+
+  document.addEventListener("keydown", function (e) {
+    if (drag && e.key === "Escape") { endDrag(false); return; }
+    if (document.querySelector("dialog[open]")) return;
+    const ae = document.activeElement;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); $("search").select(); return; }
+    if ((e.key === "n" || e.key === "N") && !typing && plain) { e.preventDefault(); openAdd(); return; }
+    if (typing && ae !== $("search")) return;
+    const cur0 = sel >= 0 && shown[sel] ? shown[sel] : null;
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.altKey && cur0) {
+      e.preventDefault(); nudge(cur0.id, e.key === "ArrowUp" ? "up" : "down");
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!shown.length) return;
+      e.preventDefault();
+      sel = e.key === "ArrowDown" ? Math.min(shown.length - 1, sel + 1) : Math.max(0, sel - 1);
+      render();
+      const el = listEl(shown[sel].id); if (el) el.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && cur0) {
+      e.preventDefault(); openItem(cur0);
+    } else if ((e.key === "c" || e.key === "C") && !typing && plain && cur0) {
+      e.preventDefault(); copyItem(cur0);
+    } else if ((e.key === "f" || e.key === "F") && !typing && plain && cur0) {
+      e.preventDefault(); toggleFav(cur0);
+    } else if (e.key === "Escape" && ae === $("search")) {
+      $("search").value = ""; sel = -1; render(); $("search").blur();
+    } else if (e.key === "Escape" && sel >= 0) {
+      sel = -1; render();
+    }
+  });
+  // 入力欄以外でパスを貼り付け（Ctrl+V）→ 追加ダイアログを開いて入力済みにする
+  document.addEventListener("paste", function (e) {
+    if (document.querySelector("dialog[open]") || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+    const t = (e.clipboardData || window.clipboardData).getData("text");
+    if (t && t.trim()) { e.preventDefault(); openAdd(t.trim()); }
+  });
+  // リンク（アドレスバーや Outlook などから）を画面にドロップして追加
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", function (e) {
+    e.preventDefault();
+    const dt = e.dataTransfer;
+    const uri = dt.getData("text/uri-list") || dt.getData("text/plain");
+    if (uri) { openAdd(uri.trim()); return; }
+    if (dt.files && dt.files.length) toast("ファイルの場所はブラウザから取得できません。右クリック →「パスのコピー」で取得して貼り付けてください");
+  });
+
+  // クイックアクセスのタイル：マウスを乗せる（またはキーで選ぶ）と説明の小窓を表示
+  let peekT;
+  function showPeek(tile) {
+    if (drag) return;
+    const it = byId(tile.dataset.peek); if (!it) return;
+    const p = parse(it.target), pk = $("peek");
+    pk.innerHTML = `<div class="pk-head">${ficon(p)}<div style="min-width:0"><div class="pk-name">${esc(it.name || p.base)}</div><div class="pk-type">${esc(typeOf(p).label)}${it.group ? " · " + esc(it.group) : ""}${it.projects.length ? " · " + esc(it.projects.join("、")) : ""}</div></div></div>
+      <p class="pk-desc${it.note ? "" : " none"}">${it.note ? esc(it.note) : "説明はまだありません"}</p>
+      <div class="pk-path">${esc(it.target)}</div>`;
+    const r = tile.getBoundingClientRect();
+    const w = Math.min(300, window.innerWidth - 32);
+    pk.style.left = Math.max(16, Math.min(r.left, window.innerWidth - w - 16)) + "px";
+    pk.style.top = "0px";
+    pk.classList.add("show");
+    const h = pk.offsetHeight;
+    pk.style.top = (r.bottom + 8 + h < window.innerHeight ? r.bottom + 8 : Math.max(8, r.top - h - 8)) + "px";
+  }
+  function hidePeek() { clearTimeout(peekT); $("peek").classList.remove("show"); }
+  $("tiles").addEventListener("mouseover", (e) => {
+    const t = e.target.closest("[data-peek]"); if (!t) return;
+    clearTimeout(peekT); peekT = setTimeout(() => showPeek(t), CONFIG.peekDelayMs);
+  });
+  $("tiles").addEventListener("mouseout", (e) => {
+    const from = e.target.closest("[data-peek]");
+    const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-peek]") : null;
+    if (from !== to) hidePeek();
+  });
+  $("tiles").addEventListener("focusin", (e) => { const t = e.target.closest("[data-peek]"); if (t && !e.target.closest(".tile-tools")) showPeek(t); });
+  $("tiles").addEventListener("focusout", hidePeek);
+  window.addEventListener("scroll", hidePeek, { passive: true });
+
+  /* ============================================================
+     ■ JS-15. 書き出し・読み込み（バックアップ／配布用データ）
+     ============================================================ */
+  function download(text, filename, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function stamp() {
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  }
+  $("btn-export").addEventListener("click", () => openDialog($("export")));
+  $("export").addEventListener("close", function () {
+    const ordered = items.slice().sort(byOrder);
+    if (this.returnValue === "json") {
+      download(JSON.stringify({ app: "shiryo-hub", version: 2, exported: new Date().toISOString(), projects, items: ordered }, null, 2),
+        "shiryo-hub-" + stamp().slice(0, 10) + ".json", "application/json");
+      toast(`${items.length} 件をバックアップしました`);
+    } else if (this.returnValue === "preset") {
+      const list = ordered.map((i) => {
+        const o = { name: i.name, target: i.target };
+        if (i.projects.length) o.projects = i.projects;
+        if (i.group) o.group = i.group;
+        if ((i.tags || []).length) o.tags = i.tags;
+        if (i.note) o.note = i.note;
+        if (i.fav) o.fav = true;
+        return o;
+      });
+      const text = `// 資料ハブ 配布用データ（${stamp()} に書き出し）
+// このファイルを資料ハブのフォルダの hub-data.js と差し替えて配布してください。
+// 内容を変えて配り直すときは version を変えてください（変えないと追加分が反映されません）。
+window.HUB_PRESET = {
+  version: ${JSON.stringify(stamp())},
+  projects: [
+${projects.map((p) => "    " + JSON.stringify(p)).join(",\n")}
+  ],
+  items: [
+${list.map((i) => "    " + JSON.stringify(i)).join(",\n")}
+  ]
+};
+`;
+      download("\ufeff" + text, "hub-data.js", "text/javascript");
+      toast(`${list.length} 件を配布用に書き出しました（hub-data.js）`);
+    }
+  });
+  // バックアップの読み込みと hub-data.js で共通：まだ登録されていないプロジェクト・資料だけ追加
+  function mergeData(projList, arr, keepStats) {
+    (Array.isArray(projList) ? projList : []).forEach((p) => {
+      if (typeof p === "string") ensureProject(p);
+      else if (p && p.name) { const n = ensureProject(p.name, String(p.note || "")); const P = projects.find((x) => x.name === n); if (P && !P.note && p.note) P.note = String(p.note); }
+    });
+    const known = new Set(items.map((i) => keyOf(i.target)));
+    let n = 0;
+    for (const r of arr) {
+      if (!r || !r.target || known.has(keyOf(r.target))) continue;
+      known.add(keyOf(r.target));
+      const projs = cleanProjects(r.projects);
+      projs.forEach((p) => ensureProject(p));
+      const it = makeItem(r.target, Object.assign({
+        group: String(r.group || ""), note: String(r.note || ""), tags: Array.isArray(r.tags) ? r.tags.map(String) : [],
+        projects: projs, fav: !!r.fav
+      }, keepStats ? { opens: +r.opens || 0, lastOpened: +r.lastOpened || 0, created: +r.created || Date.now() } : {}));
+      if (r.name) it.name = String(r.name);
+      items.push(it); n++;
+    }
+    return n;
+  }
+  $("btn-import").addEventListener("click", () => $("import-file").click());
+  $("import-file").addEventListener("change", async function () {
+    const f = this.files[0]; this.value = "";
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const arr = Array.isArray(data) ? data : data.items;
+      if (!Array.isArray(arr)) throw new Error();
+      const sorted = arr.slice().sort((a, b) => (a && typeof a.order === "number" ? a.order : 0) - (b && typeof b.order === "number" ? b.order : 0));
+      const n = mergeData(Array.isArray(data) ? [] : data.projects, sorted, true);
+      save(); render(); toast(`${n} 件読み込みました（重複はスキップ）`);
+    } catch { toast("読み込めませんでした。書き出したJSONファイルを選んでください"); }
+  });
+
+  function addSamples() {
+    ensureProject("A社サイトリニューアル", "2027年3月公開予定のコーポレートサイト刷新。\n要件定義・デザイン・進行管理の資料をまとめています。");
+    ensureProject("採用2027", "新卒採用の選考資料と面接日程。");
+    const s = [
+      ["社内ポータル", "https://example.com/portal", "", [], [], true, 15, "申請・お知らせ・各種マニュアルの入口。"],
+      ["見積書テンプレート", "C:\\Users\\you\\Documents\\テンプレート\\見積書.xlsx", "テンプレ", ["見積"], [], true, 12, "見積を作るときの最新ひな形。\nコピーしてから使い、元ファイルは上書きしないこと。"],
+      ["就業規則", "C:\\Users\\you\\Documents\\社内規程\\就業規則.pdf", "社内規程", [], [], false, 2, "2026年4月改定版。休暇・勤怠の確認はここ。"],
+      ["要件定義書", "\\\\fileserver\\共有\\案件\\A社\\要件定義書_v3.docx", "設計", [], ["A社サイトリニューアル"], true, 9, "最新は v3。変更点は末尾の改訂履歴を参照。"],
+      ["進行管理表", "\\\\fileserver\\共有\\案件\\A社\\進行管理.xlsx", "進行", [], ["A社サイトリニューアル"], false, 7, "毎週月曜の定例前に更新。"],
+      ["A社 案件フォルダ", "\\\\fileserver\\共有\\案件\\A社\\", "", [], ["A社サイトリニューアル"], false, 5, ""],
+      ["面接評価シート", "\\\\fileserver\\共有\\人事\\採用2027\\面接評価シート.xlsx", "選考", [], ["採用2027"], true, 4, "面接官は面接後24時間以内に記入。"],
+      ["会社説明会資料", "\\\\fileserver\\共有\\人事\\採用2027\\会社説明会.pptx", "広報", [], ["採用2027"], false, 3, ""]
+    ];
+    s.forEach(([name, target, group, tags, projs, fav, opens, note], i) =>
+      items.push(makeItem(target, { name, group, tags, projects: projs, fav, opens, note, lastOpened: Date.now() - i * 5400e3 })));
+    save(); render(); toast("サンプルを入れました。上の PROJECT でプロジェクトを切り替えてみてください");
+  }
+
+  // 配布用データ（hub-data.js）の取り込み。version が変わったときだけ、未登録のものを追加する。
+  (function applyPreset() {
+    const P = window.HUB_PRESET;
+    if (!P || ((!Array.isArray(P.items) || !P.items.length) && (!Array.isArray(P.projects) || !P.projects.length))) return;
+    const ver = String(P.version || "1");
+    if (pref("preset") === ver) return;
+    const before = projects.length;
+    const n = mergeData(P.projects, Array.isArray(P.items) ? P.items : [], false);
+    pref("preset", ver);
+    if (n || projects.length !== before) {
+      save();
+      setTimeout(() => toast(`配布データから ${n} 件の資料を登録しました`), 300);
+    }
+  })();
+
+  if (location.protocol !== "file:") $("web-notice").hidden = false;
+  render();
+})();
+</script>
 </body>
 </html>

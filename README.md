@@ -18,14 +18,11 @@
 
 ```
 shiryo-hub/
-├─ index.html      … 本体（これを開く）
+├─ index.html      … 本体（これを開く）。CSS・JS も内蔵した1ファイル。日本語の見出しコメント付き
+│                    （■ 1. テーマ／■ 2〜24. 部品ごとのCSS／■ JS-1. 設定／■ JS-2〜15. 動作）
 ├─ manual.html     … 利用者向けの使い方・設定方法・仕様書（index.html と相互リンク）
 ├─ hub-data.js     … チームに資料リストを配るためのデータ（version を変えると未登録の資料だけ追加）
-├─ README.txt      … はじめにお読みください
-├─ css/theme.css   … 色・フォント（index と manual で共通）
-├─ css/hub.css     … 本体のデザイン
-├─ css/manual.css  … マニュアルのデザイン
-└─ js/hub.js       … 本体の動作
+└─ README.txt      … はじめにお読みください
 ```
 
 ### 配布用 zip
@@ -37,6 +34,15 @@ zip の作り直し（`shiryo-hub/` を変更したら実行）：
 ```bash
 python3 scripts/build-hub-zip.py
 ```
+
+パスワード付き zip（社外に渡ってもすぐには開けないようにする場合）：
+
+```bash
+python3 scripts/build-hub-zip.py --password
+```
+
+→ `dist/shiryo-hub-pw.zip`（Windows の「すべて展開」でパスワードを入れれば開けます。ZipCrypto のため強度は高くありません。
+パスワードは zip と別の手段で伝えてください。パスワード付き zip はリポジトリには入れません）
 
 **使い方：`shiryo-hub/index.html` をダブルクリックしてブラウザ（Edge / Chrome）で開いてください。**
 ブラウザのセキュリティ制限により、Web サーバー（GitHub Pages や Docker）経由で開いたページからは
