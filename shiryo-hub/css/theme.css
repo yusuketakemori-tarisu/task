@@ -1,0 +1,87 @@
+/* ============================================================
+   資料ハブ テーマ（色・フォント）
+   ------------------------------------------------------------
+   index.html（資料ハブ本体）と manual.html（使い方）の両方が
+   このファイルを読み込みます。ここの値を変えると全体の見た目が変わります。
+
+   ・メインの色を変える … 「メインカラー（青）」の --blue-○○ を変更
+   ・ヘッダーの背景      … --hero（グラデーション）を変更
+   ・ダークモードの色    … ファイル後半の「ダークモード」を変更
+   ・変更したらブラウザで再読み込み（F5。反映されなければ Ctrl+F5）
+   ============================================================ */
+
+:root {
+  /* ---- 背景・文字・線 ---- */
+  --bg: #f2f6fc;          /* ページの背景 */
+  --surface: #ffffff;     /* パネル・カードの背景 */
+  --surface-2: #f7f9fd;   /* 入力欄・一段沈んだ背景 */
+  --ink: #0e1a2e;         /* 本文の文字 */
+  --muted: #5a6b85;       /* 補足の文字 */
+  --faint: #93a3bb;       /* さらに薄い文字（パス・件数など） */
+  --line: #e1e8f3;        /* 枠線・区切り線 */
+
+  /* ---- メインカラー（青） ---- */
+  --blue-900: #071f4d;    /* いちばん濃い（通知の背景など） */
+  --blue-800: #0b3d91;    /* 濃い（ボタンのホバー・ヘッダー） */
+  --blue-600: #1e63d6;    /* 基本の青（ボタン・リンク） */
+  --blue-500: #3b82f6;    /* 明るい青（フォーカス枠など） */
+  --blue-100: #e3edfd;    /* 薄い青（選択中の背景） */
+  --blue-50: #f0f5ff;     /* ごく薄い青（ホバー時の背景） */
+  --accent: var(--blue-600);
+  --accent-soft: var(--blue-100);
+
+  /* ---- ヘッダー（上部の帯）の背景 ---- */
+  --hero: linear-gradient(135deg, #071f4d 0%, #0b3d91 45%, #1e63d6 100%);
+
+  /* ---- お気に入り・状態の色 ---- */
+  --star: #f2b01e;  --star-ink: #8a5d00;
+  --danger: #d1343b;
+  --ok: #1f9d5a;
+  --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+
+  /* ---- 影 ---- */
+  --shadow: 0 1px 2px rgb(14 26 46 / .05), 0 4px 16px rgb(14 26 46 / .06);
+  --shadow-lg: 0 12px 40px rgb(7 31 77 / .18);
+
+  /* ---- フォント（PC に標準で入っているものだけを使用。Windows: 游ゴシック/メイリオ、Mac: ヒラギノ） ---- */
+  --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-mono: Consolas, "SF Mono", Menlo, "Cascadia Mono", ui-monospace, "BIZ UDGothic", "MS Gothic", monospace;
+
+  /* ---- ファイルの種類ごとのアイコン色 ---- */
+  --t-pdf: #e0464e;  /* PDF */
+  --t-xls: #1f9d5a;  /* Excel・CSV */
+  --t-doc: #2f6fe4;  /* Word */
+  --t-ppt: #e5732b;  /* PowerPoint */
+  --t-web: #0ea5c6;  /* Web ページ */
+  --t-dir: #d99a1b;  /* フォルダ */
+  --t-app: #7a5af0;  /* アプリのリンク */
+  --t-etc: #6b7c95;  /* その他 */
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   ダークモード（PC の設定がダークモードのときに使われる色）
+   下の2か所は同じ内容です。変えるときは両方変えてください。
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
+    --accent: #5b9bff; --accent-soft: #15305e; --blue-50: #0f2142; --star-ink: #f2c14e;
+    --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
+    --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
+    --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
+  --accent: #5b9bff; --accent-soft: #15305e; --blue-50: #0f2142; --star-ink: #f2c14e;
+  --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
+  --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
+  --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
+  color-scheme: dark;
+}

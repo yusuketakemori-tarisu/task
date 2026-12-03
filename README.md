@@ -12,27 +12,33 @@
 ## データの保存
 タスクはブラウザの localStorage に保存されます（端末・ブラウザごとに別々）。
 
-## 資料ハブ（hub.html）
+## 資料ハブ（shiryo-hub/）
 よく使う資料・フォルダ・URL を登録して、すぐ開いたりパスをコピーしたりできるリンク集です。
+ソースは `shiryo-hub/` フォルダにあり、このフォルダがそのまま配布物になります。
+
+```
+shiryo-hub/
+├─ index.html      … 本体（これを開く）
+├─ manual.html     … 利用者向けの使い方・設定方法・仕様書（index.html と相互リンク）
+├─ hub-data.js     … チームに資料リストを配るためのデータ（version を変えると未登録の資料だけ追加）
+├─ README.txt      … はじめにお読みください
+├─ css/theme.css   … 色・フォント（index と manual で共通）
+├─ css/hub.css     … 本体のデザイン
+├─ css/manual.css  … マニュアルのデザイン
+└─ js/hub.js       … 本体の動作
+```
 
 ### 配布用 zip
-`dist/shiryo-hub.zip` を渡せば、受け取った人は **展開して `hub.html` をダブルクリックするだけ** で使えます
-（インストール・インターネット接続・サーバー不要。外部通信なし）。zip の中身：
+`dist/shiryo-hub.zip` を渡せば、受け取った人は **展開して `index.html` をダブルクリックするだけ** で使えます
+（インストール・インターネット接続・サーバー不要。外部通信なし）。
 
-| ファイル | 内容 |
-| --- | --- |
-| `hub.html` | 本体 |
-| `hub-data.js` | チームに資料リストを配るためのデータ（`version` を変えると未登録の資料だけ追加） |
-| `manual.html` | 利用者向けの使い方・設定方法・仕様書 |
-| `README.txt` | はじめにお読みください |
-
-zip の作り直し（`hub.html` や `hub-package/` を変更したら実行）：
+zip の作り直し（`shiryo-hub/` を変更したら実行）：
 
 ```bash
 python3 scripts/build-hub-zip.py
 ```
 
-**使い方：`hub.html` をダブルクリックしてブラウザ（Edge / Chrome）で開いてください。**
+**使い方：`shiryo-hub/index.html` をダブルクリックしてブラウザ（Edge / Chrome）で開いてください。**
 ブラウザのセキュリティ制限により、Web サーバー（GitHub Pages や Docker）経由で開いたページからは
 `C:\…` や `\\サーバー\…` のローカルファイルを開けません（その場合は「コピー」でパスをコピーして使えます）。
 

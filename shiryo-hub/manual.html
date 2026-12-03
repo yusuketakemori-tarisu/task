@@ -4,95 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>資料ハブ 使い方・仕様書</title>
-<style>
-/* Layout: blue title band, sticky table of contents on the left, numbered sections on the right; prints as a plain document */
-:root {
-  --bg: #f2f6fc; --surface: #fff; --surface-2: #f7f9fd; --ink: #0e1a2e; --muted: #5a6b85; --faint: #8a99b0; --line: #e1e8f3;
-  --accent: #1e63d6; --accent-soft: #e3edfd; --navy: #0b3d91;
-  --ok: #1f9d5a; --warn-bg: #fff6e5; --warn-ink: #7a4b00; --ng: #d1343b;
-  --hero: linear-gradient(135deg, #071f4d 0%, #0b3d91 45%, #1e63d6 100%);
-  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
-  --mono: Consolas, "SF Mono", Menlo, ui-monospace, "BIZ UDGothic", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #6f82a3; --line: #1c2c48;
-    --accent: #5b9bff; --accent-soft: #15305e; --ok: #4fd18b; --warn-bg: #3a2c12; --warn-ink: #f3d08b; --ng: #ff7a80;
-    --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #6f82a3; --line: #1c2c48;
-  --accent: #5b9bff; --accent-soft: #15305e; --ok: #4fd18b; --warn-bg: #3a2c12; --warn-ink: #f3d08b; --ng: #ff7a80;
-  --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%); color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.85; }
-.container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-.hero { background: var(--hero); color: #fff; padding: 40px 0 72px; }
-.hero small { letter-spacing: .14em; font-size: .72rem; opacity: .75; }
-.hero h1 { margin: 4px 0 8px; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: .03em; line-height: 1.3; }
-.hero p { margin: 0; opacity: .85; max-width: 640px; }
-.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-top: -40px; padding-bottom: 80px; }
-nav.toc { position: sticky; top: 16px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; box-shadow: 0 4px 16px rgb(14 26 46 / .06); }
-nav.toc b { display: block; font-size: .7rem; letter-spacing: .12em; color: var(--faint); margin: 0 10px 6px; }
-nav.toc a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: .86rem; line-height: 1.5; }
-nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgb(14 26 46 / .05); scroll-margin-top: 16px; }
-h2 { margin: 0 0 14px; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; line-height: 1.4; }
-h2 .no { font-family: var(--mono); font-size: .8rem; color: #fff; background: var(--accent); border-radius: 8px; padding: 2px 8px; }
-h3 { font-size: 1rem; margin: 22px 0 8px; color: var(--accent); }
-p { margin: 0 0 10px; }
-ul, ol { margin: 0 0 10px; padding-left: 1.4em; }
-li { margin: 3px 0; }
-code, kbd { font-family: var(--mono); font-size: .86em; }
-code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
-kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; background: var(--surface); }
-pre { background: #0b1528; color: #dbe6fb; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.7; margin: 0 0 12px; }
-.steps { list-style: none; padding: 0; counter-reset: s; display: flex; flex-direction: column; gap: 10px; }
-.steps > li { counter-increment: s; position: relative; padding: 12px 14px 12px 56px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; margin: 0; }
-.steps > li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-family: var(--mono); font-size: .9rem; }
-.steps b { display: block; }
-.note { background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; margin: 10px 0; font-size: .9rem; }
-.warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 12px 16px; margin: 10px 0; font-size: .9rem; }
-.note > :last-child, .warn > :last-child { margin-bottom: 0; }
-.table-wrap { overflow-x: auto; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; }
-table { border-collapse: collapse; width: 100%; font-size: .88rem; }
-th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
-thead th { background: var(--surface-2); border-top: 0; font-size: .78rem; color: var(--muted); white-space: nowrap; }
-td.ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
-td.ng { color: var(--ng); font-weight: 700; white-space: nowrap; }
-td.mid { color: var(--warn-ink); font-weight: 700; white-space: nowrap; }
-.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
-.file { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-.file code { background: none; border: 0; padding: 0; font-weight: 700; color: var(--accent); font-size: .92rem; }
-.file p { margin: 4px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.6; }
-.faq dt { font-weight: 700; margin-top: 14px; }
-.faq dt::before { content: "Q. "; color: var(--accent); }
-.faq dd { margin: 4px 0 0; padding-left: 1.6em; color: var(--muted); }
-.faq dd::before { content: "A. "; margin-left: -1.6em; color: var(--accent); font-weight: 700; }
-footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bottom: 32px; }
-@media (max-width: 820px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  nav.toc { position: static; display: flex; flex-wrap: wrap; gap: 2px; }
-  nav.toc b { width: 100%; }
-  section { padding: 20px 18px; }
-}
-@media print {
-  body { background: #fff; font-size: 11pt; }
-  .hero { background: none; color: #000; padding: 0 0 12px; border-bottom: 2px solid #1e63d6; }
-  .layout { display: block; margin: 0; }
-  nav.toc { display: none; }
-  section { box-shadow: none; border: 0; border-radius: 0; padding: 12px 0; break-inside: avoid-page; }
-  pre { background: #f3f6fb; color: #000; border: 1px solid #ccd; }
-}
-</style>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/manual.css">
 </head>
 <body>
 <header class="hero">
   <div class="container">
-    <small>DOCUMENT HUB ― MANUAL</small>
+    <div class="hero-top">
+      <small>DOCUMENT HUB ― MANUAL</small>
+      <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>資料ハブを開く</a>
+    </div>
     <h1>資料ハブ 使い方・仕様書</h1>
     <p>よく使うファイル・フォルダ・URL を1か所にまとめ、ワンクリックで開いたりパスをコピーしたりするためのツールです。インストール不要、インターネット接続も不要で、どのパソコンでも動きます。</p>
   </div>
@@ -100,6 +21,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
 
 <div class="container layout">
   <nav class="toc" aria-label="目次">
+    <a class="open-hub" href="index.html">資料ハブを開く</a>
     <b>目次</b>
     <a href="#start">1. はじめかた</a>
     <a href="#env">2. 動作環境</a>
@@ -112,6 +34,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
     <a href="#limits">8. 制限事項・注意</a>
     <a href="#faq">9. 困ったときは</a>
     <a href="#spec">10. 技術仕様</a>
+    <a href="#custom">11. 見た目・動きの変更</a>
   </nav>
 
   <main>
@@ -119,11 +42,11 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
       <h2><span class="no">1</span>はじめかた（3分）</h2>
       <ol class="steps">
         <li><b>zip を展開する</b>zip ファイルを右クリック →「すべて展開」を選びます（Mac はダブルクリック）。
-          <div class="warn">zip を開いた画面から直接 hub.html をダブルクリックすると、一時フォルダで開かれてデータが残らないことがあります。<strong>必ず展開してから</strong>使ってください。</div></li>
+          <div class="warn">zip を開いた画面から直接 index.html をダブルクリックすると、一時フォルダで開かれてデータが残らないことがあります。<strong>必ず展開してから</strong>使ってください。</div></li>
         <li><b>フォルダを置き場所に移す</b>展開してできた <code>shiryo-hub</code> フォルダを、ドキュメントなど消えない場所に置きます。ダウンロードフォルダのままだと、整理したときに消してしまいがちです。</li>
-        <li><b>hub.html をダブルクリック</b>いつも使っているブラウザで資料ハブが開きます。<strong>Microsoft Edge か Google Chrome を推奨</strong>します（<a href="#env">動作環境</a>）。</li>
+        <li><b>index.html をダブルクリック</b>いつも使っているブラウザで資料ハブが開きます。<strong>Microsoft Edge か Google Chrome を推奨</strong>します（<a href="#env">動作環境</a>）。</li>
         <li><b>すぐ開けるようにしておく（おすすめ）</b>開いた画面をブラウザの<strong>お気に入り（ブックマーク）</strong>に登録するか、ホームページに設定しておくと、次から1クリックで開けます。
-          <br>Windows なら hub.html を右クリック →「送る」→「デスクトップ（ショートカットを作成）」で、デスクトップから開くこともできます。</li>
+          <br>Windows なら index.html を右クリック →「送る」→「デスクトップ（ショートカットを作成）」で、デスクトップから開くこともできます。</li>
         <li><b>資料を登録する</b>「資料を追加」を押して、ファイルのパスや URL を貼り付けます（パスの取り方は<a href="#path">5章</a>）。何行かまとめて貼れば一度に登録できます。</li>
       </ol>
       <div class="note">特別な設定は要りません。サーバーの用意や、管理者権限が必要なインストールもありません。</div>
@@ -136,7 +59,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
         <tbody>
           <tr><td>Microsoft Edge（Windows / Mac）</td><td class="ok">推奨</td><td>すべての機能が使えます。</td></tr>
           <tr><td>Google Chrome（Windows / Mac）</td><td class="ok">推奨</td><td>すべての機能が使えます。</td></tr>
-          <tr><td>Firefox</td><td class="mid">利用可</td><td>使えますが、hub.html のフォルダを移動すると登録データが引き継がれないことがあります（移動前に<a href="#data">書き出し</a>を）。</td></tr>
+          <tr><td>Firefox</td><td class="mid">利用可</td><td>使えますが、index.html のフォルダを移動すると登録データが引き継がれないことがあります（移動前に<a href="#data">書き出し</a>を）。</td></tr>
           <tr><td>Safari（Mac）</td><td class="mid">一部制限</td><td>セキュリティ設定によりローカルファイルのリンクが開かない場合があります。その場合も「パスをコピー」は使えます。</td></tr>
           <tr><td>Internet Explorer</td><td class="ng">非対応</td><td>サポートが終了しているため動きません。</td></tr>
         </tbody>
@@ -151,12 +74,27 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
     <section id="files">
       <h2><span class="no">3</span>ファイル構成</h2>
       <div class="files">
-        <div class="file"><code>hub.html</code><p>資料ハブ本体。これをダブルクリックして使います。</p></div>
+        <div class="file"><code>index.html</code><p>資料ハブ本体。<strong>これをダブルクリックして使います。</strong></p></div>
+        <div class="file"><code>manual.html</code><p>この説明書。資料ハブ右上の「使い方」から開けます。この画面の「資料ハブを開く」で戻れます。</p></div>
         <div class="file"><code>hub-data.js</code><p>チームに資料リストを配るためのデータ。個人で使うだけなら触らなくてOK（<a href="#share">7章</a>）。</p></div>
-        <div class="file"><code>manual.html</code><p>この説明書です。資料ハブ画面右上の「使い方」からも開けます。</p></div>
         <div class="file"><code>README.txt</code><p>はじめにお読みください（手順の要約）。</p></div>
+        <div class="file"><code>css/theme.css</code><p>色・フォントの設定。資料ハブと説明書の両方の見た目に反映されます（<a href="#custom">11章</a>）。</p></div>
+        <div class="file"><code>css/hub.css</code><p>資料ハブ本体のレイアウト・部品のデザイン。</p></div>
+        <div class="file"><code>css/manual.css</code><p>この説明書のレイアウト。</p></div>
+        <div class="file"><code>js/hub.js</code><p>資料ハブの動作（登録・検索・並べ替えなど）。</p></div>
       </div>
-      <p>4つのファイルは<strong>同じフォルダに入れたまま</strong>使ってください。hub-data.js が無くても動きますが、manual.html が無いと「使い方」ボタンが開けなくなります。</p>
+<pre>shiryo-hub/
+├─ index.html      … 資料ハブ本体（これを開く）
+├─ manual.html     … 使い方・仕様書
+├─ hub-data.js     … 配布用データ
+├─ README.txt
+├─ css/
+│   ├─ theme.css   … 色・フォント（共通）
+│   ├─ hub.css     … 資料ハブのデザイン
+│   └─ manual.css  … 説明書のデザイン
+└─ js/
+    └─ hub.js      … 資料ハブの動作</pre>
+      <p><strong>フォルダの構成は変えずに、まとめて</strong>置いてください。css・js フォルダが無いと、デザインが崩れたり動かなくなったりします。hub-data.js は無くても動きます。</p>
     </section>
 
     <section id="use">
@@ -244,7 +182,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
 
     <section id="data">
       <h2><span class="no">6</span>データの保存とバックアップ</h2>
-      <p>登録した資料は、<strong>そのパソコンのブラウザの中</strong>（localStorage という保存領域）に保存されます。hub.html ファイル自体には書き込まれません。</p>
+      <p>登録した資料は、<strong>そのパソコンのブラウザの中</strong>（localStorage という保存領域）に保存されます。index.html ファイル自体には書き込まれません。</p>
       <ul>
         <li>パソコンごと・ブラウザごとに<strong>別々のデータ</strong>になります（Edge と Chrome でも別です）。</li>
         <li>ブラウザの「閲覧履歴データの削除」で<strong>Cookie とサイトデータ</strong>を消すと、登録データも消えます。</li>
@@ -260,7 +198,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
 
     <section id="share">
       <h2><span class="no">7</span>チームに配る（同じ資料リストを全員に）</h2>
-      <p>hub-data.js に資料を書いておくと、zip を受け取った人が hub.html を開いたときに、その資料が<strong>自動で登録</strong>されます。</p>
+      <p>hub-data.js に資料を書いておくと、zip を受け取った人が index.html を開いたときに、その資料が<strong>自動で登録</strong>されます。</p>
       <h3>いちばん簡単な方法</h3>
       <ol class="steps">
         <li><b>自分の資料ハブで配りたい資料を登録する</b>説明やグループもこのとき付けておきます。</li>
@@ -312,7 +250,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
         <li><strong>Excel・Word・PowerPoint は、ブラウザによってはダウンロードとして扱われます。</strong>ダウンロードフォルダにコピーが作られ、元のファイルは変わりません。<strong>元のファイルを直接編集したいとき</strong>は「コピー」でパスをコピーし、エクスプローラーのアドレス欄か <kbd>Win</kbd>+<kbd>R</kbd>（ファイル名を指定して実行）に貼り付けて <kbd>Enter</kbd> で開いてください。</li>
         <li><strong>PDF・画像・テキスト</strong>はブラウザの新しいタブで開きます。<strong>フォルダ</strong>はブラウザ内に中身の一覧として表示されます（エクスプローラーで開きたいときはパスをコピーして使います）。</li>
         <li><strong>ファイルのドラッグ＆ドロップでは登録できません。</strong>ブラウザの仕組み上、ファイルの場所が取得できないためです。パスをコピーして貼り付けてください。</li>
-        <li>hub.html を<strong>Web サーバーや社内ポータル上に置いて開いた場合</strong>、ブラウザの制限でローカル・共有フォルダのファイルは直接開けません（クリックするとパスのコピーになります）。<strong>PC 上の hub.html をダブルクリックして開く</strong>のが前提です。</li>
+        <li>index.html を<strong>Web サーバーや社内ポータル上に置いて開いた場合</strong>、ブラウザの制限でローカル・共有フォルダのファイルは直接開けません（クリックするとパスのコピーになります）。<strong>PC 上の index.html をダブルクリックして開く</strong>のが前提です。</li>
         <li>パスにファイルが実在するかどうかは確認しません。ファイルを移動・改名したら、資料ハブ側も「編集」でパスを直してください。</li>
       </ul>
     </section>
@@ -321,7 +259,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
       <h2><span class="no">9</span>困ったときは</h2>
       <dl class="faq">
         <dt>資料名をクリックしても何も起きない</dt>
-        <dd>hub.html をダブルクリックして開いているか確認してください（アドレス欄が <code>file:///</code> で始まっていれば OK）。ブラウザのポップアップブロックが出ていれば許可してください。それでも開かない場合は「コピー」で取ったパスをエクスプローラーに貼り付けて開けます。</dd>
+        <dd>index.html をダブルクリックして開いているか確認してください（アドレス欄が <code>file:///</code> で始まっていれば OK）。ブラウザのポップアップブロックが出ていれば許可してください。それでも開かない場合は「コピー」で取ったパスをエクスプローラーに貼り付けて開けます。</dd>
         <dt>Excel を開こうとするとダウンロードされる</dt>
         <dd>ブラウザの仕様です。<a href="#limits">8章</a>のとおり、パスをコピーして <kbd>Win</kbd>+<kbd>R</kbd> に貼り付けると Excel で直接開けます。</dd>
         <dt>登録した資料が消えた</dt>
@@ -329,7 +267,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
         <dt>別の PC でも同じリストを使いたい</dt>
         <dd>「書き出し」→「バックアップ用」で保存したファイルを、もう一方の PC で「読み込み」してください。複数人で使うなら<a href="#share">7章</a>の配布用データが便利です。</dd>
         <dt>hub-data.js に書いた資料が表示されない</dt>
-        <dd>① hub-data.js が hub.html と同じフォルダにあるか ② <code>version</code> を前回と違う値に変えたか ③ パスの <code>\</code> を <code>\\</code> にしているか ④ <code>"</code> や <code>,</code> の抜けがないか を確認してください。書き方が不安なときは、画面で登録してから「配布用」で書き出すのが確実です。</dd>
+        <dd>① hub-data.js が index.html と同じフォルダにあるか ② <code>version</code> を前回と違う値に変えたか ③ パスの <code>\</code> を <code>\\</code> にしているか ④ <code>"</code> や <code>,</code> の抜けがないか を確認してください。書き方が不安なときは、画面で登録してから「配布用」で書き出すのが確実です。</dd>
         <dt>共有フォルダのファイルが開けない</dt>
         <dd>そのフォルダにエクスプローラーから開けるか（VPN 接続・アクセス権）を確認してください。資料ハブはパスを開くだけなので、エクスプローラーで開けないものは開けません。</dd>
         <dt>文字の見た目が人によって違う</dt>
@@ -341,7 +279,7 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
       <h2><span class="no">10</span>技術仕様（管理者向け）</h2>
       <div class="table-wrap"><table>
         <tbody>
-          <tr><th>構成</th><td>HTML / CSS / JavaScript のみ（1ファイル）。ビルド・ライブラリ・外部通信なし</td></tr>
+          <tr><th>構成</th><td>HTML（index.html / manual.html）・CSS（css/theme.css / hub.css / manual.css）・JavaScript（js/hub.js）のみ。ビルド・ライブラリ・外部通信なし</td></tr>
           <tr><th>起動方法</th><td><code>file://</code> で開く静的ページ。サーバー不要</td></tr>
           <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1-projects</code>（プロジェクト一覧）、<code>shiryo-hub-v1:project</code> / <code>:group</code> / <code>:sort</code> / <code>:view</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
           <tr><th>配布データ</th><td>同じフォルダの <code>hub-data.js</code> を <code>&lt;script&gt;</code> で読み込み、<code>window.HUB_PRESET</code> を参照。<code>file://</code> でも読めるよう JSON ではなく JS 形式</td></tr>
@@ -368,8 +306,40 @@ footer { text-align: center; font-size: .78rem; color: var(--faint); padding-bot
         </tbody>
       </table></div>
     </section>
+    <section id="custom">
+      <h2><span class="no">11</span>見た目・動きの変更（カスタマイズ）</h2>
+      <p>デザインと動作は別々のファイルに分かれているので、必要な部分だけ書き換えられます。どのファイルも<strong>メモ帳などのテキストエディタ</strong>で開いて編集できます（保存するときは文字コード <strong>UTF-8</strong> のまま保存してください）。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>変えたいもの</th><th>編集するファイル</th></tr></thead>
+        <tbody>
+          <tr><td>色（メインの青・背景・文字色など）、フォント</td><td><code>css/theme.css</code>（資料ハブと説明書の両方に反映）</td></tr>
+          <tr><td>資料ハブの余白・大きさ・角の丸み・レイアウト</td><td><code>css/hub.css</code></td></tr>
+          <tr><td>説明書のデザイン</td><td><code>css/manual.css</code></td></tr>
+          <tr><td>画面の文言・ボタンの並び</td><td><code>index.html</code> / <code>manual.html</code></td></tr>
+          <tr><td>動作（上級者向け）</td><td><code>js/hub.js</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>例：メインの色を緑系にする</h3>
+      <p><code>css/theme.css</code> の「メインカラー（青）」と「ヘッダー（上部の帯）の背景」を次のように書き換えて保存し、ブラウザで再読み込みします。</p>
+<pre>  --blue-900: #06291b;
+  --blue-800: #0d5c3a;
+  --blue-600: #1f9d5a;
+  --blue-500: #34c27a;
+  --blue-100: #ddf5e8;
+  --blue-50:  #effbf4;
+
+  --hero: linear-gradient(135deg, #06291b 0%, #0d5c3a 45%, #1f9d5a 100%);</pre>
+      <p>ダークモードの色は、theme.css 後半の「ダークモード」の部分（同じ内容が2か所）で変更します。</p>
+      <h3>変更するときの注意</h3>
+      <ul>
+        <li>変更が反映されないときは <kbd>Ctrl</kbd>+<kbd>F5</kbd>（Mac は <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>）で再読み込みしてください。</li>
+        <li>デザインを変えても、<strong>登録した資料のデータは消えません</strong>（データはブラウザ側に保存されているため）。</li>
+        <li>編集前にフォルダごとコピーしておくと、うまくいかなかったときに元に戻せます。配布された zip を展開し直しても元に戻ります。</li>
+        <li>変更した見た目をチームに配るときは、<code>shiryo-hub</code> フォルダごと zip にして配ってください。</li>
+      </ul>
+    </section>
   </main>
 </div>
-<footer>資料ハブ ― 使い方・仕様書</footer>
+<footer><a href="index.html">資料ハブを開く</a> ・ 資料ハブ ― 使い方・仕様書</footer>
 </body>
 </html>

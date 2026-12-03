@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d91">
+<title>資料ハブ</title>
+<!-- 外部への通信はしません（フォントもPCに入っているものを使用）。オフラインでもそのまま動きます。 -->
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.6l2 2H18a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder-fill" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z" fill="currentColor"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11.5h-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="3"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5V4.5m0 0L7.5 9M12 4.5 16.5 9M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 6.5h14M5 12h14M5 17.5h9"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></symbol>
+    <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M6 5h12M7 14l5-5 5 5M12 9v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo"><svg width="22" height="22"><use href="#i-layers"/></svg></div>
+        <div><h1>資料ハブ</h1><p>DOCUMENT HUB</p></div>
+      </div>
+      <div class="top-actions">
+        <a class="glass-btn" href="manual.html" title="使い方・仕様書（manual.html）を開く" style="text-decoration:none"><svg width="16" height="16"><use href="#i-info"/></svg><span>使い方</span></a>
+        <button class="glass-btn" id="btn-bulk" type="button" title="まとめて追加"><svg width="16" height="16"><use href="#i-stack"/></svg><span>まとめて追加</span></button>
+        <button class="glass-btn" id="btn-export" type="button" title="書き出し（バックアップ）"><svg width="16" height="16"><use href="#i-down"/></svg><span>書き出し</span></button>
+        <button class="glass-btn" id="btn-import" type="button" title="読み込み"><svg width="16" height="16"><use href="#i-up"/></svg><span>読み込み</span></button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="projbar" id="projbar" role="group" aria-label="プロジェクトの切り替え"></div>
+    <div class="hero-main">
+      <div>
+        <p class="hero-title" id="hero-title">必要な資料に、<em>すぐ届く。</em></p>
+        <p class="hero-desc" id="hero-desc" hidden></p>
+        <div class="hero-search-row">
+          <label class="searchbox">
+            <svg class="lead" width="20" height="20"><use href="#i-search"/></svg>
+            <input type="search" id="search" placeholder="資料名・パス・タグ・説明で検索" aria-label="検索" autocomplete="off">
+            <span class="kbd-hint">/</span>
+          </label>
+          <button class="add-btn" id="btn-add" type="button"><svg width="18" height="18"><use href="#i-plus"/></svg>資料を追加</button>
+        </div>
+      </div>
+      <div class="stats" aria-label="概要">
+        <div class="stat"><b id="st-all">0</b><span>登録資料</span></div>
+        <div class="stat"><b id="st-fav">0</b><span>お気に入り</span></div>
+        <div class="stat"><b id="st-week">0</b><span>今週開いた</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container content">
+  <aside class="side">
+    <div class="navs">
+      <h3>ライブラリ</h3>
+      <nav class="nav" id="nav-lib"></nav>
+      <h3>グループ</h3>
+      <nav class="nav" id="nav-grp"></nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <p class="notice" id="web-notice" hidden>
+      <svg width="18" height="18"><use href="#i-info"/></svg>
+      <span>Web 経由で開いているため、ブラウザの制限で <code>C:\…</code> や <code>\\サーバー\…</code> のファイルは直接開けません（クリックするとパスをコピーします）。<strong>index.html をダブルクリックしてローカルで開く</strong>と直接開けます。<a href="manual.html#limits">詳しく</a></span>
+    </p>
+
+    <section class="panel" id="quick-panel" hidden>
+      <div class="panel-head"><h2><svg width="18" height="18" style="color:var(--star)"><use href="#i-star"/></svg>クイックアクセス</h2></div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="list-title">すべての資料 <span class="n" id="list-count"></span></h2>
+        <div class="tools">
+          <select class="select" id="sort" aria-label="並び順">
+            <option value="manual">自分で決めた順</option>
+            <option value="freq">よく開く順</option>
+            <option value="recent">最近開いた順</option>
+            <option value="name">名前順</option>
+            <option value="added">追加が新しい順</option>
+          </select>
+          <div class="seg" role="group" aria-label="表示切り替え">
+            <button type="button" data-view="list" title="リスト表示" aria-label="リスト表示"><svg width="16" height="16"><use href="#i-list"/></svg></button>
+            <button type="button" data-view="card" title="カード表示" aria-label="カード表示"><svg width="16" height="16"><use href="#i-grid"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="list" aria-live="polite"></div>
+    </section>
+
+    <div class="foot">
+      <span><span><kbd>/</kbd> 検索</span><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>Enter</kbd> 開く</span><span><kbd>C</kbd> パスをコピー</span><span>クリックで説明を表示</span><span><kbd>N</kbd> 追加</span><span><kbd>F</kbd> お気に入り</span><span><kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd> 並べ替え</span><span>ページに貼り付けでも追加できます</span></span>
+      <span>データはこのブラウザに保存されます ・ <a href="manual.html">使い方・仕様書</a></span>
+    </div>
+  </main>
+</div>
+
+<dialog id="add">
+  <form method="dialog" id="add-form" autocomplete="off">
+    <div class="d-head">
+      <div class="ficon"><svg width="20" height="20"><use href="#i-plus"/></svg></div>
+      <div><h2>資料を追加</h2><p>パスや URL を貼り付けてください。複数行でまとめて追加できます。</p></div>
+    </div>
+    <div class="d-body">
+      <label class="field">パス／URL
+        <textarea id="a-text" placeholder="C:\資料\2026年度\予算.xlsx&#10;週報テンプレ | \\fileserver\共有\テンプレ\週報.docx&#10;https://example.com/wiki"></textarea>
+      </label>
+      <p class="hint">Windows はファイルを右クリック →「パスのコピー」（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>）、Mac は <kbd>Option</kbd> を押しながら右クリック →「パス名をコピー」で取ったものをそのまま貼れます。<code>表示名 | パス</code> と書くと名前を指定できます。<a href="manual.html#path">パスの取り方</a></p>
+      <ul class="preview" id="a-preview"></ul>
+      <label class="field" id="a-desc-wrap" hidden>説明（任意・選んだときに表示されます）
+        <textarea id="a-desc" class="plain" placeholder="例: 見積を作るときはこれをコピーして使う"></textarea>
+      </label>
+      <label class="field">グループ（任意）
+        <input type="text" id="a-group" list="group-list" placeholder="例: 経理 / 営業 / 案件A">
+      </label>
+      <div class="field">使うプロジェクト <span class="sub" id="a-proj-hint"></span>
+        <div class="chipset" id="a-proj"></div>
+      </div>
+      <button type="button" class="favtoggle" id="a-fav" aria-pressed="false"><svg width="16" height="16"><use href="#i-star"/></svg><span>お気に入りに追加</span></button>
+    </div>
+    <div class="d-foot">
+      <span class="spacer"></span>
+      <button class="btn ghost" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn" value="ok" id="a-ok">追加する</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="edit">
+  <form method="dialog" id="edit-form" autocomplete="off">
+    <div class="d-head">
+      <div class="ficon" id="e-icon"></div>
+      <div><h2>資料を編集</h2><p id="e-sub"></p></div>
+    </div>
+    <div class="d-body">
+      <label class="field">パス／URL<input type="text" id="e-target" class="mono" required></label>
+      <div class="grid2">
+        <label class="field">表示名<input type="text" id="e-name" placeholder="空欄ならファイル名"></label>
+        <label class="field">グループ<input type="text" id="e-group" list="group-list" placeholder="例: 経理"></label>
+      </div>
+      <label class="field">タグ（スペース区切り）<input type="text" id="e-tags" placeholder="例: 月次 テンプレ"></label>
+      <div class="field">使うプロジェクト <span class="sub" id="e-proj-hint"></span>
+        <div class="chipset" id="e-proj"></div>
+      </div>
+      <button type="button" class="favtoggle" id="e-fav" aria-pressed="false"><svg width="16" height="16"><use href="#i-star"/></svg><span>お気に入り</span></button>
+      <label class="field">説明（選んだときに表示されます）<textarea id="e-note" class="plain" placeholder="例: 毎月5日に経理から更新される最新版。過去分は同じフォルダの「旧」にあります。"></textarea></label>
+    </div>
+    <div class="d-foot">
+      <button class="btn danger" type="button" id="e-delete">削除</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn" value="ok">保存</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="group-list"></datalist>
+
+<dialog id="proj">
+  <form method="dialog" id="proj-form" autocomplete="off">
+    <div class="d-head">
+      <div class="ficon"><svg width="20" height="20"><use href="#i-case"/></svg></div>
+      <div><h2 id="p-title">プロジェクトを追加</h2><p>プロジェクトを選ぶと、そこで使う資料だけが表示されます。</p></div>
+    </div>
+    <div class="d-body">
+      <label class="field">プロジェクト名<input type="text" id="p-name" maxlength="40" placeholder="例: A社サイトリニューアル"></label>
+      <p class="err" id="p-err" hidden></p>
+      <label class="field">説明（任意・プロジェクトを選んだときに上部に表示）<textarea id="p-note" class="plain" placeholder="例: 2027年3月公開予定。要件定義・デザインの資料をまとめる"></textarea></label>
+      <p class="hint">資料の追加・編集画面の「使うプロジェクト」で選んだ資料が、このプロジェクトに表示されます。どのプロジェクトも選ばない資料は「共通」として、すべてのプロジェクトに表示されます。<a href="manual.html#project">詳しく</a></p>
+    </div>
+    <div class="d-foot">
+      <button class="btn danger" type="button" id="p-delete">削除</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn" value="ok">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pdel">
+  <form method="dialog">
+    <div class="d-head">
+      <div class="ficon" style="--c:var(--danger)"><svg width="20" height="20"><use href="#i-case"/></svg></div>
+      <div><h2>プロジェクトを削除</h2><p id="pdel-sub"></p></div>
+    </div>
+    <div class="d-body">
+      <button class="choice" value="common"><b>資料は残して「共通」に移す</b><span>このプロジェクト専用の資料は、すべてのプロジェクトで表示されるようになります。</span></button>
+      <button class="choice" value="delete"><b style="color:var(--danger)">専用の資料も一緒に削除する</b><span id="pdel-del"></span></button>
+    </div>
+    <div class="d-foot"><span class="spacer"></span><button class="btn ghost" value="cancel">キャンセル</button></div>
+  </form>
+</dialog>
+
+<dialog id="export">
+  <form method="dialog">
+    <div class="d-head">
+      <div class="ficon"><svg width="20" height="20"><use href="#i-down"/></svg></div>
+      <div><h2>書き出し</h2><p>用途に合わせて選んでください。<a href="manual.html#share">チームへの配り方</a></p></div>
+    </div>
+    <div class="d-body">
+      <button class="choice" value="json">
+        <b>バックアップ用（.json）</b>
+        <span>開いた回数なども含めて丸ごと保存します。「読み込み」で元に戻せます。PC の移行にも使えます。</span>
+      </button>
+      <button class="choice" value="preset">
+        <b>配布用（hub-data.js）</b>
+        <span>他の人に配るためのファイルです。資料ハブのフォルダにある hub-data.js と差し替えて zip にすると、開いた人の画面に同じ資料が自動で登録されます。</span>
+      </button>
+    </div>
+    <div class="d-foot"><span class="spacer"></span><button class="btn ghost" value="cancel">キャンセル</button></div>
+  </form>
+</dialog>
+
+<div id="peek" aria-hidden="true"></div>
+<div id="toast" role="status"><span class="tick"><svg width="14" height="14"><use href="#i-check"/></svg></span><span class="msg"></span></div>
+
+<!-- 配布用データ（同じフォルダの hub-data.js）。無くても動きます。 -->
+<script src="hub-data.js"></script>
+<!-- 動作（js/hub.js） -->
+<script src="js/hub.js"></script>
+</body>
+</html>
