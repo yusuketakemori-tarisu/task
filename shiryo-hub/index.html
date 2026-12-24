@@ -7,11 +7,13 @@
     1) <style>  見た目（CSS）
          ■ 1. テーマ（色・フォント）  ← 色を変えるならここ
          ■ 2〜24. 各部品のレイアウト（ヘッダー・一覧・カード・ダイアログ など）
+         ■ 25. 掲示板（意識すべきこと）
     2) <body>   画面の部品（HTML）
          【アイコン】【ヘッダー】【サイドバー】【メイン】【ダイアログ】…
     3) <script> 動き（JavaScript）
          ■ JS-1. 設定（件数・表示時間など）  ← 動きの数字を変えるならここ
          ■ JS-2〜15. 保存・パスの読み取り・描画・操作 など
+         ■ JS-16. 掲示板（意識すべきこと）
   ・変更はメモ帳や VS Code などで開いて編集 → 保存 → ブラウザで F5。
   ・同じフォルダの hub-data.js（配布用データ）は無くても動きます。
   ・外部への通信はしません（フォントもPCに入っているものを使用）。
@@ -82,6 +84,13 @@
   --t-app: #7a5af0;  /* アプリのリンク */
   --t-etc: #6b7c95;  /* その他 */
 
+  /* ---- 掲示板の種類ごとの色 ---- */
+  --k-important: #d1343b;  /* 重要 */
+  --k-caution: #d98200;    /* 注意 */
+  --k-rule: #1e63d6;       /* ルール */
+  --k-memo: #5f7a99;       /* メモ */
+  --on-kind: #ffffff;      /* 種類ラベルの文字色 */
+
   color-scheme: light;
 }
 
@@ -97,6 +106,7 @@
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
     --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
     --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
+    --k-important: #ff7a80; --k-caution: #f2b23e; --k-rule: #6fa0ff; --k-memo: #9aabc6; --on-kind: #0b1528;
     color-scheme: dark;
   }
 }
@@ -107,6 +117,7 @@
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
   --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
   --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
+    --k-important: #ff7a80; --k-caution: #f2b23e; --k-rule: #6fa0ff; --k-memo: #9aabc6; --on-kind: #0b1528;
   color-scheme: dark;
 }
 
@@ -475,6 +486,75 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
   .tile { padding: 12px; }
   .top-actions .glass-btn span { display: none; }
 }
+
+/* ============================================================
+   ■ 25. 掲示板（意識すべきこと）
+     上部の「掲示板」パネルと、付せん風の書き込みカード。
+     種類ごとの色は ■ 1. テーマ の --k-○○ で変更できます。
+   ============================================================ */
+.board .panel-head h2 > svg { color: var(--accent); }
+.board .panel-head h2 { flex-wrap: wrap; white-space: nowrap; }
+.board-sum { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: 4px; }
+.ksum { --kc: var(--k-memo); font-size: .7rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: var(--kc); background: color-mix(in srgb, var(--kc) 12%, transparent); }
+.btn.sm { height: 34px; padding: 0 12px; font-size: .82rem; border-radius: 9px; }
+#board-toggle svg { transition: transform .2s; }
+.board.collapsed #board-toggle svg { transform: rotate(180deg); }
+.board.collapsed .panel-head { padding-bottom: 14px; }
+.board.collapsed .notes, .board.collapsed .board-more, .board.collapsed .board-empty { display: none; }
+.board [hidden] { display: none !important; }
+
+/* 書き込みカード（付せん）。250px = 1枚の最小幅 */
+.notes { list-style: none; margin: 0; padding: 0 16px 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.note-card { --kc: var(--k-memo); position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 14px 12px 18px; border-radius: 12px; cursor: pointer;
+  background: color-mix(in srgb, var(--kc) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--kc) 24%, var(--line)); transition: box-shadow .15s, transform .15s; }
+.note-card::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--kc); }  /* 左の色帯 */
+.note-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.note-card:focus-visible { outline: 2px solid var(--kc); outline-offset: 2px; }
+.k-important { --kc: var(--k-important); }
+.k-caution { --kc: var(--k-caution); }
+.k-rule { --kc: var(--k-rule); }
+.k-memo { --kc: var(--k-memo); }
+.n-top { display: flex; align-items: center; gap: 8px; min-height: 26px; }
+.n-kind { flex-shrink: 0; white-space: nowrap; font-size: .7rem; font-weight: 700; letter-spacing: .06em; color: var(--on-kind); background: var(--kc); border-radius: 6px; padding: 2px 8px; }
+.n-due { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.n-due svg { flex-shrink: 0; }
+.n-due.soon { color: var(--k-important); }
+.n-due.over { color: var(--faint); }
+.n-acts { margin-left: auto; display: flex; gap: 2px; }
+.n-btn { width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--faint); display: grid; place-items: center; opacity: 0; transition: opacity .15s; }
+.n-btn:hover { background: color-mix(in srgb, var(--kc) 14%, transparent); color: var(--kc); }
+.note-card:hover .n-btn, .note-card:focus-within .n-btn, .n-btn[aria-pressed="true"] { opacity: 1; }
+.n-btn[aria-pressed="true"] { color: var(--kc); }  /* ピン留め中 */
+@media (hover: none) { .n-btn { opacity: 1; } }
+.n-title { font-family: var(--font-display); font-size: .95rem; font-weight: 700; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+.n-body { font-size: .84rem; line-height: 1.75; color: var(--muted); margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }  /* 4行まで表示。クリックで全文 */
+.note-card.open .n-body { display: block; color: var(--ink); }
+.n-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; padding-top: 2px; font-size: .7rem; color: var(--faint); }
+.note-card.expired { opacity: .55; }
+.note-card.pinned { box-shadow: 0 0 0 1px color-mix(in srgb, var(--kc) 30%, transparent); }
+
+.board-more { display: block; margin: -4px auto 14px; background: none; border: 0; color: var(--accent); font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+.board-more:hover { background: var(--blue-50); }
+.board-empty { padding: 0 16px 16px; }
+.board-empty > div { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px; color: var(--muted); font-size: .82rem; }
+.board-empty b { color: var(--ink); font-size: .9rem; }
+.board-empty .btn { margin-top: 6px; }
+
+/* 書き込みダイアログの「種類」ボタン */
+.kind-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.kind-pick button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 5px 14px; font-size: .84rem; color: var(--muted); font-weight: 500; }
+.kind-pick button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kc); }
+.kind-pick button:hover { border-color: var(--kc); }
+.kind-pick button[aria-pressed="true"] { background: var(--kc); border-color: var(--kc); color: var(--on-kind); font-weight: 700; }
+.kind-pick button[aria-pressed="true"]::before { background: var(--on-kind); }
+.pintoggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pintoggle[aria-pressed="true"] svg { color: var(--accent); }
+.field input[type="date"] { font-family: var(--font-body); }
+
+@media (max-width: 560px) {
+  .notes { grid-template-columns: 1fr; padding: 0 12px 12px; }
+}
 </style>
 </head>
 <body>
@@ -504,6 +584,8 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     <symbol id="i-top" viewBox="0 0 24 24"><path d="M6 5h12M7 14l5-5 5 5M12 9v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></g></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 5.5 3.5 3V14h-11v-1.5l3.5-3z"/><path d="M12 14v6"/></g></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9.5 3.5h5v3h-5zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></g></symbol>
   </defs>
 </svg>
 
@@ -563,6 +645,26 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
       <span>Web 経由で開いているため、ブラウザの制限で <code>C:\…</code> や <code>\\サーバー\…</code> のファイルは直接開けません（クリックするとパスをコピーします）。<strong>index.html をダブルクリックしてローカルで開く</strong>と直接開けます。<a href="manual.html#limits">詳しく</a></span>
     </p>
 
+    <!-- ===== 【掲示板】意識すべきこと・注意点（書き込みの表示は JS-16） ===== -->
+    <section class="panel board" id="board">
+      <div class="panel-head">
+        <h2><svg width="18" height="18"><use href="#i-board"/></svg>掲示板 <span class="n" id="board-count"></span><span class="board-sum" id="board-sum"></span></h2>
+        <div class="tools">
+          <button type="button" class="btn ghost sm" data-board="add" title="掲示板に書き込む（B）"><svg width="15" height="15"><use href="#i-plus"/></svg>書き込む</button>
+          <button type="button" class="ibtn" id="board-toggle" data-board="toggle" aria-expanded="true" aria-controls="notes" title="たたむ／ひらく"><svg width="16" height="16"><use href="#i-chev-up"/></svg></button>
+        </div>
+      </div>
+      <ul class="notes" id="notes"></ul>
+      <button type="button" class="board-more" id="board-more" data-board="more" hidden></button>
+      <div class="board-empty" id="board-empty" hidden>
+        <div>
+          <b>意識すべきこと・注意点を書いておけます</b>
+          <span>例：「客先メールは上長をCCに入れる」「金曜17時までに進捗を共有」など。プロジェクトごとにも分けられます。</span>
+          <button type="button" class="btn ghost sm" data-board="add"><svg width="15" height="15"><use href="#i-plus"/></svg>最初の書き込みをする</button>
+        </div>
+      </div>
+    </section>
+
     <section class="panel" id="quick-panel" hidden>
       <div class="panel-head"><h2><svg width="18" height="18" style="color:var(--star)"><use href="#i-star"/></svg>クイックアクセス</h2></div>
       <div class="tiles" id="tiles"></div>
@@ -589,7 +691,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     </section>
 
     <div class="foot">
-      <span><span><kbd>/</kbd> 検索</span><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>Enter</kbd> 開く</span><span><kbd>C</kbd> パスをコピー</span><span>クリックで説明を表示</span><span><kbd>N</kbd> 追加</span><span><kbd>F</kbd> お気に入り</span><span><kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd> 並べ替え</span><span>ページに貼り付けでも追加できます</span></span>
+      <span><span><kbd>/</kbd> 検索</span><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>Enter</kbd> 開く</span><span><kbd>C</kbd> パスをコピー</span><span>クリックで説明を表示</span><span><kbd>N</kbd> 追加</span><span><kbd>B</kbd> 掲示板に書き込む</span><span><kbd>F</kbd> お気に入り</span><span><kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd> 並べ替え</span><span>ページに貼り付けでも追加できます</span></span>
       <span>データはこのブラウザに保存されます ・ <a href="manual.html">使い方・仕様書</a></span>
     </div>
   </main>
@@ -657,6 +759,44 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
 </dialog>
 <datalist id="group-list"></datalist>
 
+<!-- ===== 【ダイアログ】掲示板の書き込み・編集 ===== -->
+<dialog id="note">
+  <form method="dialog" id="note-form" autocomplete="off">
+    <div class="d-head">
+      <div class="ficon"><svg width="20" height="20"><use href="#i-board"/></svg></div>
+      <div><h2 id="n-dtitle">掲示板に書き込む</h2><p>意識すべきこと・注意点・ルールを残しておけます。</p></div>
+    </div>
+    <div class="d-body">
+      <div class="field">種類
+        <div class="kind-pick" id="n-kind" role="group" aria-label="種類">
+          <button type="button" class="k-important" data-kind="important">重要</button>
+          <button type="button" class="k-caution" data-kind="caution">注意</button>
+          <button type="button" class="k-rule" data-kind="rule">ルール</button>
+          <button type="button" class="k-memo" data-kind="memo">メモ</button>
+        </div>
+      </div>
+      <label class="field">見出し<input type="text" id="n-title" maxlength="80" placeholder="例: 客先へのメールは必ず上長をCCに入れる"></label>
+      <label class="field">内容（任意・改行できます）<textarea id="n-body" class="plain" placeholder="例: 見積・契約に関わるメールは送信前にダブルチェック。&#10;添付ファイルはパスワード付きで送ること。"></textarea></label>
+      <p class="err" id="n-err" hidden>見出しか内容のどちらかを入力してください</p>
+      <div class="grid2">
+        <label class="field">期限（任意・過ぎると薄く表示）<input type="date" id="n-due"></label>
+        <div class="field">表示位置
+          <button type="button" class="favtoggle pintoggle" id="n-pin" aria-pressed="false"><svg width="16" height="16"><use href="#i-pin"/></svg><span>ピン留め（いちばん上に固定）</span></button>
+        </div>
+      </div>
+      <div class="field">表示するプロジェクト <span class="sub" id="n-proj-hint"></span>
+        <div class="chipset" id="n-proj"></div>
+      </div>
+    </div>
+    <div class="d-foot">
+      <button class="btn danger" type="button" id="n-delete">削除</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" value="cancel" formnovalidate>キャンセル</button>
+      <button class="btn" value="ok" id="n-ok">書き込む</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- ===== 【ダイアログ】プロジェクトの追加・編集 ===== -->
 <dialog id="proj">
   <form method="dialog" id="proj-form" autocomplete="off">
@@ -687,8 +827,8 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
       <div><h2>プロジェクトを削除</h2><p id="pdel-sub"></p></div>
     </div>
     <div class="d-body">
-      <button class="choice" value="common"><b>資料は残して「共通」に移す</b><span>このプロジェクト専用の資料は、すべてのプロジェクトで表示されるようになります。</span></button>
-      <button class="choice" value="delete"><b style="color:var(--danger)">専用の資料も一緒に削除する</b><span id="pdel-del"></span></button>
+      <button class="choice" value="common"><b>資料・書き込みは残して「共通」に移す</b><span>このプロジェクト専用の資料と掲示板の書き込みは、すべてのプロジェクトで表示されるようになります。</span></button>
+      <button class="choice" value="delete"><b style="color:var(--danger)">専用の資料・書き込みも一緒に削除する</b><span id="pdel-del"></span></button>
     </div>
     <div class="d-foot"><span class="spacer"></span><button class="btn ghost" value="cancel">キャンセル</button></div>
   </form>
@@ -735,11 +875,15 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     toastMs: 2600,       // 画面下の通知を表示しておく時間（ミリ秒）
     peekDelayMs: 250,    // タイルにマウスを乗せてから説明を出すまでの時間（ミリ秒）
     dragScrollEdge: 70,  // ドラッグ中、画面の上下端から何px以内で自動スクロールするか
+    boardMax: 6,         // 掲示板に最初から表示する書き込みの数（それ以上は「すべて表示」で開く）
+    noteSoonDays: 3,     // 掲示板の期限が何日前になったら赤字で知らせるか
+    noteDefaultKind: "important", // 新しく書き込むときの種類（important / caution / rule / memo）
   };
 
   // 保存先の名前（変えると今までのデータが見えなくなるので通常は変えない）
   const KEY = "shiryo-hub-v1";
   const PKEY = KEY + "-projects";
+  const NKEY = KEY + "-notes";       // 掲示板の書き込み
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = (id, size) => `<svg width="${size || 16}" height="${size || 16}"><use href="#${id}"/></svg>`;
@@ -758,12 +902,28 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
       return Array.isArray(a) ? a.filter((p) => p && p.name).map((p) => ({ name: String(p.name), note: String(p.note || "") })) : [];
     } catch { return []; }
   }
+  // 掲示板の書き込みを読み込む（形式がおかしいものは補う・捨てる）
+  const KIND_LIST = ["important", "caution", "rule", "memo"];
+  function cleanNote(n) {
+    if (!n || typeof n !== "object") return null;
+    const title = String(n.title || "").trim(), body = String(n.body || "").trim();
+    if (!title && !body) return null;
+    return {
+      id: String(n.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7))),
+      kind: KIND_LIST.includes(n.kind) ? n.kind : "memo", title, body,
+      projects: [...new Set((Array.isArray(n.projects) ? n.projects : []).map((x) => String(x).trim()).filter(Boolean))],
+      pin: !!n.pin, due: /^\d{4}-\d{2}-\d{2}$/.test(n.due || "") ? n.due : "",
+      created: +n.created || Date.now(), updated: +n.updated || +n.created || Date.now()
+    };
+  }
+  function loadNotes() { try { const a = JSON.parse(localStorage.getItem(NKEY) || "[]"); return Array.isArray(a) ? a.map(cleanNote).filter(Boolean) : []; } catch { return []; } }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(PKEY, JSON.stringify(projects)); }
+    try { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(PKEY, JSON.stringify(projects)); localStorage.setItem(NKEY, JSON.stringify(notes)); }
     catch { toast("保存できませんでした（ブラウザの保存領域が使えません）"); }
   }
   let items = load();
   let projects = loadProjects();
+  let notes = loadNotes();
   const hasProject = (name) => projects.some((p) => p.name === name);
   function ensureProject(name, note) {
     name = String(name || "").trim();
@@ -779,6 +939,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
       if (typeof i.order !== "number") i.order = ++max;
       i.projects.forEach((p) => ensureProject(p));
     });
+    notes.forEach((n) => n.projects.forEach((p) => ensureProject(p)));
   })();
 
   let cur = pref("project") || "";                 // "" = すべてのプロジェクト
@@ -1021,6 +1182,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     if (filter.startsWith("g:") && !gs.some(([g]) => g === filter.slice(2))) filter = "__all";
     const favs = sc.filter((i) => i.fav);
     const weekAgo = Date.now() - CONFIG.newDays * 86400e3;
+    renderBoard();   // 掲示板（JS-16）
 
     // プロジェクトのタブ
     const ptab = (val, label, n) => `<button type="button" class="ptab" data-proj="${esc(val)}" aria-pressed="${cur === val}">${val ? icon("i-case", 14) : icon("i-layers", 14)}${esc(label)}<span class="n">${n}</span></button>`;
@@ -1230,7 +1392,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
   /* ============================================================
      ■ JS-10. プロジェクト選択ボタン（追加・編集ダイアログ内）
      ============================================================ */
-  const chipState = { a: new Set(), e: new Set() };
+  const chipState = { a: new Set(), e: new Set(), n: new Set() };
   function renderChips(k) {
     const set = chipState[k];
     const names = [...new Set([...projects.map((p) => p.name), ...set])];
@@ -1238,7 +1400,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
       `<input type="text" class="chip-new" data-chip-new placeholder="＋ 新しいプロジェクト名で Enter" maxlength="40" aria-label="新しいプロジェクト">`;
     $(k + "-proj-hint").textContent = set.size ? "― 選んだプロジェクトでだけ表示されます" : "― どれも選ばないと「共通」（すべてのプロジェクトに表示）";
   }
-  ["a", "e"].forEach((k) => {
+  ["a", "e", "n"].forEach((k) => {
     $(k + "-proj").addEventListener("click", (e) => {
       const c = e.target.closest("[data-chip]"); if (!c) return;
       const n = c.dataset.chip, set = chipState[k];
@@ -1252,7 +1414,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
       chipState[k].add(n); renderChips(k);
       $(k + "-proj").querySelector("[data-chip-new]").focus();
     });
-    $(k + "-fav").addEventListener("click", function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); });
+    if ($(k + "-fav")) $(k + "-fav").addEventListener("click", function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); });
   });
   const favOn = (k) => $(k + "-fav").getAttribute("aria-pressed") === "true";
 
@@ -1362,7 +1524,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     if (editingProject) {
       const P = projects.find((p) => p.name === editingProject);
       if (!P) return;
-      if (n !== P.name) items.forEach((i) => { i.projects = i.projects.map((x) => (x === P.name ? n : x)); });
+      if (n !== P.name) [...items, ...notes].forEach((i) => { i.projects = i.projects.map((x) => (x === P.name ? n : x)); });
       P.name = n; P.note = note;
       toast("プロジェクトを保存しました");
     } else {
@@ -1373,8 +1535,9 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     save(); render();
   });
   function removeProject(name, mode) {
-    if (mode === "delete") items = items.filter((i) => !(i.projects.length === 1 && i.projects[0] === name));
-    items.forEach((i) => { i.projects = i.projects.filter((x) => x !== name); });
+    const onlyHere = (i) => i.projects.length === 1 && i.projects[0] === name;
+    if (mode === "delete") { items = items.filter((i) => !onlyHere(i)); notes = notes.filter((n) => !onlyHere(n)); }
+    [...items, ...notes].forEach((i) => { i.projects = i.projects.filter((x) => x !== name); });
     projects = projects.filter((p) => p.name !== name);
     if (cur === name) { cur = ""; pref("project", ""); }
     filter = "__all"; sel = -1;
@@ -1383,14 +1546,16 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
   }
   $("p-delete").addEventListener("click", function () {
     const name = editingProject; if (!name) return;
-    const only = items.filter((i) => i.projects.length === 1 && i.projects[0] === name).length;
-    if (!only) {
+    const onlyHere = (i) => i.projects.length === 1 && i.projects[0] === name;
+    const only = items.filter(onlyHere).length, onlyN = notes.filter(onlyHere).length;
+    if (!only && !onlyN) {
       if (!confirm(`プロジェクト「${name}」を削除しますか？（資料は消えません）`)) return;
       $("proj").close("cancel"); removeProject(name, "common"); return;
     }
     $("proj").close("cancel");
-    $("pdel-sub").textContent = `「${name}」には、このプロジェクト専用の資料が ${only} 件あります。どうしますか？`;
-    $("pdel-del").textContent = `専用の資料 ${only} 件も削除します（ほかのプロジェクトや共通の資料は残ります）。`;
+    const what = [only ? `資料 ${only} 件` : "", onlyN ? `掲示板の書き込み ${onlyN} 件` : ""].filter(Boolean).join("・");
+    $("pdel-sub").textContent = `「${name}」には、このプロジェクト専用の${what}があります。どうしますか？`;
+    $("pdel-del").textContent = `専用の${what}も削除します（ほかのプロジェクトや共通のものは残ります）。`;
     $("pdel").dataset.name = name;
     openDialog($("pdel"));
   });
@@ -1461,6 +1626,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
     const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
     if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); $("search").select(); return; }
     if ((e.key === "n" || e.key === "N") && !typing && plain) { e.preventDefault(); openAdd(); return; }
+    if ((e.key === "b" || e.key === "B") && !typing && plain) { e.preventDefault(); openNote(null); return; }
     if (typing && ae !== $("search")) return;
     const cur0 = sel >= 0 && shown[sel] ? shown[sel] : null;
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.altKey && cur0) {
@@ -1548,7 +1714,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
   $("export").addEventListener("close", function () {
     const ordered = items.slice().sort(byOrder);
     if (this.returnValue === "json") {
-      download(JSON.stringify({ app: "shiryo-hub", version: 2, exported: new Date().toISOString(), projects, items: ordered }, null, 2),
+      download(JSON.stringify({ app: "shiryo-hub", version: 2, exported: new Date().toISOString(), projects, items: ordered, notes }, null, 2),
         "shiryo-hub-" + stamp().slice(0, 10) + ".json", "application/json");
       toast(`${items.length} 件をバックアップしました`);
     } else if (this.returnValue === "preset") {
@@ -1571,6 +1737,9 @@ ${projects.map((p) => "    " + JSON.stringify(p)).join(",\n")}
   ],
   items: [
 ${list.map((i) => "    " + JSON.stringify(i)).join(",\n")}
+  ],
+  notes: [
+${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.body = n.body; if (n.projects.length) o.projects = n.projects; if (n.pin) o.pin = true; if (n.due) o.due = n.due; return "    " + JSON.stringify(o); }).join(",\n")}
   ]
 };
 `;
@@ -1600,6 +1769,18 @@ ${list.map((i) => "    " + JSON.stringify(i)).join(",\n")}
     }
     return n;
   }
+  // 掲示板の書き込みを追加（同じ種類・見出し・内容のものは追加しない）
+  function mergeNotes(list) {
+    const k = (n) => [n.kind, n.title, n.body].join("\u0001");
+    const known = new Set(notes.map(k));
+    let c = 0;
+    (Array.isArray(list) ? list : []).forEach((r) => {
+      const n = cleanNote(Object.assign({}, r, { id: "" }));
+      if (!n || known.has(k(n))) return;
+      known.add(k(n)); n.projects.forEach((p) => ensureProject(p)); notes.push(n); c++;
+    });
+    return c;
+  }
   $("btn-import").addEventListener("click", () => $("import-file").click());
   $("import-file").addEventListener("change", async function () {
     const f = this.files[0]; this.value = "";
@@ -1610,7 +1791,8 @@ ${list.map((i) => "    " + JSON.stringify(i)).join(",\n")}
       if (!Array.isArray(arr)) throw new Error();
       const sorted = arr.slice().sort((a, b) => (a && typeof a.order === "number" ? a.order : 0) - (b && typeof b.order === "number" ? b.order : 0));
       const n = mergeData(Array.isArray(data) ? [] : data.projects, sorted, true);
-      save(); render(); toast(`${n} 件読み込みました（重複はスキップ）`);
+      const nn = Array.isArray(data) ? 0 : mergeNotes(data.notes);
+      save(); render(); toast(`${n} 件読み込みました${nn ? `（掲示板 ${nn} 件）` : ""}（重複はスキップ）`);
     } catch { toast("読み込めませんでした。書き出したJSONファイルを選んでください"); }
   });
 
@@ -1629,23 +1811,173 @@ ${list.map((i) => "    " + JSON.stringify(i)).join(",\n")}
     ];
     s.forEach(([name, target, group, tags, projs, fav, opens, note], i) =>
       items.push(makeItem(target, { name, group, tags, projects: projs, fav, opens, note, lastOpened: Date.now() - i * 5400e3 })));
+    const day = (d) => { const t = new Date(Date.now() + d * 86400e3), z = (x) => String(x).padStart(2, "0"); return `${t.getFullYear()}-${z(t.getMonth() + 1)}-${z(t.getDate())}`; };
+    mergeNotes([
+      { kind: "important", title: "客先へのメールは必ず上長をCCに入れる", body: "見積・契約に関わるメールは送信前にダブルチェック。\n添付ファイルはパスワード付きで送り、パスワードは別メールで。", pin: true },
+      { kind: "rule", title: "ファイル名は「日付_案件名_版」で保存", body: "例: 20261201_A社_要件定義書_v3.docx\n古い版は「旧」フォルダへ移動する。" },
+      { kind: "caution", title: "要件定義書 v3 のレビュー締切", body: "コメントは要件定義書の末尾の表に記入。", projects: ["A社サイトリニューアル"], due: day(2) },
+      { kind: "memo", title: "面接評価シートは24時間以内に提出", body: "", projects: ["採用2027"] }
+    ]);
     save(); render(); toast("サンプルを入れました。上の PROJECT でプロジェクトを切り替えてみてください");
   }
 
   // 配布用データ（hub-data.js）の取り込み。version が変わったときだけ、未登録のものを追加する。
   (function applyPreset() {
     const P = window.HUB_PRESET;
-    if (!P || ((!Array.isArray(P.items) || !P.items.length) && (!Array.isArray(P.projects) || !P.projects.length))) return;
+    const has = (a) => Array.isArray(a) && a.length;
+    if (!P || (!has(P.items) && !has(P.projects) && !has(P.notes))) return;
     const ver = String(P.version || "1");
     if (pref("preset") === ver) return;
     const before = projects.length;
     const n = mergeData(P.projects, Array.isArray(P.items) ? P.items : [], false);
+    const nn = mergeNotes(P.notes);
     pref("preset", ver);
-    if (n || projects.length !== before) {
+    if (n || nn || projects.length !== before) {
       save();
-      setTimeout(() => toast(`配布データから ${n} 件の資料を登録しました`), 300);
+      setTimeout(() => toast(`配布データから 資料 ${n} 件${nn ? `・掲示板 ${nn} 件` : ""}を登録しました`), 300);
     }
   })();
+
+  /* ============================================================
+     ■ JS-16. 掲示板（意識すべきこと）
+       書き込み1件 = { id, kind, title, body, projects, pin, due, created, updated }
+       ・kind（種類）… important=重要 / caution=注意 / rule=ルール / memo=メモ
+       ・projects が空なら「共通」（どのプロジェクトを選んでいても表示）
+       ・並び順 … ピン留め → 種類（重要→注意→ルール→メモ）→ 更新が新しい順。期限切れは最後
+       ・カードをクリックで全文表示、ダブルクリックで編集
+     ============================================================ */
+  const KINDS = { important: "重要", caution: "注意", rule: "ルール", memo: "メモ" };
+  let boardOpen = pref("board") !== "closed";   // たたんだ状態を覚えておく
+  let boardAll = false;                          // 「すべて表示」中か
+  const openNotes = new Set();                   // 全文表示中の書き込み
+  let editingNote = null;                        // null = 新しい書き込み
+  let noteKind = CONFIG.noteDefaultKind;
+  const noteById = (id) => notes.find((n) => n.id === id);
+
+  // 期限の表示（あと○日／今日まで／期限切れ）
+  function dueInfo(due) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(due || ""); if (!m) return null;
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - t0) / 86400e3);
+    const md = `${+m[2]}/${+m[3]}`;
+    if (days < 0) return { days, text: `期限切れ（${md}）`, cls: "over" };
+    if (days === 0) return { days, text: `今日まで`, cls: "soon" };
+    return { days, text: `あと${days}日・${md}まで`, cls: days <= CONFIG.noteSoonDays ? "soon" : "" };
+  }
+  const expired = (n) => { const d = dueInfo(n.due); return d ? d.days < 0 : false; };
+  const RANK = { important: 0, caution: 1, rule: 2, memo: 3 };
+  function scopedNotes() {
+    return notes.filter((n) => !cur || !n.projects.length || n.projects.includes(cur))
+      .sort((a, b) => (expired(a) - expired(b)) || (b.pin - a.pin) || (RANK[a.kind] - RANK[b.kind]) || (b.updated - a.updated));
+  }
+  function noteHtml(n) {
+    const d = dueInfo(n.due);
+    const proj = n.projects.length ? n.projects.map((p) => `<span class="pill p">${esc(p)}</span>`).join("")
+      : (cur ? "" : `<span class="pill c" title="すべてのプロジェクトに表示">共通</span>`);
+    const cls = ["note-card", "k-" + n.kind, n.pin ? "pinned" : "", d && d.days < 0 ? "expired" : "", openNotes.has(n.id) ? "open" : ""].filter(Boolean).join(" ");
+    return `<li class="${cls}" data-note="${esc(n.id)}" tabindex="0" title="クリックで全文／ダブルクリックで編集">` +
+      `<div class="n-top"><span class="n-kind">${KINDS[n.kind]}</span>` +
+      (d ? `<span class="n-due ${d.cls}">${icon("i-clock", 12)}${esc(d.text)}</span>` : "") +
+      `<span class="n-acts"><button type="button" class="n-btn" data-npin="${esc(n.id)}" aria-pressed="${n.pin}" title="${n.pin ? "ピン留めを外す" : "ピン留め（いちばん上に固定）"}" aria-label="ピン留め">${icon("i-pin", 15)}</button>` +
+      `<button type="button" class="n-btn" data-nedit="${esc(n.id)}" title="編集" aria-label="編集">${icon("i-edit", 15)}</button></span></div>` +
+      (n.title ? `<h3 class="n-title">${esc(n.title)}</h3>` : "") +
+      (n.body ? `<p class="n-body">${esc(n.body)}</p>` : "") +
+      `<div class="n-meta">${proj}<span>${esc(ago(n.updated))}${n.updated - n.created > 60e3 ? " 更新" : ""}</span></div></li>`;
+  }
+  function renderBoard() {
+    const list = scopedNotes(), live = list.filter((n) => !expired(n));
+    $("board").classList.toggle("collapsed", !boardOpen);
+    $("board-toggle").setAttribute("aria-expanded", boardOpen);
+    $("board-count").textContent = list.length;
+    $("board-sum").innerHTML = Object.keys(KINDS).map((k) => {
+      const c = live.filter((n) => n.kind === k).length;
+      return c ? `<span class="ksum k-${k}">${KINDS[k]} ${c}</span>` : "";
+    }).join("");
+    $("board-empty").hidden = list.length > 0;
+    const vis = boardAll ? list : list.slice(0, CONFIG.boardMax);
+    $("notes").innerHTML = vis.map(noteHtml).join("");
+    $("board-more").hidden = list.length <= CONFIG.boardMax;
+    $("board-more").textContent = boardAll ? "少なく表示" : `すべて表示（ほか ${list.length - CONFIG.boardMax} 件）`;
+  }
+
+  // 書き込みダイアログ
+  function setKind(k) {
+    noteKind = k;
+    $("n-kind").querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === k));
+  }
+  function openNote(n) {
+    editingNote = n || null;
+    $("n-dtitle").textContent = n ? "書き込みを編集" : "掲示板に書き込む";
+    $("n-ok").textContent = n ? "保存" : "書き込む";
+    setKind(n ? n.kind : CONFIG.noteDefaultKind);
+    $("n-title").value = n ? n.title : "";
+    $("n-body").value = n ? n.body : "";
+    $("n-due").value = n ? n.due : "";
+    $("n-pin").setAttribute("aria-pressed", n ? n.pin : false);
+    chipState.n = new Set(n ? n.projects : (cur ? [cur] : []));   // プロジェクトを選んでいるときは、そのプロジェクト用で書く
+    renderChips("n");
+    $("n-delete").hidden = !n;
+    $("n-err").hidden = true;
+    openDialog($("note"));
+    $("n-title").focus();
+  }
+  ["n-title", "n-body"].forEach((id) => $(id).addEventListener("input", () => { $("n-err").hidden = true; }));
+  $("n-kind").addEventListener("click", (e) => { const b = e.target.closest("[data-kind]"); if (b) setKind(b.dataset.kind); });
+  $("n-pin").addEventListener("click", function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); });
+  $("n-body").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("n-ok").click(); } });
+  $("note-form").addEventListener("submit", function (e) {
+    if (!e.submitter || e.submitter.value !== "ok") return;
+    if (!$("n-title").value.trim() && !$("n-body").value.trim()) { e.preventDefault(); $("n-err").hidden = false; $("n-title").focus(); }
+  });
+  $("note").addEventListener("close", function () {
+    if (this.returnValue !== "ok") return;
+    const data = {
+      kind: noteKind, title: $("n-title").value.trim(), body: $("n-body").value.trim(),
+      due: $("n-due").value || "", pin: $("n-pin").getAttribute("aria-pressed") === "true",
+      projects: cleanProjects([...chipState.n])
+    };
+    data.projects.forEach((p) => ensureProject(p));
+    if (editingNote) Object.assign(editingNote, data, { updated: Date.now() });
+    else notes.push(Object.assign({ id: uid(), created: Date.now(), updated: Date.now() }, data));
+    if (!boardOpen) { boardOpen = true; pref("board", "open"); }
+    save(); render();
+    toast(editingNote ? "書き込みを保存しました" : "掲示板に書き込みました");
+  });
+  $("n-delete").addEventListener("click", function () {
+    if (!editingNote || !confirm("この書き込みを削除しますか？")) return;
+    notes = notes.filter((n) => n !== editingNote);
+    $("note").close("cancel");
+    save(); render(); toast("書き込みを削除しました");
+  });
+
+  // 掲示板パネルのクリック（書き込む・たたむ・すべて表示・ピン留め・編集・全文表示）
+  $("board").addEventListener("click", function (e) {
+    const t = e.target.closest("[data-board],[data-npin],[data-nedit]");
+    if (t) {
+      if (t.dataset.board === "add") openNote(null);
+      else if (t.dataset.board === "toggle") { boardOpen = !boardOpen; pref("board", boardOpen ? "open" : "closed"); renderBoard(); }
+      else if (t.dataset.board === "more") { boardAll = !boardAll; renderBoard(); }
+      else if (t.dataset.npin) {
+        const n = noteById(t.dataset.npin); n.pin = !n.pin; save(); renderBoard();
+        toast(n.pin ? "ピン留めしました（いちばん上に表示）" : "ピン留めを外しました");
+      }
+      else if (t.dataset.nedit) openNote(noteById(t.dataset.nedit));
+      return;
+    }
+    const c = e.target.closest("[data-note]"); if (!c || String(getSelection())) return;
+    const id = c.dataset.note;
+    openNotes.has(id) ? openNotes.delete(id) : openNotes.add(id);
+    c.classList.toggle("open", openNotes.has(id));
+  });
+  $("board").addEventListener("dblclick", (e) => {
+    const c = e.target.closest("[data-note]"); if (!c || e.target.closest("button")) return;
+    getSelection().removeAllRanges(); openNote(noteById(c.dataset.note));
+  });
+  $("board").addEventListener("keydown", (e) => {
+    const c = e.target.closest("[data-note]"); if (!c || e.target !== c) return;
+    if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); c.click(); }
+    else if (e.key === "e" || e.key === "E") { e.preventDefault(); e.stopPropagation(); openNote(noteById(c.dataset.note)); }
+  });
 
   if (location.protocol !== "file:") $("web-notice").hidden = false;
   render();

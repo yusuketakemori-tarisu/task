@@ -22,6 +22,13 @@
 //   画面上部の PROJECT にタブとして並びます。
 //   資料の projects に書いた名前は、ここに無くても自動でタブが作られます。
 //
+//  ■ 掲示板（省略可）
+//   notes に書くと、画面上部の「掲示板」に表示されます。
+//   ・kind  … important（重要）/ caution（注意）/ rule（ルール）/ memo（メモ）
+//   ・title … 見出し　・body … 内容（改行は \n）
+//   ・projects … 表示するプロジェクト（省略すると共通）
+//   ・pin … いちばん上に固定するなら true　・due … 期限 "2027-01-15"（省略可）
+//
 //  ■ 内容を変えて配り直すとき
 //   version を別の値（例: 日付）に変えてください。
 //   version が変わると、まだ登録されていない資料だけが追加されます。
@@ -43,5 +50,9 @@ window.HUB_PRESET = {
     // { name: "就業規則", target: "\\\\fileserver\\共有\\社内規程\\就業規則.pdf", group: "社内規程" },
     // { name: "要件定義書", target: "\\\\fileserver\\共有\\案件\\A社\\要件定義書.docx", projects: ["A社サイトリニューアル"] },
     // { name: "社内ポータル", target: "https://example.com/portal", note: "申請・お知らせの入口" },
+  ],
+  notes: [
+    // { kind: "important", title: "客先メールは上長をCCに入れる", body: "添付ファイルはパスワード付きで送る", pin: true },
+    // { kind: "rule", title: "ファイル名は「日付_案件名_版」で保存" },
   ]
 };

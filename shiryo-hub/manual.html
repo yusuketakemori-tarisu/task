@@ -286,6 +286,18 @@ footer a { color: var(--accent); font-weight: 700; }
         <li>次のどこからでも、お気に入りの追加・解除ができます：資料名の横の ★／カード右上の ★／クイックアクセスのタイル（マウスを乗せると出る ★）／詳細の「お気に入りに追加」ボタン／追加・編集画面の「お気に入り」／資料を選んで <kbd>F</kbd> キー。</li>
         <li>お気に入りは上部の<strong>クイックアクセス</strong>に、自分で決めた順で最大12件並びます。タイルの ⋮⋮ をドラッグして順番を入れ替えられます。</li>
       </ul>
+      <h3 id="board">掲示板（意識すべきこと・注意点）</h3>
+      <p>画面上部の<strong>掲示板</strong>に、チームや自分が意識すべきこと・注意点・ルールを書いておけます。資料を開くたびに目に入るので、うっかり忘れを防げます。</p>
+      <ul>
+        <li>掲示板の<strong>「＋ 書き込む」</strong>（または <kbd>B</kbd> キー）で書き込みます。見出しと内容（改行可）を入れて「書き込む」を押します。</li>
+        <li><strong>種類</strong>を選ぶと色分けされます：<strong style="color:#d1343b">重要</strong>（赤）／<strong style="color:#d98200">注意</strong>（オレンジ）／<strong style="color:#1e63d6">ルール</strong>（青）／<strong style="color:#5f7a99">メモ</strong>（グレー）。掲示板の見出し横に種類ごとの件数が出ます。</li>
+        <li><strong>ピン留め</strong>すると、いちばん上に固定されます（カードにマウスを乗せると出る 📌 ボタンでも切り替え可）。</li>
+        <li><strong>期限</strong>を入れると「あと○日」と表示され、3日前から赤字になります。期限を過ぎると薄く表示され、最後に回ります。</li>
+        <li><strong>表示するプロジェクト</strong>を選ぶと、そのプロジェクトを選んでいるときだけ表示されます。何も選ばなければ「共通」で、いつでも表示されます（プロジェクトを選んだ状態で書き込むと、そのプロジェクト用になります）。</li>
+        <li>並び順：ピン留め → 種類（重要→注意→ルール→メモ）→ 新しい順。最初は6件まで表示され、それ以上は「すべて表示」で開きます。</li>
+        <li>長い内容は4行まで表示されます。<strong>カードをクリックすると全文</strong>、<strong>ダブルクリック</strong>（または鉛筆ボタン）で編集・削除できます。</li>
+        <li>右上の <strong>∧</strong> ボタンで掲示板をたたむ／ひらくことができます（状態は記憶されます）。</li>
+      </ul>
       <h3>キーボード操作</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>キー</th><th>動作</th></tr></thead>
@@ -295,6 +307,7 @@ footer a { color: var(--accent); font-weight: 700; }
           <tr><td><kbd>Enter</kbd></td><td>選んでいる資料を開く</td></tr>
           <tr><td><kbd>C</kbd></td><td>選んでいる資料のパスをコピー</td></tr>
           <tr><td><kbd>N</kbd></td><td>資料を追加</td></tr>
+          <tr><td><kbd>B</kbd></td><td>掲示板に書き込む</td></tr>
           <tr><td><kbd>F</kbd></td><td>選んでいる資料をお気に入りに追加／解除</td></tr>
           <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>選んでいる資料を上下に移動（並び順が「自分で決めた順」のとき）</td></tr>
           <tr><td><kbd>Esc</kbd></td><td>検索をクリア／詳細を閉じる</td></tr>
@@ -339,7 +352,7 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
       <h3>バックアップ・PC の移行</h3>
       <ol>
-        <li>右上の「書き出し」→「バックアップ用（.json）」を選ぶと、すべての登録内容がファイルに保存されます。</li>
+        <li>右上の「書き出し」→「バックアップ用（.json）」を選ぶと、すべての登録内容（資料・プロジェクト・掲示板）がファイルに保存されます。</li>
         <li>新しい PC（または別のブラウザ）で資料ハブを開き、「読み込み」でそのファイルを選びます。</li>
       </ol>
       <div class="note">定期的（月に1回など）に書き出しておくと安心です。読み込みは追加方式で、すでにある資料は重複して登録されません。</div>
@@ -370,6 +383,12 @@ footer a { color: var(--accent); font-weight: 700; }
   ]
 };</pre>
       <p>items に書いた順番が、受け取った人の画面での並び順（自分で決めた順）になります。</p>
+      <p><strong>掲示板の書き込みも配れます。</strong>「書き出し」→「配布用」で、掲示板の内容も hub-data.js に入ります。直接書く場合は items の後ろに次のように書きます。</p>
+<pre>  notes: [
+    { kind: "important", title: "客先メールは上長をCCに入れる", body: "添付はパスワード付きで", pin: true },
+    { kind: "caution", title: "レビュー締切", projects: ["A社サイトリニューアル"], due: "2027-01-15" },
+  ]</pre>
+      <p><code>kind</code> は <code>important</code>（重要）／<code>caution</code>（注意）／<code>rule</code>（ルール）／<code>memo</code>（メモ）。<code>title</code> か <code>body</code> のどちらかは必須、<code>projects</code>・<code>pin</code>・<code>due</code>（"年-月-日"）は省略できます。同じ種類・見出し・内容の書き込みは重複して追加されません。</p>
       <div class="table-wrap"><table>
         <thead><tr><th>項目</th><th>必須</th><th>内容</th></tr></thead>
         <tbody>
@@ -430,14 +449,14 @@ footer a { color: var(--accent); font-weight: 700; }
         <tbody>
           <tr><th>構成</th><td>HTML のみ（index.html / manual.html。CSS・JavaScript はそれぞれのファイル内の &lt;style&gt; / &lt;script&gt; に記述）。ビルド・ライブラリ・外部通信なし</td></tr>
           <tr><th>起動方法</th><td><code>file://</code> で開く静的ページ。サーバー不要</td></tr>
-          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1-projects</code>（プロジェクト一覧）、<code>shiryo-hub-v1:project</code> / <code>:group</code> / <code>:sort</code> / <code>:view</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
+          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1-projects</code>（プロジェクト一覧）、<code>shiryo-hub-v1-notes</code>（掲示板）、<code>shiryo-hub-v1:project</code> / <code>:group</code> / <code>:sort</code> / <code>:view</code> / <code>:board</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
           <tr><th>配布データ</th><td>同じフォルダの <code>hub-data.js</code> を <code>&lt;script&gt;</code> で読み込み、<code>window.HUB_PRESET</code> を参照。<code>file://</code> でも読めるよう JSON ではなく JS 形式</td></tr>
           <tr><th>パスの変換</th><td><code>C:\a b\c.xlsx</code> → <code>file:///C:/a%20b/c.xlsx</code>、<code>\\srv\share\x</code> → <code>file://srv/share/x</code>。各階層を URL エンコード（日本語・空白・<code>#</code> を含むパスに対応）</td></tr>
           <tr><th>重複判定</th><td>前後の <code>"</code> と空白を除いたパス／URL を、大文字小文字を区別せずに比較</td></tr>
           <tr><th>セキュリティ</th><td>外部送信なし。<code>javascript:</code> などの危険なリンクは登録時に無効化。表示はすべてエスケープ処理</td></tr>
         </tbody>
       </table></div>
-      <p>バックアップ JSON は <code>{ app, version: 2, exported, projects, items }</code> の形です（version 1 の資料だけの形式も読み込めます）。古いデータは開いたときに自動で <code>projects</code>（空＝共通）と <code>order</code> が補われます。</p>
+      <p>バックアップ JSON は <code>{ app, version: 2, exported, projects, items, notes }</code> の形です（version 1 の資料だけの形式も読み込めます）。古いデータは開いたときに自動で <code>projects</code>（空＝共通）と <code>order</code> が補われます。</p>
       <h3>資料データの項目（バックアップ JSON の items）</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>項目</th><th>型</th><th>内容</th></tr></thead>
@@ -463,9 +482,10 @@ footer a { color: var(--accent); font-weight: 700; }
         <tbody>
           <tr><td>色（メインの青・背景・文字色など）、フォント</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
           <tr><td>資料ハブの余白・大きさ・角の丸み・レイアウト</td><td><code>index.html</code> の <code>■ 2.</code>〜<code>■ 24.</code>（ヘッダー・一覧・カード・ダイアログなど部品ごと）</td></tr>
-          <tr><td>クイックアクセスの最大数・通知の表示時間など</td><td><code>index.html</code> の <code>■ JS-1. 設定</code></td></tr>
+          <tr><td>掲示板のデザイン（種類ごとの色は <code>■ 1. テーマ</code> の <code>--k-○○</code>）</td><td><code>index.html</code> の <code>■ 25. 掲示板</code></td></tr>
+          <tr><td>クイックアクセスの最大数・通知の表示時間・掲示板の表示件数や期限の警告日数など</td><td><code>index.html</code> の <code>■ JS-1. 設定</code></td></tr>
           <tr><td>画面の文言・ボタンの並び</td><td><code>index.html</code> の <code>【ヘッダー】</code> <code>【本文】</code> <code>【ダイアログ】</code> など</td></tr>
-          <tr><td>動作（上級者向け）</td><td><code>index.html</code> の <code>■ JS-2.</code>〜<code>■ JS-15.</code></td></tr>
+          <tr><td>動作（上級者向け）</td><td><code>index.html</code> の <code>■ JS-2.</code>〜<code>■ JS-16.</code>（掲示板は JS-16）</td></tr>
           <tr><td>この説明書のデザイン</td><td><code>manual.html</code> の <code>&lt;style&gt;</code>（■ 1. テーマ／■ 2. レイアウト）</td></tr>
         </tbody>
       </table></div>
