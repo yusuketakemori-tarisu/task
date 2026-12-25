@@ -255,48 +255,60 @@ footer a { color: var(--accent); font-weight: 700; }
         <li>複数行を貼るとまとめて登録できます。<code>表示名 | パス</code> と書くと表示名を指定できます。</li>
         <li>1件だけ登録するときは「説明」も一緒に書けます。グループを入れておくと、左のメニューで絞り込めます。</li>
       </ul>
+      <h3>画面の見かた</h3>
+      <ul>
+        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色（ダーク・ライト・PC の設定に合わせる）</strong>を選べます。右上の 🌙 ボタンでもダーク⇔ライトを切り替えられます。</li>
+        <li><strong>サイドバー</strong>：PROJECT（プロジェクトの切り替え）、ライブラリ（すべて・お気に入り・最近開いた）、グループ（業務）で絞り込みます。</li>
+        <li><strong>中央</strong>：「資料一覧」の見出し、クイックアクセス（お気に入り）、資料の表。<strong>右の列</strong>が掲示板です。</li>
+        <li>画面が狭いとき（タブレット・スマホ）は、掲示板が資料一覧の上に、サイドバーが上部に移動します。</li>
+      </ul>
       <h3>資料を開く・使う</h3>
       <ul>
         <li><strong>資料名をクリック</strong>するとファイル（または URL）を開きます。</li>
         <li><strong>行の空いているところをクリック</strong>すると、説明・種類・開いた回数などの<strong>詳細</strong>が開きます。もう一度クリックか <kbd>Esc</kbd> で閉じます。</li>
-        <li>行にマウスを乗せると出るボタン：<strong>コピー</strong>（パスをクリップボードへ）／<strong>フォルダ</strong>（その資料が入っているフォルダを開く）／<strong>編集</strong>。</li>
+        <li>行の右端の <strong>⋯</strong> ボタンのメニュー：開く／パスをコピー／保存先フォルダを開く／説明・詳細を見る／編集／並び順（一番上へ・1つ上へ・1つ下へ）／削除。</li>
+        <li>行の左の<strong>チェックボックス</strong>で複数選ぶと、まとめて「お気に入りにする／外す」「パスをまとめてコピー」「削除」ができます。見出しのチェックでそのページをすべて選択します。</li>
+        <li>表の見出しの「資料名」「更新日時」をクリックすると、その順に並べ替えます（もう一度クリックで元の「自分で決めた順」に戻ります）。</li>
+        <li>表の下で<strong>並び順</strong>と<strong>表示件数</strong>（25／50／100／すべて）を選べます。件数が多いときは右下のボタンでページを切り替えます。</li>
         <li>★ を押すと<strong>お気に入り</strong>になり、上部の「クイックアクセス」にタイルで並びます。タイルにマウスを乗せると説明が出ます。</li>
-        <li>右上の切り替えで<strong>リスト表示／カード表示</strong>、並び順（よく開く順・最近開いた順・名前順・追加が新しい順）を変えられます。</li>
+        <li>「資料を追加」の左の切り替えで<strong>リスト表示（表）／カード表示</strong>を選べます。</li>
       </ul>
       <h3>説明・グループ・タグを付ける</h3>
-      <p>各資料の「編集」から、表示名・グループ・タグ（スペース区切り）・説明（複数行OK）を変更できます。資料の削除もここから行います。</p>
+      <p>各資料の ⋯ →「編集」から、表示名・グループ・タグ（スペース区切り）・説明（複数行OK）を変更できます。資料の削除もここから行います。</p>
       <h3 id="project">プロジェクトで使い分ける</h3>
       <p>仕事やプロジェクトによって使う資料が違う場合は、<strong>プロジェクト</strong>を作って切り替えられます。</p>
       <ul>
-        <li>画面上部の <strong>PROJECT</strong> の「＋ プロジェクト」で作成します。名前と説明を付けられ、説明は選んだときに上部に表示されます。</li>
+        <li>サイドバーの <strong>PROJECT</strong> の選択欄で「＋ 新しいプロジェクトを作る…」を選んで作成します（左端の 📁 ボタンでも可）。名前と説明を付けられ、説明は選んだときに「資料一覧」の下に表示されます。</li>
         <li>資料の追加・編集画面の<strong>「使うプロジェクト」</strong>で、その資料を使うプロジェクトを選びます（複数選択可・その場で新しいプロジェクト名も入力可）。</li>
         <li><strong>どのプロジェクトも選ばない資料は「共通」</strong>になり、どのプロジェクトを選んでいても表示されます。社内ポータルや就業規則など、いつも使う資料は共通にしておくのがおすすめです。</li>
-        <li>プロジェクトを選ぶと、そのプロジェクトの資料＋共通の資料だけが表示されます。左のメニューの「専用の資料」「共通の資料」でさらに絞り込めます。「すべて」タブに戻すと全資料が表示されます。</li>
-        <li>選んでいるプロジェクトのタブ横の鉛筆ボタンで、名前・説明の変更や削除ができます。削除するときは、専用の資料を「共通に移す」か「一緒に削除する」かを選べます。</li>
+        <li>プロジェクトを選ぶと、そのプロジェクトの資料＋共通の資料だけが表示されます。左のメニューの「専用の資料」「共通の資料」でさらに絞り込めます。選択欄を「すべてのプロジェクト」に戻すと全資料が表示されます。プロジェクトごとにラベルの色が変わります。</li>
+        <li>選択欄の横の鉛筆ボタンで、名前・説明の変更や削除ができます。削除するときは、専用の資料を「共通に移す」か「一緒に削除する」かを選べます。</li>
       </ul>
       <h3>並び順を自分で決める</h3>
       <ul>
         <li>並び順を<strong>「自分で決めた順」</strong>にすると、各資料の左に <strong>⋮⋮（つまみ）</strong>が出ます。つまみを<strong>ドラッグして好きな位置に移動</strong>できます（スマホ・タブレットは指で押したまま動かします）。</li>
-        <li>資料を選んで開いた詳細の「並び順」ボタン（一番上へ／1つ上へ／1つ下へ）や、キーボードの <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> でも動かせます。</li>
+        <li>⋯ メニューや、資料を選んで開いた詳細の「並び順」ボタン（一番上へ／1つ上へ／1つ下へ）や、キーボードの <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> でも動かせます。</li>
         <li>並び順はリスト表示・カード表示・クイックアクセス・すべてのプロジェクトで共通です。よく使うものを上にしておくと探す手間が減ります。</li>
         <li>「よく開く順」「名前順」などに切り替えても、自分で決めた順は保存されたままです。</li>
       </ul>
       <h3>お気に入り（いつでも設定・解除）</h3>
       <ul>
-        <li>次のどこからでも、お気に入りの追加・解除ができます：資料名の横の ★／カード右上の ★／クイックアクセスのタイル（マウスを乗せると出る ★）／詳細の「お気に入りに追加」ボタン／追加・編集画面の「お気に入り」／資料を選んで <kbd>F</kbd> キー。</li>
+        <li>次のどこからでも、お気に入りの追加・解除ができます：表の「お気に入り」列の ☆／カード右上の ★／クイックアクセスのタイル（マウスを乗せると出る ★）／詳細の「お気に入りに追加」ボタン／追加・編集画面の「お気に入り」／資料を選んで <kbd>F</kbd> キー。</li>
         <li>お気に入りは上部の<strong>クイックアクセス</strong>に、自分で決めた順で最大12件並びます。タイルの ⋮⋮ をドラッグして順番を入れ替えられます。</li>
       </ul>
       <h3 id="board">掲示板（意識すべきこと・注意点）</h3>
-      <p>画面上部の<strong>掲示板</strong>に、チームや自分が意識すべきこと・注意点・ルールを書いておけます。資料を開くたびに目に入るので、うっかり忘れを防げます。</p>
+      <p>画面右の<strong>掲示板</strong>に、チームや自分が意識すべきこと・注意点・ルールを書いておけます。資料を開くたびに目に入るので、うっかり忘れを防げます。</p>
       <ul>
         <li>掲示板の<strong>「＋ 書き込む」</strong>（または <kbd>B</kbd> キー）で書き込みます。見出しと内容（改行可）を入れて「書き込む」を押します。</li>
-        <li><strong>種類</strong>を選ぶと色分けされます：<strong style="color:#d1343b">重要</strong>（赤）／<strong style="color:#d98200">注意</strong>（オレンジ）／<strong style="color:#1e63d6">ルール</strong>（青）／<strong style="color:#5f7a99">メモ</strong>（グレー）。掲示板の見出し横に種類ごとの件数が出ます。</li>
+        <li><strong>種類</strong>を選ぶと色分けされます：<strong style="color:#dc2f45">重要</strong>（赤）／<strong style="color:#c78800">注意</strong>（黄）／<strong style="color:#7c5cf0">ルール</strong>（紫）／<strong style="color:#7a6cc4">メモ</strong>（薄紫）。掲示板の見出し横に種類ごとの件数が出ます。</li>
         <li><strong>ピン留め</strong>すると、いちばん上に固定されます（カードにマウスを乗せると出る 📌 ボタンでも切り替え可）。</li>
         <li><strong>期限</strong>を入れると「あと○日」と表示され、3日前から赤字になります。期限を過ぎると薄く表示され、最後に回ります。</li>
+        <li><strong>業務（グループ）ごとに表示を変えられます。</strong>書き込むときに<strong>「対象の業務」</strong>を選ぶと、掲示板上部の「業務」でその業務を選んでいるときだけ表示されます（複数選択可・新しい業務名も入力可）。業務を選ばない書き込みは、どの業務でも表示されます。</li>
+        <li>掲示板の「業務」は、自分の担当業務にしておくと便利です（選んだ業務は記憶されます）。サイドバーの<strong>グループをクリックすると、掲示板もその業務に自動で切り替わります</strong>。</li>
         <li><strong>表示するプロジェクト</strong>を選ぶと、そのプロジェクトを選んでいるときだけ表示されます。何も選ばなければ「共通」で、いつでも表示されます（プロジェクトを選んだ状態で書き込むと、そのプロジェクト用になります）。</li>
-        <li>並び順：ピン留め → 種類（重要→注意→ルール→メモ）→ 新しい順。最初は6件まで表示され、それ以上は「すべて表示」で開きます。</li>
-        <li>長い内容は4行まで表示されます。<strong>カードをクリックすると全文</strong>、<strong>ダブルクリック</strong>（または鉛筆ボタン）で編集・削除できます。</li>
-        <li>右上の <strong>∧</strong> ボタンで掲示板をたたむ／ひらくことができます（状態は記憶されます）。</li>
+        <li>並び順：ピン留め → 種類（重要→注意→ルール→メモ）→ 新しい順。最初は8件まで表示され、それ以上は「すべて表示」で開きます。</li>
+        <li>長い内容は3行まで表示されます。<strong>書き込みをクリックすると全文</strong>、<strong>ダブルクリック</strong>（または鉛筆ボタン）で編集・削除できます。</li>
+        <li>掲示板の右上の <strong>∧</strong> ボタンで掲示板をたたむ／ひらくことができます（状態は記憶されます）。</li>
       </ul>
       <h3>キーボード操作</h3>
       <div class="table-wrap"><table>
@@ -386,9 +398,9 @@ footer a { color: var(--accent); font-weight: 700; }
       <p><strong>掲示板の書き込みも配れます。</strong>「書き出し」→「配布用」で、掲示板の内容も hub-data.js に入ります。直接書く場合は items の後ろに次のように書きます。</p>
 <pre>  notes: [
     { kind: "important", title: "客先メールは上長をCCに入れる", body: "添付はパスワード付きで", pin: true },
-    { kind: "caution", title: "レビュー締切", projects: ["A社サイトリニューアル"], due: "2027-01-15" },
+    { kind: "caution", title: "レビュー締切", groups: ["設計"], projects: ["A社サイトリニューアル"], due: "2027-01-15" },
   ]</pre>
-      <p><code>kind</code> は <code>important</code>（重要）／<code>caution</code>（注意）／<code>rule</code>（ルール）／<code>memo</code>（メモ）。<code>title</code> か <code>body</code> のどちらかは必須、<code>projects</code>・<code>pin</code>・<code>due</code>（"年-月-日"）は省略できます。同じ種類・見出し・内容の書き込みは重複して追加されません。</p>
+      <p><code>kind</code> は <code>important</code>（重要）／<code>caution</code>（注意）／<code>rule</code>（ルール）／<code>memo</code>（メモ）。<code>title</code> か <code>body</code> のどちらかは必須、<code>groups</code>（対象の業務）・<code>projects</code>・<code>pin</code>・<code>due</code>（"年-月-日"）は省略できます。同じ種類・見出し・内容の書き込みは重複して追加されません。</p>
       <div class="table-wrap"><table>
         <thead><tr><th>項目</th><th>必須</th><th>内容</th></tr></thead>
         <tbody>
@@ -449,7 +461,7 @@ footer a { color: var(--accent); font-weight: 700; }
         <tbody>
           <tr><th>構成</th><td>HTML のみ（index.html / manual.html。CSS・JavaScript はそれぞれのファイル内の &lt;style&gt; / &lt;script&gt; に記述）。ビルド・ライブラリ・外部通信なし</td></tr>
           <tr><th>起動方法</th><td><code>file://</code> で開く静的ページ。サーバー不要</td></tr>
-          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1-projects</code>（プロジェクト一覧）、<code>shiryo-hub-v1-notes</code>（掲示板）、<code>shiryo-hub-v1:project</code> / <code>:group</code> / <code>:sort</code> / <code>:view</code> / <code>:board</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
+          <tr><th>データ保存先</th><td>ブラウザの localStorage。キー <code>shiryo-hub-v1</code>（資料一覧）、<code>shiryo-hub-v1-projects</code>（プロジェクト一覧）、<code>shiryo-hub-v1-notes</code>（掲示板）、<code>shiryo-hub-v1:project</code> / <code>:group</code> / <code>:sort</code> / <code>:view</code> / <code>:board</code> / <code>:boardGroup</code> / <code>:pageSize</code> / <code>:theme</code>（表示設定）、<code>shiryo-hub-v1:preset</code>（取り込み済みの配布データの version）</td></tr>
           <tr><th>配布データ</th><td>同じフォルダの <code>hub-data.js</code> を <code>&lt;script&gt;</code> で読み込み、<code>window.HUB_PRESET</code> を参照。<code>file://</code> でも読めるよう JSON ではなく JS 形式</td></tr>
           <tr><th>パスの変換</th><td><code>C:\a b\c.xlsx</code> → <code>file:///C:/a%20b/c.xlsx</code>、<code>\\srv\share\x</code> → <code>file://srv/share/x</code>。各階層を URL エンコード（日本語・空白・<code>#</code> を含むパスに対応）</td></tr>
           <tr><th>重複判定</th><td>前後の <code>"</code> と空白を除いたパス／URL を、大文字小文字を区別せずに比較</td></tr>
@@ -480,27 +492,25 @@ footer a { color: var(--accent); font-weight: 700; }
       <div class="table-wrap"><table>
         <thead><tr><th>変えたいもの</th><th>場所（検索する見出し）</th></tr></thead>
         <tbody>
-          <tr><td>色（メインの青・背景・文字色など）、フォント</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
-          <tr><td>資料ハブの余白・大きさ・角の丸み・レイアウト</td><td><code>index.html</code> の <code>■ 2.</code>〜<code>■ 24.</code>（ヘッダー・一覧・カード・ダイアログなど部品ごと）</td></tr>
-          <tr><td>掲示板のデザイン（種類ごとの色は <code>■ 1. テーマ</code> の <code>--k-○○</code>）</td><td><code>index.html</code> の <code>■ 25. 掲示板</code></td></tr>
-          <tr><td>クイックアクセスの最大数・通知の表示時間・掲示板の表示件数や期限の警告日数など</td><td><code>index.html</code> の <code>■ JS-1. 設定</code></td></tr>
-          <tr><td>画面の文言・ボタンの並び</td><td><code>index.html</code> の <code>【ヘッダー】</code> <code>【本文】</code> <code>【ダイアログ】</code> など</td></tr>
-          <tr><td>動作（上級者向け）</td><td><code>index.html</code> の <code>■ JS-2.</code>〜<code>■ JS-16.</code>（掲示板は JS-16）</td></tr>
+          <tr><td>色（メインの水色・背景・文字色など）、フォント、ダーク／ライトそれぞれの色</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
+          <tr><td>最初に表示する画面の色（ダーク／ライト）</td><td><code>index.html</code> の <code>&lt;head&gt;</code> 内の小さなスクリプトの <code>"dark"</code></td></tr>
+          <tr><td>アイコンバー・サイドバー・掲示板の幅、表の列の幅など</td><td><code>index.html</code> の <code>■ 3. 画面の骨組み</code>、<code>■ 11. 資料の表</code>（<code>--cols</code>）</td></tr>
+          <tr><td>各部品のデザイン</td><td><code>index.html</code> の <code>■ 2.</code>〜<code>■ 21.</code>（部品ごとに見出しがあります）</td></tr>
+          <tr><td>掲示板のデザイン（種類ごとの色は <code>■ 1. テーマ</code> の <code>--k-○○</code>）</td><td><code>index.html</code> の <code>■ 17. 掲示板</code></td></tr>
+          <tr><td>表示件数の初期値・クイックアクセスの最大数・掲示板の件数・グループ選択で掲示板を切り替えるか など</td><td><code>index.html</code> の <code>■ JS-1. 設定</code></td></tr>
+          <tr><td>画面の文言・ボタンの並び</td><td><code>index.html</code> の <code>【アイコンバー】</code> <code>【サイドバー】</code> <code>【資料一覧】</code> <code>【掲示板】</code> <code>【ダイアログ】</code> など</td></tr>
+          <tr><td>動作（上級者向け）</td><td><code>index.html</code> の <code>■ JS-2.</code>〜<code>■ JS-17.</code>（掲示板は JS-16）</td></tr>
           <tr><td>この説明書のデザイン</td><td><code>manual.html</code> の <code>&lt;style&gt;</code>（■ 1. テーマ／■ 2. レイアウト）</td></tr>
         </tbody>
       </table></div>
       <p>ファイルの先頭に、中身の目次（どこに何が書いてあるか）をコメントで載せています。</p>
       <h3>例：メインの色を緑系にする</h3>
-      <p><code>index.html</code> の「■ 1. テーマ」にある「メインカラー（青）」と「ヘッダー（上部の帯）の背景」を次のように書き換えて保存し、ブラウザで再読み込みします。</p>
-<pre>  --blue-900: #06291b;
-  --blue-800: #0d5c3a;
-  --blue-600: #1f9d5a;
-  --blue-500: #34c27a;
-  --blue-100: #ddf5e8;
-  --blue-50:  #effbf4;
-
-  --hero: linear-gradient(135deg, #06291b 0%, #0d5c3a 45%, #1f9d5a 100%);</pre>
-      <p>ダークモードの色は、同じ「■ 1. テーマ」の後半「ダークモード」の部分（同じ内容が2か所）で変更します。説明書（manual.html）の色も揃えたいときは、manual.html の「■ 1. テーマ」も同じように書き換えてください。</p>
+      <p><code>index.html</code> の「■ 1. テーマ」にある「メインカラー」を次のように書き換えて保存し、ブラウザで再読み込みします。</p>
+<pre>  --accent: #4fd18b;
+  --accent-ink: #04210f;
+  --accent-soft: rgb(79 209 139 / .12);
+  --glow: 0 0 18px rgb(79 209 139 / .28);</pre>
+      <p>ライトの色は、同じ「■ 1. テーマ」の後半「ライトテーマ」の部分（同じ内容が2か所）で変更します。説明書（manual.html）は読みやすさを優先して白い画面のままにしています。</p>
       <h3>変更するときの注意</h3>
       <ul>
         <li>変更が反映されないときは <kbd>Ctrl</kbd>+<kbd>F5</kbd>（Mac は <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>）で再読み込みしてください。</li>
