@@ -27,17 +27,17 @@
   --line: #e1e8f3;        /* 枠線・区切り線 */
 
   /* ---- メインカラー（青） ---- */
-  --blue-900: #071f4d;    /* いちばん濃い（通知の背景など） */
-  --blue-800: #0b3d91;    /* 濃い（ボタンのホバー・ヘッダー） */
-  --blue-600: #1e63d6;    /* 基本の青（ボタン・リンク） */
-  --blue-500: #3b82f6;    /* 明るい青（フォーカス枠など） */
-  --blue-100: #e3edfd;    /* 薄い青（選択中の背景） */
-  --blue-50: #f0f5ff;     /* ごく薄い青（ホバー時の背景） */
+  --blue-900: #15166b;    /* いちばん濃い（通知の背景など） */
+  --blue-800: #2a2cb8;    /* 濃い（ボタンのホバー・ヘッダー） */
+  --blue-600: #3b3ee8;    /* 基本の青（ボタン・リンク） */
+  --blue-500: #6d70ff;    /* 明るい青（フォーカス枠など） */
+  --blue-100: #eceeff;    /* 薄い青（選択中の背景） */
+  --blue-50: #f5f6ff;     /* ごく薄い青（ホバー時の背景） */
   --accent: var(--blue-600);
   --accent-soft: var(--blue-100);
 
   /* ---- ヘッダー（上部の帯）の背景 ---- */
-  --hero: linear-gradient(135deg, #071f4d 0%, #0b3d91 45%, #1e63d6 100%);
+  --hero: linear-gradient(135deg, #15166b 0%, #2a2cb8 45%, #3b3ee8 100%);
 
   /* ---- お気に入り・状態の色 ---- */
   --star: #f2b01e;  --star-ink: #8a5d00;
@@ -74,20 +74,20 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
-    --accent: #5b9bff; --accent-soft: #15305e; --blue-50: #0f2142; --star-ink: #f2c14e;
+    --accent: #8b8cff; --accent-soft: #23245e; --blue-50: #17183f; --star-ink: #f2c14e;
     --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
-    --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
+    --hero: linear-gradient(135deg, #0b0c2e 0%, #1d1f7a 50%, #3335c4 100%);
     --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
-  --accent: #5b9bff; --accent-soft: #15305e; --blue-50: #0f2142; --star-ink: #f2c14e;
+  --accent: #8b8cff; --accent-soft: #23245e; --blue-50: #17183f; --star-ink: #f2c14e;
   --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
-  --hero: linear-gradient(135deg, #050d22 0%, #0a2a66 50%, #144aa8 100%);
+  --hero: linear-gradient(135deg, #0b0c2e 0%, #1d1f7a 50%, #3335c4 100%);
   --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
   color-scheme: dark;
 }
@@ -158,7 +158,7 @@ footer a { color: var(--accent); font-weight: 700; }
 }
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .hero { background: none; color: #000; padding: 0 0 12px; border-bottom: 2px solid #1e63d6; }
+  .hero { background: none; color: #000; padding: 0 0 12px; border-bottom: 2px solid #3b3ee8; }
   .layout { display: block; margin: 0; }
   nav.toc, .back { display: none; }
   section { box-shadow: none; border: 0; border-radius: 0; padding: 12px 0; break-inside: avoid-page; }
@@ -257,7 +257,7 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
       <h3>画面の見かた</h3>
       <ul>
-        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色（ダーク・ライト・PC の設定に合わせる）</strong>を選べます。右上の 🌙 ボタンでもダーク⇔ライトを切り替えられます。</li>
+        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色（ダーク・ライト・PC の設定に合わせる）</strong>を選べます。右上の ☀／🌙 ボタンでもライト⇔ダークを切り替えられます。最初はライト（白地に藍色）で開きます。</li>
         <li><strong>サイドバー</strong>：PROJECT（プロジェクトの切り替え）、ライブラリ（すべて・お気に入り・最近開いた）、グループ（業務）で絞り込みます。</li>
         <li><strong>中央</strong>：「資料一覧」の見出し、クイックアクセス（お気に入り）、資料の表。<strong>右の列</strong>が掲示板です。</li>
         <li>画面が狭いとき（タブレット・スマホ）は、掲示板が資料一覧の上に、サイドバーが上部に移動します。</li>
@@ -492,7 +492,7 @@ footer a { color: var(--accent); font-weight: 700; }
       <div class="table-wrap"><table>
         <thead><tr><th>変えたいもの</th><th>場所（検索する見出し）</th></tr></thead>
         <tbody>
-          <tr><td>色（メインの水色・背景・文字色など）、フォント、ダーク／ライトそれぞれの色</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
+          <tr><td>色（メインの藍色・背景・文字色など）、フォント、ダーク／ライトそれぞれの色</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
           <tr><td>最初に表示する画面の色（ダーク／ライト）</td><td><code>index.html</code> の <code>&lt;head&gt;</code> 内の小さなスクリプトの <code>"dark"</code></td></tr>
           <tr><td>アイコンバー・サイドバー・掲示板の幅、表の列の幅など</td><td><code>index.html</code> の <code>■ 3. 画面の骨組み</code>、<code>■ 11. 資料の表</code>（<code>--cols</code>）</td></tr>
           <tr><td>各部品のデザイン</td><td><code>index.html</code> の <code>■ 2.</code>〜<code>■ 21.</code>（部品ごとに見出しがあります）</td></tr>
@@ -505,12 +505,10 @@ footer a { color: var(--accent); font-weight: 700; }
       </table></div>
       <p>ファイルの先頭に、中身の目次（どこに何が書いてあるか）をコメントで載せています。</p>
       <h3>例：メインの色を緑系にする</h3>
-      <p><code>index.html</code> の「■ 1. テーマ」にある「メインカラー」を次のように書き換えて保存し、ブラウザで再読み込みします。</p>
-<pre>  --accent: #4fd18b;
-  --accent-ink: #04210f;
-  --accent-soft: rgb(79 209 139 / .12);
-  --glow: 0 0 18px rgb(79 209 139 / .28);</pre>
-      <p>ライトの色は、同じ「■ 1. テーマ」の後半「ライトテーマ」の部分（同じ内容が2か所）で変更します。説明書（manual.html）は読みやすさを優先して白い画面のままにしています。</p>
+      <p><code>index.html</code> の「■ 1. テーマ」の後半「ライトテーマ」（同じ内容が2か所）にある <code>--accent</code> などを次のように書き換えて保存し、ブラウザで再読み込みします。</p>
+<pre>  --accent: #15803d; --accent-strong: #15803d; --accent-ink: #ffffff; --accent-soft: #e7f6ec;
+  --glow: 0 4px 14px rgb(21 128 61 / .25);</pre>
+      <p>ダークの色は、「■ 1. テーマ」の前半（<code>:root { … }</code>）の「メインカラー」で変更します。説明書（manual.html）は読みやすさを優先して白い画面のままにしています。</p>
       <h3>変更するときの注意</h3>
       <ul>
         <li>変更が反映されないときは <kbd>Ctrl</kbd>+<kbd>F5</kbd>（Mac は <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>）で再読み込みしてください。</li>

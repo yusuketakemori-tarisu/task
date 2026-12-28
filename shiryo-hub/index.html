@@ -25,17 +25,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#ffffff">
 <title>資料ハブ</title>
-<!-- 画面の色を最初に決める（ちらつき防止）。"dark" を "light" にすると最初からライトになります -->
-<script>try { document.documentElement.dataset.theme = localStorage.getItem("shiryo-hub-v1:theme") || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
+<!-- 画面の色を最初に決める（ちらつき防止）。"light" を "dark" にすると最初からダークになります -->
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("shiryo-hub-v1:theme") || "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
 <style>
 /* ============================================================
    ■ 1. テーマ（色・フォント）  ★見た目を変えるときはまずここ
      ここの値を変えると資料ハブ全体の色・フォントが変わります。
-     ・最初はダーク（暗い画面）。画面右上の 🌙 ボタンや左下の ⚙ で
-       ライト／PC の設定に合わせる、に切り替えられます
-     ・メインの色（水色）… --accent を変更
+     ・最初はライト（白い画面・メインは藍色）。画面右上の ☀ ボタンや左下の ⚙ で
+       ダーク／PC の設定に合わせる、に切り替えられます
+     ・メインの色（藍色）… ライトは後半「ライトテーマ」の --accent、ダークはすぐ下の --accent
      ・ライトの色          … この節の後半「ライトテーマ」を変更（同じ内容が2か所）
      ・変更したらブラウザで再読み込み（F5。反映されなければ Ctrl+F5）
      ※ manual.html は読みやすさ優先で白い画面のままです。
@@ -43,7 +43,7 @@
 
 :root {
   /* ---- 背景・文字・線（ダーク） ---- */
-  --bg: #070b14;          /* ページの背景 */
+  --bg: #080a16;          /* ページの背景 */
   --rail: #0a0f1b;        /* 左のアイコンバー・サイドバーの背景 */
   --surface: #0e1526;     /* パネル・表・掲示板の背景 */
   --surface-2: #121b2e;   /* 入力欄・タイルの背景 */
@@ -54,10 +54,11 @@
   --line: #1d2940;        /* 区切り線 */
   --line-2: #2a3853;      /* 枠線（入力欄・ボタン） */
 
-  /* ---- メインカラー（水色）とサブカラー（紫） ---- */
-  --accent: #5fe0ef;      /* ボタン・選択中の色 */
-  --accent-ink: #04222a;  /* メインカラーのボタン上の文字色 */
-  --accent-soft: rgb(95 224 239 / .12);  /* 選択中の薄い背景 */
+  /* ---- メインカラー（藍色）とサブカラー（紫） ---- */
+  --accent: #8b8cff;      /* ボタン・選択中の色 */
+  --accent-strong: #5355f2; /* 選択中の行など、塗りつぶしに使う濃い色 */
+  --accent-ink: #11123a;  /* メインカラーのボタン上の文字色 */
+  --accent-soft: rgb(139 140 255 / .14);  /* 選択中の薄い背景 */
   --purple: #b79bff;      /* 掲示板の「書き込む」など */
 
   /* ---- お気に入り・状態の色 ---- */
@@ -69,7 +70,7 @@
   /* ---- 影 ---- */
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
   --shadow-lg: 0 16px 48px rgb(0 0 0 / .55);
-  --glow: 0 0 18px rgb(95 224 239 / .28);   /* 水色ボタンの光 */
+  --glow: 0 0 18px rgb(110 112 255 / .3);   /* メインカラーのボタンの光 */
 
   /* ---- フォント（PC に標準で入っているものだけを使用。Windows: 游ゴシック/メイリオ、Mac: ヒラギノ） ---- */
   --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
@@ -93,7 +94,7 @@
   --k-memo: #c9bcff;       /* メモ */
 
   /* ---- プロジェクトの色（作った順に 1→6 を繰り返して使います） ---- */
-  --p1: #5fe0ef; --p2: #b79bff; --p3: #4fd18b; --p4: #ffb45e; --p5: #ff8fb8; --p6: #7aa2ff;
+  --p1: #8b8cff; --p2: #b79bff; --p3: #4fd18b; --p4: #ffb45e; --p5: #ff8fb8; --p6: #7aa2ff;
 
   color-scheme: dark;
 }
@@ -103,24 +104,24 @@
    下の2か所は同じ内容です。変えるときは両方変えてください。
    ============================================================ */
 :root[data-theme="light"] {
-  --bg: #f3f6fb; --rail: #ffffff; --surface: #ffffff; --surface-2: #f5f7fb; --surface-3: #eef3f9;
-  --ink: #0f172a; --muted: #56657e; --faint: #8b98ad; --line: #e3e8f1; --line-2: #d3dbe8;
-  --accent: #0891b2; --accent-ink: #ffffff; --accent-soft: rgb(8 145 178 / .1); --purple: #7c5cf0;
-  --star: #f2b01e; --star-ink: #9a6a00; --danger: #d9334a; --ok: #16a34a; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
-  --shadow: 0 1px 2px rgb(15 23 42 / .05), 0 4px 16px rgb(15 23 42 / .06); --shadow-lg: 0 16px 44px rgb(15 23 42 / .18); --glow: none;
-  --k-important: #dc2f45; --k-caution: #c78800; --k-rule: #7c5cf0; --k-memo: #7a6cc4;
-  --p1: #0891b2; --p2: #7c5cf0; --p3: #16a34a; --p4: #e07a10; --p5: #db2777; --p6: #2563eb;
+  --bg: #f6f7fb; --rail: #ffffff; --surface: #ffffff; --surface-2: #f6f7fb; --surface-3: #f1f2fa; --line: #e7e9f1; --line-2: #d9dce8;
+  --ink: #161a2e; --muted: #5b6178; --faint: #9095a9;
+  --accent: #3b3ee8; --accent-strong: #3b3ee8; --accent-ink: #ffffff; --accent-soft: #eceeff; --purple: #4f46e5;
+  --star: #f5b014; --star-ink: #9a6a00; --danger: #dc3545; --ok: #16a34a; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+  --shadow: 0 1px 2px rgb(22 26 46 / .04), 0 4px 14px rgb(22 26 46 / .05); --shadow-lg: 0 16px 44px rgb(22 26 46 / .16); --glow: 0 4px 14px rgb(59 62 232 / .25);
+  --k-important: #dc3545; --k-caution: #c78800; --k-rule: #4f46e5; --k-memo: #7c75c9;
+  --p1: #3b3ee8; --p2: #7c3aed; --p3: #15803d; --p4: #c2410c; --p5: #be185d; --p6: #0369a1;
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
   :root[data-theme="auto"] {
-    --bg: #f3f6fb; --rail: #ffffff; --surface: #ffffff; --surface-2: #f5f7fb; --surface-3: #eef3f9;
-    --ink: #0f172a; --muted: #56657e; --faint: #8b98ad; --line: #e3e8f1; --line-2: #d3dbe8;
-    --accent: #0891b2; --accent-ink: #ffffff; --accent-soft: rgb(8 145 178 / .1); --purple: #7c5cf0;
-    --star: #f2b01e; --star-ink: #9a6a00; --danger: #d9334a; --ok: #16a34a; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
-    --shadow: 0 1px 2px rgb(15 23 42 / .05), 0 4px 16px rgb(15 23 42 / .06); --shadow-lg: 0 16px 44px rgb(15 23 42 / .18); --glow: none;
-    --k-important: #dc2f45; --k-caution: #c78800; --k-rule: #7c5cf0; --k-memo: #7a6cc4;
-    --p1: #0891b2; --p2: #7c5cf0; --p3: #16a34a; --p4: #e07a10; --p5: #db2777; --p6: #2563eb;
+    --bg: #f6f7fb; --rail: #ffffff; --surface: #ffffff; --surface-2: #f6f7fb; --surface-3: #f1f2fa; --line: #e7e9f1; --line-2: #d9dce8;
+    --ink: #161a2e; --muted: #5b6178; --faint: #9095a9;
+    --accent: #3b3ee8; --accent-strong: #3b3ee8; --accent-ink: #ffffff; --accent-soft: #eceeff; --purple: #4f46e5;
+    --star: #f5b014; --star-ink: #9a6a00; --danger: #dc3545; --ok: #16a34a; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+    --shadow: 0 1px 2px rgb(22 26 46 / .04), 0 4px 14px rgb(22 26 46 / .05); --shadow-lg: 0 16px 44px rgb(22 26 46 / .16); --glow: 0 4px 14px rgb(59 62 232 / .25);
+    --k-important: #dc3545; --k-caution: #c78800; --k-rule: #4f46e5; --k-memo: #7c75c9;
+    --p1: #3b3ee8; --p2: #7c3aed; --p3: #15803d; --p4: #c2410c; --p5: #be185d; --p6: #0369a1;
     color-scheme: light;
   }
 }
@@ -152,7 +153,7 @@ svg { flex-shrink: 0; }
    ■ 4. 左端のアイコンバー
    ============================================================ */
 .rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 16px; background: var(--rail); border-right: 1px solid var(--line); }
-.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #06121c; background: linear-gradient(135deg, #5fe0ef 0%, #7a8bff 60%, #b79bff 100%); box-shadow: var(--glow); margin-bottom: 20px; }
+.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #6d70ff 0%, #3b3ee8 55%, #2a2cb8 100%); box-shadow: var(--glow); margin-bottom: 20px; }
 .rail-btn { width: 40px; height: 40px; border-radius: 11px; border: 1px solid transparent; background: none; color: var(--muted); display: grid; place-items: center; }
 .rail-btn:hover { background: var(--surface-2); color: var(--ink); }
 .rail-btn[aria-current="true"] { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: var(--glow); }
@@ -291,7 +292,14 @@ svg { flex-shrink: 0; }
 .tbody { list-style: none; margin: 0; padding: 0; }
 .trow { position: relative; min-height: 50px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .trow:hover { background: var(--surface-3); }
-.trow.sel { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.trow.sel { background: linear-gradient(var(--accent-strong), var(--accent-strong)) top / 100% 50px no-repeat; border-radius: 10px; }   /* 選択中の行：上の1行だけ藍色で塗る */
+.trow.sel > span, .trow.sel .r-name, .trow.sel .c-more button, .trow.sel .grip { color: #fff; }
+.trow.sel .pill { color: #fff; border-color: rgb(255 255 255 / .55); background: rgb(255 255 255 / .16); }
+.trow.sel .chk { border-color: rgb(255 255 255 / .8); }
+.trow.sel .chk:checked { background: #fff; border-color: #fff; }
+.trow.sel .chk:checked::after { border-color: var(--accent-strong); }
+.trow:has(.chk:checked):not(.sel) { background: var(--accent-soft); }   /* チェックした行は薄い藍色 */
+.trow.sel .star:not([aria-pressed="true"]) { color: rgb(255 255 255 / .85); }
 .c-chk { display: flex; align-items: center; gap: 2px; }
 .c-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .r-name { font-weight: 600; font-size: .86rem; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -302,7 +310,7 @@ a.r-name:hover { color: var(--accent); text-decoration: underline; text-underlin
 .c-fav { display: flex; justify-content: center; }
 .c-more button { width: 30px; height: 30px; border: 0; background: none; border-radius: 8px; color: var(--ink); display: grid; place-items: center; }
 .c-more button:hover { background: var(--surface-2); color: var(--accent); }
-.trow .detail { grid-column: 1 / -1; margin: 2px 0 12px 52px; }
+.trow .detail { grid-column: 1 / -1; margin: 12px 0 12px 52px; }
 /* チェックボックス */
 .chk { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--line-2); border-radius: 4px; background: transparent; display: grid; place-items: center; cursor: pointer; }
 .chk:hover { border-color: var(--accent); }
@@ -2179,7 +2187,7 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
     document.documentElement.dataset.theme = v; pref("theme", v);
     $("btn-theme").innerHTML = icon(effTheme() === "dark" ? "i-moon" : "i-sun", 17);
   }
-  setTheme(pref("theme") || document.documentElement.dataset.theme || "dark");
+  setTheme(pref("theme") || document.documentElement.dataset.theme || "light");
   $("btn-theme").addEventListener("click", () => setTheme(effTheme() === "dark" ? "light" : "dark"));
 
   // メニューの表示（ボタンの下に出し、画面からはみ出さないようにする）
@@ -2206,7 +2214,7 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
     menuFor = it.id;
   }
   function settingsMenu(btn) {
-    const th = pref("theme") || "dark";
+    const th = pref("theme") || "light";
     showMenu(btn, `<div class="mlabel">画面の色</div>
       <button type="button" class="mi" data-m="theme:dark" aria-checked="${th === "dark"}">${icon("i-moon")}ダーク</button>
       <button type="button" class="mi" data-m="theme:light" aria-checked="${th === "light"}">${icon("i-sun")}ライト</button>
