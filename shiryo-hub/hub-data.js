@@ -14,6 +14,8 @@
 //   ・tags   … タグ（省略可）例: ["月次", "テンプレ"]
 //   ・note   … 説明（省略可）。改行したいところは \n と書きます
 //   ・fav    … お気に入りにするなら true（省略可）
+//   ・icon   … 表示するアイコン（省略すると拡張子から自動）。browser / tool / app / excel / csv / ppt / word / pdf /
+//              text / md / image / video / zip / code / folder / mail / chat / calendar
 //   ・projects … その資料を使うプロジェクト名（省略可）例: ["A社サイトリニューアル"]
 //              省略すると「共通」になり、どのプロジェクトを選んでいても表示されます
 //
@@ -50,7 +52,7 @@ window.HUB_PRESET = {
     // { name: "見積書テンプレート", target: "\\\\fileserver\\共有\\テンプレート\\見積書.xlsx", group: "テンプレ", tags: ["見積"], note: "コピーしてから使うこと", fav: true },
     // { name: "就業規則", target: "\\\\fileserver\\共有\\社内規程\\就業規則.pdf", group: "社内規程" },
     // { name: "要件定義書", target: "\\\\fileserver\\共有\\案件\\A社\\要件定義書.docx", projects: ["A社サイトリニューアル"] },
-    // { name: "社内ポータル", target: "https://example.com/portal", note: "申請・お知らせの入口" },
+    // { name: "社内ポータル", target: "https://example.com/portal", note: "申請・お知らせの入口", icon: "browser" },
   ],
   notes: [
     // { kind: "important", title: "客先メールは上長をCCに入れる", body: "添付ファイルはパスワード付きで送る", pin: true },

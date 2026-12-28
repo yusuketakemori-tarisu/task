@@ -231,7 +231,7 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
       <h3>画面の見かた</h3>
       <ul>
-        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色</strong>を選べます：<strong>フォレスト</strong>（濃い緑×ピンク・最初はこれ）／<strong>さくらミント</strong>（ピンク×ミント）／<strong>ローズセージ</strong>（くすみ緑×ローズ）／<strong>フレッシュ</strong>（白×緑×コーラル）／<strong>ネオン</strong>（黒×蛍光グリーン×蛍光ピンク）／<strong>ポップ</strong>（白×黒い帯×蛍光色）。選んだ配色は次に開いたときも残ります。</li>
+        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色</strong>を選べます：<strong>フォレスト</strong>（濃い緑×蛍光グリーン×蛍光ピンク・最初はこれ）／<strong>さくらミント</strong>（ピンク×ミント）／<strong>ローズセージ</strong>（くすみ緑×ローズ）／<strong>フレッシュ</strong>（白×緑×コーラル）／<strong>ネオン</strong>（黒×蛍光グリーン×蛍光ピンク）／<strong>ポップ</strong>（白×黒い帯×蛍光色）。選んだ配色は次に開いたときも残ります。</li>
         <li><strong>サイドバー</strong>：PROJECT（プロジェクトの切り替え）、ライブラリ（すべて・お気に入り・最近開いた）、グループ（業務）で絞り込みます。</li>
         <li><strong>中央</strong>：「資料一覧」の見出し、クイックアクセス（お気に入り）、資料の表。<strong>右の列</strong>が掲示板です。</li>
         <li>画面が狭いとき（タブレット・スマホ）は、掲示板が資料一覧の上に、サイドバーが上部に移動します。</li>
@@ -249,6 +249,13 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
       <h3>説明・グループ・タグを付ける</h3>
       <p>各資料の ⋯ →「編集」から、表示名・グループ・タグ（スペース区切り）・説明（複数行OK）を変更できます。資料の削除もここから行います。</p>
+      <h3 id="icon">アイコンを選ぶ</h3>
+      <ul>
+        <li>資料の追加・編集画面の<strong>「アイコン」</strong>で、表示するアイコンを選べます：ブラウザ／ツール／アプリ／Excel／CSV／PowerPoint／Word／PDF／テキスト／Markdown／画像／動画／ZIP／コード／フォルダ／メール／チャット／カレンダー。</li>
+        <li><strong>「自動」</strong>（最初の設定）にしておくと、ファイルの拡張子から自動で決まります（.xlsx → Excel、.txt → テキスト、.md → Markdown、.png → 画像、.zip → ZIP、URL → ブラウザ など）。</li>
+        <li>Web のツールやチャットなど、URL だけでは種類が分からないものは、選んでおくと一覧で見分けやすくなります。表の「種別」にも選んだ名前が出ます。</li>
+        <li>まとめて追加するときに選んだアイコンは、そのとき追加した全件に付きます。</li>
+      </ul>
       <h3 id="project">プロジェクトで使い分ける</h3>
       <p>仕事やプロジェクトによって使う資料が違う場合は、<strong>プロジェクト</strong>を作って切り替えられます。</p>
       <ul>
@@ -385,6 +392,7 @@ footer a { color: var(--accent); font-weight: 700; }
           <tr><td><code>tags</code></td><td></td><td>タグの一覧。例 <code>["月次", "経理"]</code></td></tr>
           <tr><td><code>note</code></td><td></td><td>説明。改行は <code>\n</code></td></tr>
           <tr><td><code>fav</code></td><td></td><td><code>true</code> でお気に入り（クイックアクセスに表示）</td></tr>
+          <tr><td><code>icon</code></td><td></td><td>表示するアイコン（省略すると自動）：browser（ブラウザ）・tool（ツール）・app（アプリ）・excel・csv・ppt（PowerPoint）・word・pdf・text（テキスト）・md（Markdown）・image（画像）・video（動画）・zip・code（コード）・folder（フォルダ）・mail（メール）・chat（チャット）・calendar（カレンダー）</td></tr>
           <tr><td><code>projects</code></td><td></td><td>使うプロジェクト名の一覧。例 <code>["A社サイトリニューアル"]</code>。省略すると共通</td></tr>
           <tr><td>（上の階層の）<code>projects</code></td><td></td><td>プロジェクトの一覧。<code>{ name: "名前", note: "説明" }</code> の形で書くと、説明付きでタブが作られます</td></tr>
         </tbody>
@@ -454,6 +462,7 @@ footer a { color: var(--accent); font-weight: 700; }
           <tr><td><code>tags</code></td><td>文字列の配列</td><td>タグ</td></tr>
           <tr><td><code>note</code></td><td>文字列</td><td>説明</td></tr>
           <tr><td><code>fav</code></td><td>真偽値</td><td>お気に入り</td></tr>
+          <tr><td><code>icon</code></td><td>文字列</td><td>選んだアイコン（空なら自動）</td></tr>
           <tr><td><code>projects</code></td><td>文字列の配列</td><td>使うプロジェクト名（空なら共通）</td></tr>
           <tr><td><code>order</code></td><td>数値</td><td>自分で決めた順での位置（小さいほど上）</td></tr>
           <tr><td><code>opens</code> / <code>lastOpened</code> / <code>created</code></td><td>数値</td><td>開いた回数／最後に開いた日時／登録日時（ミリ秒のタイムスタンプ）</td></tr>

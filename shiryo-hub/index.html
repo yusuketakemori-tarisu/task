@@ -25,7 +25,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d5b3b">
+<meta name="theme-color" content="#0b2a1b">
 <title>資料ハブ</title>
 <!-- 画面の色（配色）を最初に決める（ちらつき防止）。"light"（フォレスト）を sakura / sage / fresh / neon / pop に変えると、最初からその配色になります -->
 <script>(function () { var d = "light", t = d; try { t = localStorage.getItem("shiryo-hub-v1:theme") || d; } catch (e) {} document.documentElement.dataset.theme = /^(light|sakura|sage|fresh|neon|pop)$/.test(t) ? t : d; })();</script>
@@ -61,6 +61,7 @@
   --accent-strong: #1f7a4d; /* 選択中の行など、塗りつぶしに使う濃い色 */
   --accent-ink: #062615;  /* メインカラーのボタン上の文字色 */
   --accent-soft: rgb(95 211 154 / .14);  /* 選択中の薄い背景 */
+  --accent-text: var(--accent);  /* メインカラーで書く文字（選択中の項目など）。白地で読みにくいときだけ濃い色に */
   --purple: #ff8fab;      /* サブカラー（ピンク）：掲示板の「書き込む」など */
   --purple-ink: #3a0a18;  /* ピンクのボタン上の文字色 */
   --pill-bg: rgb(95 211 154 / .08);      /* ラベル（グループ・共通など）の背景 */
@@ -95,6 +96,16 @@
   --t-dir: #e9a92f;  /* フォルダ */
   --t-app: #8b6cf0;  /* アプリのリンク */
   --t-etc: #6b7a95;  /* その他 */
+  --t-txt: #64748b;  /* テキスト */
+  --t-md: #2b3340;   /* Markdown */
+  --t-img: #d946a8;  /* 画像 */
+  --t-video: #e5484d;/* 動画 */
+  --t-zip: #9a6b3c;  /* ZIP などの圧縮ファイル */
+  --t-code: #0e9bd8; /* プログラム・HTML */
+  --t-tool: #7c5cf0; /* ツール */
+  --t-mail: #1f86d6; /* メール */
+  --t-chat: #8b5cf6; /* チャット */
+  --t-cal: #f07a1a;  /* カレンダー */
 
   /* ---- 掲示板の種類ごとの色 ---- */
   --k-important: #ff5d6c;  /* 重要 */
@@ -116,7 +127,7 @@
 :root[data-theme="light"], :root[data-theme="sakura"], :root[data-theme="sage"], :root[data-theme="fresh"], :root[data-theme="pop"] {
   --bg: #e7f3ea; --rail: #ffffff; --surface: #ffffff; --surface-2: #f3f9f4; --surface-3: #e8f4eb; --line: #dbe9df; --line-2: #c5dacb;
   --ink: #14281c; --muted: #4d6455; --faint: #879a8d;
-  --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
+  --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-text: var(--accent); --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
   --rail-strip: #1d5b3b; --rail-ink: #c4e0cc; --rail-active-bg: #d3ecd9; --rail-active-ink: #1d5b3b;
   --top-bg: #1d5b3b; --top-ink: #ffffff; --top-muted: #b9d8c3; --top-line: #1d5b3b; --top-input: #ffffff;
   --board-bg: #fdecef; --board-line: #f6d3db;
@@ -126,6 +137,21 @@
   --p1: #1f7a4d; --p2: #d0456a; --p3: #2f6fb0; --p4: #b86a10; --p5: #7a4fc0; --p6: #0e8a7e;
   color-scheme: light;
 }
+
+/* フォレスト（標準）だけの色：濃い緑の帯 × 蛍光グリーン × 蛍光ピンク
+   ※ 上の共通部分は、さくらミントなどほかの配色の土台にもなっているので、フォレストの色はここで変えます */
+:root[data-theme="light"] {
+  --bg: #eefcf3; --surface-2: #f4fdf7; --surface-3: #e2f9ea; --line: #d4f0df; --line-2: #b6e3c8;
+  --accent: #00e676; --accent-ink: #032a13; --accent-text: #009e50; --accent-strong: #00a352; --accent-soft: #d6ffe7;
+  --purple: #ff2d95; --purple-ink: #ffffff; --pill-bg: #e4fdee;
+  --rail-strip: #0b2a1b; --rail-ink: #a3d4b6; --rail-active-bg: #00e676; --rail-active-ink: #032a13;
+  --top-bg: #0b2a1b; --top-ink: #ffffff; --top-muted: #9cc9ad; --top-line: #0b2a1b;
+  --board-bg: #fff0f7; --board-line: #ffc8e2;
+  --glow: 0 0 18px rgb(0 230 118 / .45); --logo-bg: linear-gradient(135deg, #00e676, #ff2d95); --logo-ink: #0b2a1b;
+  --k-rule: #00a352; --k-memo: #ff2d95;
+  --p1: #00a352; --p2: #ff2d95; --p3: #0a9fe0; --p4: #e07a10; --p5: #8a3df0; --p6: #00a8a0;
+}
+:root[data-theme="light"] .btn.purple { box-shadow: 0 0 16px rgb(255 45 149 / .4); }   /* ピンクのボタンをほんのり光らせる */
 
 /* ============================================================
    配色のバリエーション（⚙ の「画面の色」で選べます）
@@ -137,7 +163,7 @@
 :root[data-theme="sakura"] {
   --bg: #fff4f6; --surface-2: #fff9fa; --surface-3: #fdeef2; --line: #f6dfe5; --line-2: #ecc8d1;
   --ink: #2b1a20; --muted: #6e5560; --faint: #a8919a;
-  --accent: #23845a; --accent-strong: #23845a; --accent-soft: #def3e8; --purple: #e0587c; --pill-bg: #fdeaef;
+  --accent: #23845a; --accent-strong: #23845a; --accent-text: var(--accent); --accent-soft: #def3e8; --purple: #e0587c; --pill-bg: #fdeaef;
   --rail-strip: #e0587c; --rail-ink: #ffe1e9; --rail-active-bg: #ffffff; --rail-active-ink: #d0456a;
   --top-bg: #e0587c; --top-ink: #ffffff; --top-muted: #ffd3de; --top-line: #e0587c;
   --board-bg: #e9f6ee; --board-line: #cfe8d9;
@@ -149,7 +175,7 @@
 :root[data-theme="sage"] {
   --bg: #f5f1ec; --surface-2: #faf7f3; --surface-3: #f0ebe4; --line: #e8e1d8; --line-2: #d8cec2;
   --ink: #2e2b28; --muted: #6d6660; --faint: #a39a92;
-  --accent: #5d7f64; --accent-strong: #5d7f64; --accent-soft: #e5eee5; --purple: #b8707f; --pill-bg: #f0ebe4;
+  --accent: #5d7f64; --accent-strong: #5d7f64; --accent-text: var(--accent); --accent-soft: #e5eee5; --purple: #b8707f; --pill-bg: #f0ebe4;
   --rail-strip: #5d7f64; --rail-ink: #e2ebe3; --rail-active-bg: #f5f1ec; --rail-active-ink: #4b6b52;
   --top-bg: #fbf8f4; --top-ink: #2e2b28; --top-muted: #7a736c; --top-line: #e8e1d8; --top-input: #ffffff;
   --board-bg: #f7e9eb; --board-line: #ebd2d7;
@@ -161,7 +187,7 @@
 :root[data-theme="fresh"] {
   --bg: #f6faf7; --surface-2: #f4f9f5; --surface-3: #ebf6ee; --line: #e3ede6; --line-2: #cfe0d4;
   --ink: #18261e; --muted: #5a6b61; --faint: #93a399;
-  --accent: #12a463; --accent-strong: #109157; --accent-soft: #e1f6e9; --purple: #ff5c7c; --pill-bg: #eef7f1;
+  --accent: #12a463; --accent-strong: #109157; --accent-text: var(--accent); --accent-soft: #e1f6e9; --purple: #ff5c7c; --pill-bg: #eef7f1;
   --rail-strip: #ffffff; --rail-ink: #7a8b80; --rail-active-bg: #e1f6e9; --rail-active-ink: #109157;
   --top-bg: #ffffff; --top-ink: #18261e; --top-muted: #6b7c71; --top-line: #e3ede6; --top-input: #f4f9f5;
   --board-bg: #fff0f3; --board-line: #ffd5de;
@@ -174,7 +200,7 @@
 :root[data-theme="neon"] {
   --bg: #07070d; --rail: #0c0c16; --surface: #11111d; --surface-2: #161626; --surface-3: #1c1c30;
   --ink: #f4f4ff; --muted: #a6a6c4; --faint: #6e6e8c; --line: #24243a; --line-2: #36365a;
-  --accent: #39ff88; --accent-strong: #0fae5c; --accent-ink: #03140a; --accent-soft: rgb(57 255 136 / .12);
+  --accent: #39ff88; --accent-strong: #0fae5c; --accent-ink: #03140a; --accent-text: var(--accent); --accent-soft: rgb(57 255 136 / .12);
   --purple: #ff2fa0; --purple-ink: #1a0010; --pill-bg: rgb(57 255 136 / .07);
   --rail-strip: #0c0c16; --rail-ink: #a6a6c4; --rail-active-bg: rgb(57 255 136 / .14); --rail-active-ink: #39ff88;
   --top-bg: rgb(7 7 13 / .85); --top-ink: #f4f4ff; --top-muted: #a6a6c4; --top-line: #24243a; --top-input: #161626;
@@ -255,10 +281,10 @@ svg { flex-shrink: 0; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
 .nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 7px 10px; color: var(--ink); font-size: .84rem; }
 .nav button:hover { background: var(--surface-2); }
-.nav button[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); font-weight: 700; }
+.nav button[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-text); font-weight: 700; }
 .nav .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav .n { font-size: .74rem; color: var(--muted); }
-.nav button[aria-pressed="true"] .n { color: var(--accent); }
+.nav button[aria-pressed="true"] .n { color: var(--accent-text); }
 .nav .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); margin: 0 5px; }
 .nav button[aria-pressed="true"] .dot { background: var(--accent); }
 .nav .hint { padding: 4px 10px; }
@@ -292,7 +318,7 @@ svg { flex-shrink: 0; }
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; }
 .seg button { width: 42px; height: 36px; display: grid; place-items: center; background: transparent; border: 0; color: var(--muted); }
 .seg button + button { border-left: 1px solid var(--line-2); }
-.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent); }
 .sec-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin: 0 0 12px; }
 .sec-title svg { color: var(--ink); }
 
@@ -302,7 +328,7 @@ svg { flex-shrink: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent; background: var(--accent); color: var(--accent-ink); font-weight: 700; white-space: nowrap; text-decoration: none; box-shadow: var(--glow); }
 .btn:hover { filter: brightness(1.08); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); box-shadow: none; }
-.btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent-text); filter: none; }
 .btn.danger { background: transparent; color: var(--danger); box-shadow: none; padding: 0 10px; }
 .btn.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); filter: none; }
 .btn.sm { height: 32px; padding: 0 12px; font-size: .8rem; border-radius: 9px; }
@@ -310,11 +336,11 @@ svg { flex-shrink: 0; }
 .btn.purple:hover { filter: brightness(1.06); }
 .btn.fav-on { color: var(--star-ink); border-color: var(--star); background: color-mix(in srgb, var(--star) 12%, transparent); }
 .ibtn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--muted); display: inline-grid; place-items: center; text-decoration: none; }
-.ibtn:hover { color: var(--accent); border-color: var(--accent); }
+.ibtn:hover { color: var(--accent-text); border-color: var(--accent); }
 .star { --fill: none; background: none; border: 0; padding: 4px; color: var(--muted); display: inline-grid; place-items: center; border-radius: 6px; }   /* --fill = ★の中の色（none で輪郭だけ） */
 .star:hover { color: var(--star); }
 .star[aria-pressed="true"] { --fill: currentColor; color: var(--star); }
-.linkish { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ============================================================
    ■ 9. ファイルの種類アイコン（DOC・XLS などの書類の形）
@@ -332,7 +358,7 @@ svg { flex-shrink: 0; }
 .ficon.sm.sym svg { width: 15px; height: 15px; }
 .ficon.lg { width: 40px; height: 48px; font-size: .62rem; padding-bottom: 8px; }
 .ficon.lg.sym { width: 42px; height: 42px; border-radius: 10px; padding: 0; }
-.ficon.plain { clip-path: none; border-radius: 11px; width: 40px; height: 40px; place-items: center; padding: 0; background: var(--accent-soft); color: var(--accent); }
+.ficon.plain { clip-path: none; border-radius: 11px; width: 40px; height: 40px; place-items: center; padding: 0; background: var(--accent-soft); color: var(--accent-text); }
 .ficon.plain::after { display: none; }
 
 /* ============================================================
@@ -358,7 +384,7 @@ svg { flex-shrink: 0; }
 .tbl { --cols: 52px minmax(0, 2.2fr) minmax(0, 1.35fr) minmax(0, 1.5fr) minmax(0, 1.05fr) 70px 40px; }
 .thead { height: 44px; font-size: .76rem; color: var(--muted); border-bottom: 1px solid var(--line); }
 .thead .th-sort { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 4px 0; color: inherit; font-size: inherit; }
-.thead .th-sort:hover, .thead .th-sort.on { color: var(--accent); }
+.thead .th-sort:hover, .thead .th-sort.on { color: var(--accent-text); }
 .thead .c-fav { text-align: center; }
 .thead .narrow { display: none; }
 .tbody { list-style: none; margin: 0; padding: 0; }
@@ -375,13 +401,13 @@ svg { flex-shrink: 0; }
 .c-chk { display: flex; align-items: center; gap: 2px; }
 .c-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .r-name { font-weight: 600; font-size: .86rem; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-a.r-name:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a.r-name:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .c-type, .c-date { font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .c-date { color: var(--ink); }
 .c-proj { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
 .c-fav { display: flex; justify-content: center; }
 .c-more button { width: 30px; height: 30px; border: 0; background: none; border-radius: 8px; color: var(--ink); display: grid; place-items: center; }
-.c-more button:hover { background: var(--surface-2); color: var(--accent); }
+.c-more button:hover { background: var(--surface-2); color: var(--accent-text); }
 .trow .detail { grid-column: 1 / -1; margin: 12px 0 12px 52px; }
 /* チェックボックス */
 .chk { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--line-2); border-radius: 4px; background: transparent; display: grid; place-items: center; cursor: pointer; }
@@ -396,12 +422,12 @@ a.r-name:hover { color: var(--accent); text-decoration: underline; text-underlin
 .mini-select { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 8px; font-size: .8rem; color: var(--ink); }
 .pager { display: inline-flex; gap: 4px; }
 .pager button { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: .8rem; }
-.pager button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
-.pager button[aria-current="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.pager button:hover:not(:disabled) { color: var(--accent-text); border-color: var(--accent); }
+.pager button[aria-current="true"] { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 .pager button:disabled { opacity: .4; cursor: default; }
 /* まとめて操作（チェックしたとき） */
 .bulkbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: .82rem; }
-.bulkbar b { color: var(--accent); margin-right: 6px; }
+.bulkbar b { color: var(--accent-text); margin-right: 6px; }
 .bulkbar .btn { height: 30px; font-size: .78rem; padding: 0 10px; }
 
 /* ============================================================
@@ -411,7 +437,7 @@ a.r-name:hover { color: var(--accent); text-decoration: underline; text-underlin
 .pill.p { --pc: var(--p1); color: var(--pc); border-color: color-mix(in srgb, var(--pc) 60%, transparent); background: color-mix(in srgb, var(--pc) 12%, transparent); }   /* プロジェクト（色はテーマの --p1〜--p6） */
 .pill.g { color: var(--ink); background: var(--surface-2); }   /* グループ（業務） */
 .pill.c { color: var(--muted); background: var(--surface-2); } /* 共通 */
-.pill.tag { color: var(--accent); }
+.pill.tag { color: var(--accent-text); }
 .r-stat { font-size: .7rem; color: var(--faint); }
 
 /* ============================================================
@@ -452,7 +478,7 @@ a.r-name:hover { color: var(--accent); text-decoration: underline; text-underlin
    ■ 15. 資料が無いとき・見つからないときの表示
    ============================================================ */
 .empty { padding: 56px 20px; text-align: center; color: var(--muted); }
-.empty .big { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.empty .big { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
 .empty h4 { font-family: var(--font-display); color: var(--ink); font-size: 1.05rem; margin: 0 0 6px; }
 .empty p { margin: 0 0 16px; font-size: .86rem; }
 .empty .btn { margin: 0 4px; }
@@ -461,7 +487,7 @@ a.r-name:hover { color: var(--accent); text-decoration: underline; text-underlin
    ■ 16. 並べ替え（⋮⋮ のつまみ・ドラッグ中の表示）
    ============================================================ */
 .grip { width: 18px; height: 30px; border: 0; background: none; color: var(--faint); cursor: grab; touch-action: none; display: grid; place-items: center; border-radius: 6px; padding: 0; opacity: 0; }
-.grip:hover { background: var(--surface-2); color: var(--accent); }
+.grip:hover { background: var(--surface-2); color: var(--accent-text); }
 .trow:hover .grip, .trow.sel .grip, .card:hover .grip { opacity: 1; }
 @media (hover: none) { .grip { opacity: 1; } }
 .dragging { opacity: .4; }
@@ -547,7 +573,7 @@ dialog form { display: flex; flex-direction: column; }
 .field .sub { font-weight: 400; color: var(--faint); font-size: .74rem; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hint { font-size: .74rem; color: var(--faint); margin: 0; line-height: 1.6; }
-.hint a, .foot a, .d-head p a, .notice a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+.hint a, .foot a, .d-head p a, .notice a { color: var(--accent-text); font-weight: 700; text-underline-offset: 3px; }
 .notice a { color: inherit; }
 .err { color: var(--danger); font-size: .8rem; margin: -6px 0 0; }
 .preview { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-2); border-radius: 12px; max-height: 210px; overflow: auto; }
@@ -560,7 +586,7 @@ dialog form { display: flex; flex-direction: column; }
 .preview .ok { font-size: .7rem; color: var(--ok); }
 .choice { display: flex; flex-direction: column; gap: 4px; text-align: left; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 16px; color: var(--ink); }
 .choice:hover { border-color: var(--accent); }
-.choice b { color: var(--accent); }
+.choice b { color: var(--accent-text); }
 .choice span { font-size: .8rem; color: var(--muted); line-height: 1.6; }
 /* 選択ボタン（プロジェクト・業務）・お気に入り／ピン留めの切り替え */
 .chipset { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -572,8 +598,8 @@ dialog form { display: flex; flex-direction: column; }
 .favtoggle { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border: 1px solid var(--line-2); background: var(--surface-2); border-radius: 10px; padding: 7px 14px; color: var(--muted); font-size: .86rem; font-weight: 500; }
 .favtoggle[aria-pressed="true"] { border-color: var(--star); background: color-mix(in srgb, var(--star) 14%, transparent); color: var(--star-ink); }
 .favtoggle[aria-pressed="true"] svg { color: var(--star); }
-.pintoggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.pintoggle[aria-pressed="true"] svg { color: var(--accent); }
+.pintoggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.pintoggle[aria-pressed="true"] svg { color: var(--accent-text); }
 .kind-pick { display: flex; flex-wrap: wrap; gap: 6px; }
 .kind-pick button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface-2); border-radius: 999px; padding: 5px 14px; font-size: .84rem; color: var(--muted); font-weight: 500; }
 .kind-pick button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kc); }
@@ -589,8 +615,13 @@ dialog form { display: flex; flex-direction: column; }
 .menu .mi:hover { background: var(--surface-3); }
 .menu .mi svg { color: var(--muted); }
 .menu .mi.danger, .menu .mi.danger svg { color: var(--danger); }
-.menu .mi[aria-checked="true"] { color: var(--accent); font-weight: 700; }
+.menu .mi[aria-checked="true"] { color: var(--accent-text); font-weight: 700; }
 .menu .mi[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.icon-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin-top: 4px; }   /* アイコンを選ぶボタンの並び */
+.icon-pick button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 4px 6px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: .68rem; line-height: 1.2; }
+.icon-pick button:hover { border-color: var(--accent); color: var(--ink); }
+.icon-pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 700; box-shadow: 0 0 0 1px var(--accent); }
+.icon-pick .ficon.auto { background: var(--surface-3); color: var(--muted); }
 .menu .swatch { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }   /* 配色の見本 */
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; }
 .menu .mlabel { font-size: .68rem; letter-spacing: .08em; color: var(--faint); padding: 6px 10px 2px; font-weight: 700; }
@@ -708,6 +739,14 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
     <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></g></symbol>
     <symbol id="i-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5h6v6M19.5 4.5 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.9 4.9L21 13l-2 2-1.6-1.6a4 4 0 0 1-4.9-4.9L6 15l-2 3 2 2 3-2 6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.7 3.2a4 4 0 0 1 5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></g></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></g></symbol>
   </defs>
 </svg>
@@ -873,6 +912,9 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
       <label class="field">グループ（任意）
         <input type="text" id="a-group" list="group-list" placeholder="例: 経理 / 営業 / 案件A">
       </label>
+      <div class="field">アイコン <span class="sub">― 「自動」はファイルの種類から決めます（まとめて追加したときは全件に同じアイコン）</span>
+        <div class="icon-pick" id="a-icon" role="group" aria-label="アイコン"></div>
+      </div>
       <div class="field">使うプロジェクト <span class="sub" id="a-proj-hint"></span>
         <div class="chipset" id="a-proj"></div>
       </div>
@@ -900,6 +942,9 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
         <label class="field">グループ<input type="text" id="e-group" list="group-list" placeholder="例: 経理"></label>
       </div>
       <label class="field">タグ（スペース区切り）<input type="text" id="e-tags" placeholder="例: 月次 テンプレ"></label>
+      <div class="field">アイコン <span class="sub">― 「自動」はファイルの種類から決めます</span>
+        <div class="icon-pick" id="e-icon-pick" role="group" aria-label="アイコン"></div>
+      </div>
       <div class="field">使うプロジェクト <span class="sub" id="e-proj-hint"></span>
         <div class="chipset" id="e-proj"></div>
       </div>
@@ -1157,25 +1202,57 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
     const m = /\.([a-z0-9]{1,6})$/i.exec(base);
     let ext = m ? m[1].toLowerCase() : "";
     const isDir = kind === "file" && (!ext || /[\\/]$/.test(s));
-    if (kind === "web" && !/\.(pdf|xlsx?|xlsm|csv|docx?|pptx?)$/i.test(base)) ext = "";
+    if (kind === "web" && !/\.(pdf|xlsx?|xlsm|csv|docx?|pptx?|txt|md|zip|png|jpe?g|mp4)$/i.test(base)) ext = "";
     return { raw: s, kind, href, ext, isDir, base };
   }
-  // 種類の判定。label = 短い名前、ja = 表の「種別」列に出す名前
+  // アイコンの一覧（資料の追加・編集で選べる）。c = 色（■ 1. テーマの --t-○○）、svg = 絵、txt = 書類に書く文字
+  //   label = 短い名前、ja = 表の「種別」列に出す名前。新しいアイコンはここに1行足すと選べるようになります
+  const ICONS = {
+    browser:  { c: "--t-web",   svg: "i-globe",       label: "ブラウザ",   ja: "Webページ" },
+    tool:     { c: "--t-tool",  svg: "i-tool",        label: "ツール",     ja: "ツール" },
+    app:      { c: "--t-app",   svg: "i-bolt",        label: "アプリ",     ja: "アプリ" },
+    excel:    { c: "--t-xls",   txt: "XLS",           label: "Excel",      ja: "スプレッドシート" },
+    csv:      { c: "--t-xls",   txt: "CSV",           label: "CSV",        ja: "CSV" },
+    ppt:      { c: "--t-ppt",   txt: "PPT",           label: "PowerPoint", ja: "プレゼンテーション" },
+    word:     { c: "--t-doc",   txt: "DOC",           label: "Word",       ja: "ドキュメント" },
+    pdf:      { c: "--t-pdf",   txt: "PDF",           label: "PDF",        ja: "PDF" },
+    text:     { c: "--t-txt",   txt: "TXT",           label: "テキスト",   ja: "テキスト" },
+    md:       { c: "--t-md",    txt: "MD",            label: "Markdown",   ja: "Markdown" },
+    image:    { c: "--t-img",   svg: "i-image",       label: "画像",       ja: "画像" },
+    video:    { c: "--t-video", svg: "i-video",       label: "動画",       ja: "動画" },
+    zip:      { c: "--t-zip",   txt: "ZIP",           label: "ZIP",        ja: "圧縮ファイル" },
+    code:     { c: "--t-code",  svg: "i-code",        label: "コード",     ja: "プログラム" },
+    folder:   { c: "--t-dir",   svg: "i-folder-fill", label: "フォルダ",   ja: "フォルダ" },
+    mail:     { c: "--t-mail",  svg: "i-mail",        label: "メール",     ja: "メール" },
+    chat:     { c: "--t-chat",  svg: "i-chat",        label: "チャット",   ja: "チャット" },
+    calendar: { c: "--t-cal",   svg: "i-cal",         label: "カレンダー", ja: "カレンダー" }
+  };
+  // パスから種類を自動で判定（アイコンを「自動」にしているとき）
   function typeOf(p) {
-    if (p.isDir) return { c: "--t-dir", svg: "i-folder-fill", label: "フォルダ", ja: "フォルダ" };
+    if (p.isDir) return ICONS.folder;
     const e = p.ext;
-    if (e === "pdf") return { c: "--t-pdf", txt: "PDF", label: "PDF", ja: "PDF" };
-    if (/^(xlsx?|xlsm|csv|tsv)$/.test(e)) return { c: "--t-xls", txt: e === "csv" ? "CSV" : "XLS", label: "Excel", ja: "スプレッドシート" };
-    if (/^(docx?|rtf)$/.test(e)) return { c: "--t-doc", txt: "DOC", label: "Word", ja: "ドキュメント" };
-    if (/^pptx?$/.test(e)) return { c: "--t-ppt", txt: "PPT", label: "PowerPoint", ja: "プレゼンテーション" };
-    if (p.kind === "web") return { c: "--t-web", svg: "i-globe", label: "Web", ja: "Webページ" };
-    if (p.kind === "app") return { c: "--t-app", svg: "i-bolt", label: "アプリ", ja: "アプリ" };
+    if (e === "pdf") return ICONS.pdf;
+    if (/^(csv|tsv)$/.test(e)) return ICONS.csv;
+    if (/^(xlsx?|xlsm|xlsb|ods)$/.test(e)) return ICONS.excel;
+    if (/^(docx?|rtf|odt)$/.test(e)) return ICONS.word;
+    if (/^(pptx?|odp)$/.test(e)) return ICONS.ppt;
+    if (/^(txt|log|ini|cfg)$/.test(e)) return ICONS.text;
+    if (/^(md|markdown)$/.test(e)) return ICONS.md;
+    if (/^(png|jpe?g|gif|bmp|svg|webp|heic|tiff?)$/.test(e)) return ICONS.image;
+    if (/^(mp4|mov|avi|wmv|mkv|webm|m4v)$/.test(e)) return ICONS.video;
+    if (/^(zip|7z|rar|lzh|tar|gz)$/.test(e)) return ICONS.zip;
+    if (/^(html?|js|ts|py|json|xml|ya?ml|sql|bat|ps1|sh|css|vbs)$/.test(e)) return ICONS.code;
+    if (/^(exe|msi|lnk|app)$/.test(e)) return ICONS.app;
+    if (p.kind === "web") return ICONS.browser;
+    if (p.kind === "app") return ICONS.app;
     if (e) return { c: "--t-etc", txt: e.slice(0, 4).toUpperCase(), label: e.toUpperCase(), ja: e.toUpperCase() + " ファイル" };
     return { c: "--t-etc", txt: "?", label: "不明", ja: "不明" };
   }
-  // 種類アイコン。cls に "sm"（表）・"lg"（タイル）を指定すると大きさが変わる
-  function ficon(p, cls) {
-    const t = typeOf(p);
+  // 資料の種類：自分で選んだアイコン（it.icon）があればそれ、なければ自動判定
+  const itype = (it, p) => (it && it.icon && ICONS[it.icon]) || typeOf(p);
+  // 種類アイコン。cls に "sm"（表）・"lg"（タイル）を指定すると大きさが変わる。it を渡すと選んだアイコンを使う
+  function ficon(p, cls, it) {
+    const t = itype(it, p);
     return `<span class="ficon ${t.svg ? "sym " : ""}${cls || ""}" style="--c:var(${t.c})" title="${esc(t.label)}">${t.svg ? icon(t.svg, 20) : t.txt}</span>`;
   }
   const stripExt = (name) => name.replace(/\.[a-z0-9]{1,6}$/i, "") || name;
@@ -1215,6 +1292,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
       if (known.has(keyOf(target))) { dup++; continue; }
       known.add(keyOf(target));
       const it = makeItem(target, { group: (opts.group || "").trim(), note: opts.desc || "", projects: projs.slice(), fav: !!opts.fav });
+      if (opts.icon && ICONS[opts.icon]) it.icon = opts.icon;   // 選んだアイコン（自動なら付けない）
       if (name) it.name = name;
       items.push(it); added++;
     }
@@ -1328,7 +1406,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
   const gripBtn = (it) => `<button class="grip" type="button" data-grip title="ドラッグで並べ替え" aria-label="${esc(it.name)} を並べ替え">${icon("i-grip", 16)}</button>`;
 
   function detailHtml(it, p) {
-    const t = typeOf(p);
+    const t = itype(it, p);
     const desc = it.note
       ? `<p class="d-desc">${esc(it.note)}</p>`
       : `<p class="d-desc empty-desc">説明はまだありません。<button type="button" class="linkish" data-edit="${it.id}">説明を書く</button></p>`;
@@ -1418,7 +1496,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
       $("tiles").innerHTML = favs.slice().sort(byOrder).slice(0, CONFIG.quickMax).map((it) => {
         const p = parse(it.target);
         return `<div class="tile" data-id="${it.id}" data-peek="${it.id}">
-          <a class="tile-link" ${linkAttrs(it, p)}>${ficon(p, "lg")}<div style="min-width:0"><div class="t-name">${esc(it.name || p.base)}</div><div class="t-sub">${esc(it.group || typeOf(p).label)}</div></div></a>
+          <a class="tile-link" ${linkAttrs(it, p)}>${ficon(p, "lg", it)}<div style="min-width:0"><div class="t-name">${esc(it.name || p.base)}</div><div class="t-sub">${esc(it.group || itype(it, p).label)}</div></div></a>
           <div class="tile-tools">${gripBtn(it)}${starBtn(it)}</div></div>`;
       }).join("");
     }
@@ -1457,7 +1535,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
       list.innerHTML = `<ul class="cards">` + shown.map((it, idx) => {
         const p = parse(it.target);
         return `<li class="card${idx === sel ? " sel" : ""}" data-id="${it.id}">
-          <div class="c-top">${ficon(p, "lg")}<div class="c-tools">${manual ? gripBtn(it) : ""}${starBtn(it)}</div></div>
+          <div class="c-top">${ficon(p, "lg", it)}<div class="c-tools">${manual ? gripBtn(it) : ""}${starBtn(it)}</div></div>
           <div class="r-main"><a class="r-name" ${linkAttrs(it, p)}>${esc(it.name || p.base)}</a>
           <div class="r-path" title="${esc(it.target)}">${esc(it.target)}</div>
           ${it.note ? `<div class="r-desc">${esc(it.note.split(/\r?\n/)[0])}</div>` : ""}
@@ -1477,8 +1555,8 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
         const p = parse(it.target);
         return `<li class="trow${idx === sel ? " sel" : ""}" data-id="${it.id}">
           <span class="c-chk">${manual ? gripBtn(it) : ""}<input type="checkbox" class="chk" data-chk="${it.id}" ${checked.has(it.id) ? "checked" : ""} aria-label="${esc(it.name)} を選択"></span>
-          <span class="c-name">${ficon(p, "sm")}<a class="r-name" ${linkAttrs(it, p)} title="${esc(it.target)}">${esc(it.name || p.base)}</a></span>
-          <span class="c-type">${esc(typeOf(p).ja)}</span>
+          <span class="c-name">${ficon(p, "sm", it)}<a class="r-name" ${linkAttrs(it, p)} title="${esc(it.target)}">${esc(it.name || p.base)}</a></span>
+          <span class="c-type">${esc(itype(it, p).ja)}</span>
           <span class="c-proj">${projCell(it)}</span>
           <span class="c-date">${fmtWhen(itemTime(it))}</span>
           <span class="c-fav">${starBtn(it)}</span>
@@ -1650,8 +1728,8 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
       const dup = known.has(keyOf(target)) || seen.has(keyOf(target));
       seen.add(keyOf(target));
       if (!dup) fresh++;
-      return `<li>${ficon(p)}<div style="min-width:0"><div class="pn">${esc(name || stripExt(p.base))}</div><div class="pp">${esc(target)}</div></div>
-        ${dup ? `<span class="dup">登録済み</span>` : p.kind === "unknown" ? `<span class="dup">形式不明</span>` : `<span class="ok">${esc(typeOf(p).label)}</span>`}</li>`;
+      return `<li>${ficon(p, "", { icon: iconSel.a })}<div style="min-width:0"><div class="pn">${esc(name || stripExt(p.base))}</div><div class="pp">${esc(target)}</div></div>
+        ${dup ? `<span class="dup">登録済み</span>` : p.kind === "unknown" ? `<span class="dup">形式不明</span>` : `<span class="ok">${esc(itype({ icon: iconSel.a }, p).label)}</span>`}</li>`;
     }).join("");
     $("a-ok").textContent = fresh > 1 ? `${fresh} 件を追加する` : "追加する";
     $("a-desc-wrap").hidden = lines.length !== 1;
@@ -1663,6 +1741,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
     chipState.a = new Set(cur && filter !== "__common" ? [cur] : []);
     renderChips("a");
     $("a-fav").setAttribute("aria-pressed", filter === "__fav");
+    iconSel.a = ""; renderIconPick("a");
     renderPreview();
     openDialog($("add"));
     $("a-text").focus();
@@ -1675,7 +1754,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
     const before = items.length;
     const n = addMany(lines, {
       group: $("a-group").value, desc: $("a-desc-wrap").hidden ? "" : $("a-desc").value.trim(),
-      projects: [...chipState.a], fav: favOn("a")
+      projects: [...chipState.a], fav: favOn("a"), icon: iconSel.a
     });
     if (n === 1) { const id = items[before].id; sel = -2; renderKeep(id); }   // 1件だけ追加したときはその詳細をすぐ表示
   });
@@ -1683,10 +1762,29 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
   /* ============================================================
      ■ JS-12. 編集ダイアログ
      ============================================================ */
+  // アイコンの選択ボタン（追加 a・編集 e）。"" = 自動
+  const iconSel = { a: "", e: "" };
+  function renderIconPick(k) {
+    const box = $(k === "a" ? "a-icon" : "e-icon-pick");
+    const auto = `<button type="button" data-icon="" aria-pressed="${!iconSel[k]}" title="ファイルの種類から自動で決める"><span class="ficon sym sm auto">${icon("i-auto", 15)}</span>自動</button>`;
+    box.innerHTML = auto + Object.entries(ICONS).map(([key, t]) =>
+      `<button type="button" data-icon="${key}" aria-pressed="${iconSel[k] === key}"><span class="ficon ${t.svg ? "sym " : ""}sm" style="--c:var(${t.c})">${t.svg ? icon(t.svg, 15) : t.txt}</span>${esc(t.label)}</button>`).join("");
+  }
+  [["a", "a-icon"], ["e", "e-icon-pick"]].forEach(([k, id]) => $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("[data-icon]"); if (!b) return;
+    iconSel[k] = b.dataset.icon; renderIconPick(k);
+    if (k === "e") editHeadIcon();
+    else $("a-text").dispatchEvent(new Event("input"));   // 追加の一覧（プレビュー）を選んだアイコンで描き直す
+  }));
+  // 編集ダイアログ左上のアイコン（選んだアイコンをすぐ反映）
+  function editHeadIcon() {
+    const p = parse(clean($("e-target").value) || byId(editingId).target);
+    $("e-icon").outerHTML = ficon(p, "", { icon: iconSel.e }).replace('class="ficon ', 'id="e-icon" class="ficon ');
+  }
   function openEdit(it) {
     editingId = it.id;
-    const p = parse(it.target), t = typeOf(p);
-    $("e-icon").outerHTML = ficon(p).replace('class="ficon ', 'id="e-icon" class="ficon ');
+    const p = parse(it.target), t = itype(it, p);
+    iconSel.e = it.icon && ICONS[it.icon] ? it.icon : ""; renderIconPick("e"); editHeadIcon();
     $("e-sub").textContent = `${t.label} · ${it.opens || 0}回開いた` + (it.lastOpened ? ` · 最終 ${ago(it.lastOpened)}` : "");
     $("e-target").value = it.target; $("e-name").value = it.name; $("e-group").value = it.group;
     $("e-tags").value = (it.tags || []).join(" "); $("e-note").value = it.note;
@@ -1703,7 +1801,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
     Object.assign(it, {
       target, name: $("e-name").value.trim() || stripExt(parse(target).base), group: $("e-group").value.trim(),
       tags: $("e-tags").value.split(/[\s,、]+/).map((t) => t.replace(/^#/, "")).filter(Boolean), note: $("e-note").value.trim(),
-      projects: projs, fav: favOn("e"), updated: Date.now()
+      projects: projs, fav: favOn("e"), icon: iconSel.e, updated: Date.now()
     });
     save(); renderKeep(it.id); toast("保存しました");
   });
@@ -1902,7 +2000,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
     if (drag) return;
     const it = byId(tile.dataset.peek); if (!it) return;
     const p = parse(it.target), pk = $("peek");
-    pk.innerHTML = `<div class="pk-head">${ficon(p)}<div style="min-width:0"><div class="pk-name">${esc(it.name || p.base)}</div><div class="pk-type">${esc(typeOf(p).label)}${it.group ? " · " + esc(it.group) : ""}${it.projects.length ? " · " + esc(it.projects.join("、")) : ""}</div></div></div>
+    pk.innerHTML = `<div class="pk-head">${ficon(p, "", it)}<div style="min-width:0"><div class="pk-name">${esc(it.name || p.base)}</div><div class="pk-type">${esc(itype(it, p).label)}${it.group ? " · " + esc(it.group) : ""}${it.projects.length ? " · " + esc(it.projects.join("、")) : ""}</div></div></div>
       <p class="pk-desc${it.note ? "" : " none"}">${it.note ? esc(it.note) : "説明はまだありません"}</p>
       <div class="pk-path">${esc(it.target)}</div>`;
     const r = tile.getBoundingClientRect();
@@ -1955,6 +2053,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
         if (i.group) o.group = i.group;
         if ((i.tags || []).length) o.tags = i.tags;
         if (i.note) o.note = i.note;
+        if (i.icon) o.icon = i.icon;
         if (i.fav) o.fav = true;
         return o;
       });
@@ -1996,6 +2095,7 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
         projects: projs, fav: !!r.fav
       }, keepStats ? { opens: +r.opens || 0, lastOpened: +r.lastOpened || 0, created: +r.created || Date.now() } : {}));
       if (r.name) it.name = String(r.name);
+      if (r.icon && ICONS[r.icon]) it.icon = String(r.icon);
       items.push(it); n++;
     }
     return n;
@@ -2038,10 +2138,16 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
       ["進行管理表", "\\\\fileserver\\共有\\案件\\A社\\進行管理.xlsx", "進行", [], ["A社サイトリニューアル"], false, 7, "毎週月曜の定例前に更新。"],
       ["A社 案件フォルダ", "\\\\fileserver\\共有\\案件\\A社\\", "", [], ["A社サイトリニューアル"], false, 5, ""],
       ["面接評価シート", "\\\\fileserver\\共有\\人事\\採用2027\\面接評価シート.xlsx", "選考", [], ["採用2027"], true, 4, "面接官は面接後24時間以内に記入。"],
-      ["会社説明会資料", "\\\\fileserver\\共有\\人事\\採用2027\\会社説明会.pptx", "広報", [], ["採用2027"], false, 3, ""]
+      ["会社説明会資料", "\\\\fileserver\\共有\\人事\\採用2027\\会社説明会.pptx", "広報", [], ["採用2027"], false, 3, ""],
+      ["作業手順書", "C:\\Users\\you\\Documents\\手順書\\作業手順.md", "テンプレ", [], [], false, 2, "Markdown で書いた手順書。VS Code で開くと見やすい。"],
+      ["定例の議事録メモ", "\\\\fileserver\\共有\\案件\\A社\\議事録.txt", "進行", [], ["A社サイトリニューアル"], false, 1, ""],
+      ["勤怠ツール", "https://example.com/kintai", "", [], [], false, 6, "出退勤の打刻と休暇申請。", "tool"]
     ];
-    s.forEach(([name, target, group, tags, projs, fav, opens, note], i) =>
-      items.push(makeItem(target, { name, group, tags, projects: projs, fav, opens, note, lastOpened: Date.now() - i * 5400e3, created: Date.now() - i * 20 * 3600e3 })));
+    s.forEach(([name, target, group, tags, projs, fav, opens, note, ic], i) => {
+      const it = makeItem(target, { name, group, tags, projects: projs, fav, opens, note, lastOpened: Date.now() - i * 5400e3, created: Date.now() - i * 20 * 3600e3 });
+      if (ic) it.icon = ic;   // アイコンを選んだ例
+      items.push(it);
+    });
     const day = (d) => { const t = new Date(Date.now() + d * 86400e3), z = (x) => String(x).padStart(2, "0"); return `${t.getFullYear()}-${z(t.getMonth() + 1)}-${z(t.getDate())}`; };
     mergeNotes([
       { kind: "important", title: "客先へのメールは必ず上長をCCに入れる", body: "見積・契約に関わるメールは送信前にダブルチェック。\n添付ファイルはパスワード付きで送り、パスワードは別メールで。", pin: true },
@@ -2256,7 +2362,7 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
   // 画面の色（配色）。最初の色は <head> 内の小さなスクリプトで決めています
   // 選べる配色（[data-theme の値, 表示名, 見本の色1, 見本の色2]）。CSS の「配色のバリエーション」と合わせます
   const PALETTES = [
-    ["light", "フォレスト（濃い緑×ピンク）", "#1d5b3b", "#e04d6c"],
+    ["light", "フォレスト（濃い緑×蛍光グリーン×蛍光ピンク）", "#00e676", "#ff2d95"],
     ["sakura", "さくらミント（ピンク×ミント）", "#e0587c", "#23845a"],
     ["sage", "ローズセージ（くすみ緑×ローズ）", "#5d7f64", "#b8707f"],
     ["fresh", "フレッシュ（白×緑×コーラル）", "#12a463", "#ff5c7c"],
