@@ -11,7 +11,6 @@
      ここの値を変えると使い方ページ全体の色・フォントが変わります。
      ・メインの色を変える … 「メインカラー（青）」の --blue-○○ を変更
      ・ヘッダーの背景      … --hero（グラデーション）を変更
-     ・ダークモードの色    … この節の後半「ダークモード」を変更
      ・変更したらブラウザで再読み込み（F5。反映されなければ Ctrl+F5）
      ※ manual.html にも同じテーマがあります。揃えたいときは両方を同じ値にしてください。
    ============================================================ */
@@ -65,31 +64,6 @@
   --t-etc: #6b7c95;  /* その他 */
 
   color-scheme: light;
-}
-
-/* ============================================================
-   ダークモード（PC の設定がダークモードのときに使われる色）
-   下の2か所は同じ内容です。変えるときは両方変えてください。
-   ============================================================ */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
-    --accent: #5fd39a; --accent-soft: #163526; --blue-50: #0f2219; --star-ink: #f2c14e;
-    --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
-    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
-    --hero: linear-gradient(135deg, #07140d 0%, #123d27 50%, #1d5b3b 100%);
-    --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #070f1f; --surface: #0e1a30; --surface-2: #0b1528; --ink: #e6eefc; --muted: #9aabc6; --faint: #5f7190; --line: #1c2c48;
-  --accent: #5fd39a; --accent-soft: #163526; --blue-50: #0f2219; --star-ink: #f2c14e;
-  --warn-bg: #3a2c12; --warn-ink: #f3d08b; --danger: #ff7a80; --ok: #4fd18b;
-  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25); --shadow-lg: 0 12px 40px rgb(0 0 0 / .5);
-  --hero: linear-gradient(135deg, #07140d 0%, #123d27 50%, #1d5b3b 100%);
-  --t-pdf: #ff7b82; --t-xls: #4fd18b; --t-doc: #6fa0ff; --t-ppt: #ff9d5c; --t-web: #45cbe6; --t-dir: #f2c14e; --t-app: #a58cff; --t-etc: #9aabc6;
-  color-scheme: dark;
 }
 
 /* ============================================================
@@ -257,7 +231,7 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
       <h3>画面の見かた</h3>
       <ul>
-        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色</strong>を選べます：<strong>フォレスト</strong>（濃い緑×ピンク・最初はこれ）／<strong>さくらミント</strong>（ピンク×ミント）／<strong>ローズセージ</strong>（くすみ緑×ローズ）／<strong>フレッシュ</strong>（白×緑×コーラル）／<strong>ネオン</strong>（黒×蛍光グリーン×蛍光ピンク）／<strong>ポップ</strong>（白×黒い帯×蛍光色）／<strong>ダーク</strong>／<strong>PC の設定に合わせる</strong>。右上の ☀／🌙 ボタンでは、選んだ配色とダークを切り替えます。</li>
+        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色</strong>を選べます：<strong>フォレスト</strong>（濃い緑×ピンク・最初はこれ）／<strong>さくらミント</strong>（ピンク×ミント）／<strong>ローズセージ</strong>（くすみ緑×ローズ）／<strong>フレッシュ</strong>（白×緑×コーラル）／<strong>ネオン</strong>（黒×蛍光グリーン×蛍光ピンク）／<strong>ポップ</strong>（白×黒い帯×蛍光色）。選んだ配色は次に開いたときも残ります。</li>
         <li><strong>サイドバー</strong>：PROJECT（プロジェクトの切り替え）、ライブラリ（すべて・お気に入り・最近開いた）、グループ（業務）で絞り込みます。</li>
         <li><strong>中央</strong>：「資料一覧」の見出し、クイックアクセス（お気に入り）、資料の表。<strong>右の列</strong>が掲示板です。</li>
         <li>画面が狭いとき（タブレット・スマホ）は、掲示板が資料一覧の上に、サイドバーが上部に移動します。</li>
@@ -493,8 +467,8 @@ footer a { color: var(--accent); font-weight: 700; }
         <thead><tr><th>変えたいもの</th><th>場所（検索する見出し）</th></tr></thead>
         <tbody>
           <tr><td>配色のバリエーション（さくらミント・ローズセージ・フレッシュ・ネオン・ポップ）の色、新しい配色の追加</td><td><code>index.html</code> の <code>■ 1. テーマ</code> の「配色のバリエーション」と <code>■ JS-17</code> の <code>PALETTES</code></td></tr>
-          <tr><td>色（メインの緑・サブのピンク・背景・文字色など）、フォント、ダーク／ライトそれぞれの色</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
-          <tr><td>最初に表示する画面の色（ダーク／ライト）</td><td><code>index.html</code> の <code>&lt;head&gt;</code> 内の小さなスクリプトの <code>"light"</code>（<code>sakura</code> / <code>sage</code> / <code>fresh</code> / <code>neon</code> / <code>pop</code> / <code>dark</code> も可）</td></tr>
+          <tr><td>色（メインの緑・サブのピンク・背景・文字色など）、フォント</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
+          <tr><td>最初に表示する配色</td><td><code>index.html</code> の <code>&lt;head&gt;</code> 内の小さなスクリプトの <code>"light"</code>（<code>sakura</code> / <code>sage</code> / <code>fresh</code> / <code>neon</code> / <code>pop</code> も可）</td></tr>
           <tr><td>アイコンバー・サイドバー・掲示板の幅、表の列の幅など</td><td><code>index.html</code> の <code>■ 3. 画面の骨組み</code>、<code>■ 11. 資料の表</code>（<code>--cols</code>）</td></tr>
           <tr><td>各部品のデザイン</td><td><code>index.html</code> の <code>■ 2.</code>〜<code>■ 21.</code>（部品ごとに見出しがあります）</td></tr>
           <tr><td>掲示板のデザイン（種類ごとの色は <code>■ 1. テーマ</code> の <code>--k-○○</code>）</td><td><code>index.html</code> の <code>■ 17. 掲示板</code></td></tr>
@@ -506,10 +480,10 @@ footer a { color: var(--accent); font-weight: 700; }
       </table></div>
       <p>ファイルの先頭に、中身の目次（どこに何が書いてあるか）をコメントで載せています。</p>
       <h3>例：メインの色を青系にする</h3>
-      <p><code>index.html</code> の「■ 1. テーマ」の後半「ライトテーマ」（同じ内容が2か所）にある <code>--accent</code> などを次のように書き換えて保存し、ブラウザで再読み込みします。</p>
+      <p><code>index.html</code> の「■ 1. テーマ」の後半「フォレスト」にある <code>--accent</code> などを次のように書き換えて保存し、ブラウザで再読み込みします。</p>
 <pre>  --accent: #2f6fb0; --accent-strong: #2f6fb0; --accent-ink: #ffffff; --accent-soft: #e3eefa;
   --rail-strip: #1f4f80; --top-bg: #1f4f80; --glow: 0 4px 14px rgb(47 111 176 / .25);</pre>
-      <p>ダークの色は、「■ 1. テーマ」の前半（<code>:root { … }</code>）の「メインカラー」で変更します。説明書（manual.html）は読みやすさを優先して白い画面のままにしています。</p>
+      <p>さくらミントなどほかの配色は、その下の「配色のバリエーション」で配色ごとに変更します。説明書（manual.html）は読みやすさを優先して白い画面のままにしています。</p>
       <h3>変更するときの注意</h3>
       <ul>
         <li>変更が反映されないときは <kbd>Ctrl</kbd>+<kbd>F5</kbd>（Mac は <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>）で再読み込みしてください。</li>

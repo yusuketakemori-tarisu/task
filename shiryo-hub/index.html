@@ -5,7 +5,7 @@
 ------------------------------------------------------------
   このファイルの中身（上から順に）
     1) <style>  見た目（CSS）
-         ■ 1. テーマ（色・フォント）  ← 色を変えるならここ（ダーク／ライト）
+         ■ 1. テーマ（色・フォント）  ← 色を変えるならここ（配色のバリエーションもここ）
          ■ 2〜16. 骨組み・アイコンバー・サイドバー・検索バー・表・カード など
          ■ 17. 掲示板（右の列）
          ■ 18〜21. ダイアログ・メニュー・ヒント・画面が狭いときの調整
@@ -15,7 +15,7 @@
          ■ JS-1. 設定（件数・表示時間など）  ← 動きの数字を変えるならここ
          ■ JS-2〜15. 保存・パスの読み取り・描画・操作 など
          ■ JS-16. 掲示板（業務・プロジェクト別の表示）
-         ■ JS-17. メニュー・画面の色・表のチェックとページ切り替え
+         ■ JS-17. メニュー・画面の色（配色）・表のチェックとページ切り替え
   ・変更はメモ帳や VS Code などで開いて編集 → 保存 → ブラウザで F5。
   ・同じフォルダの hub-data.js（配布用データ）は無くても動きます。
   ・外部への通信はしません（フォントもPCに入っているものを使用）。
@@ -27,24 +27,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d5b3b">
 <title>資料ハブ</title>
-<!-- 画面の色を最初に決める（ちらつき防止）。"light" を "dark" にすると最初からダークになります -->
-<script>try { document.documentElement.dataset.theme = localStorage.getItem("shiryo-hub-v1:theme") || "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
+<!-- 画面の色（配色）を最初に決める（ちらつき防止）。"light"（フォレスト）を sakura / sage / fresh / neon / pop に変えると、最初からその配色になります -->
+<script>(function () { var d = "light", t = d; try { t = localStorage.getItem("shiryo-hub-v1:theme") || d; } catch (e) {} document.documentElement.dataset.theme = /^(light|sakura|sage|fresh|neon|pop)$/.test(t) ? t : d; })();</script>
 <style>
 /* ============================================================
    ■ 1. テーマ（色・フォント）  ★見た目を変えるときはまずここ
      ここの値を変えると資料ハブ全体の色・フォントが変わります。
      ・最初はライト「フォレスト」（緑×ピンク）。左下の ⚙ で
-       さくらミント／ローズセージ／フレッシュ／ネオン／ポップ／ダーク／PC の設定に合わせる、を選べます
-     ・メインの色（緑）  … ライトは後半「ライトテーマ」の --accent、ダークはすぐ下の --accent
+       さくらミント／ローズセージ／フレッシュ／ネオン／ポップ、を選べます
+     ・メインの色（緑）  … 後半「フォレスト」の --accent
      ・サブの色（ピンク）… --purple（掲示板の背景は --board-bg）
      ・左端のバー・上の検索バーの色 … --rail-strip / --top-bg
-     ・ライトの色          … この節の後半「ライトテーマ」を変更（同じ内容が2か所）
+     ・フォレストの色      … この節の後半「フォレスト」を変更
      ・変更したらブラウザで再読み込み（F5。反映されなければ Ctrl+F5）
      ※ manual.html は読みやすさ優先で白い画面のままです。
    ============================================================ */
 
 :root {
-  /* ---- 背景・文字・線（ダーク） ---- */
+  /* ---- 背景・文字・線（黒い画面の色。ネオンの土台として使います。ふだんの色は下の「フォレスト」） ---- */
   --bg: #07110c;          /* ページの背景 */
   --rail: #0a1610;        /* サイドバーの背景 */
   --surface: #0e1c15;     /* パネル・表の背景 */
@@ -109,9 +109,8 @@
 }
 
 /* ============================================================
-   ライトテーマ「フォレスト」（緑×ピンク。⚙ で「フォレスト」、または「PC の設定に合わせる」で PC がライトのとき）
-   下の2か所は同じ内容です。変えるときは両方変えてください。
-   ほかの配色（さくらミント・ローズセージ・フレッシュ）は、この下の「配色のバリエーション」で
+   配色「フォレスト」（緑×ピンク。標準の配色）
+   ほかの配色（さくらミント・ローズセージ・フレッシュ・ポップ）は、この下の「配色のバリエーション」で
    ここの値の一部を上書きしています。
    ============================================================ */
 :root[data-theme="light"], :root[data-theme="sakura"], :root[data-theme="sage"], :root[data-theme="fresh"], :root[data-theme="pop"] {
@@ -126,21 +125,6 @@
   --k-important: #d63a50; --k-caution: #c78800; --k-rule: #1f7a4d; --k-memo: #c2577a;
   --p1: #1f7a4d; --p2: #d0456a; --p3: #2f6fb0; --p4: #b86a10; --p5: #7a4fc0; --p6: #0e8a7e;
   color-scheme: light;
-}
-@media (prefers-color-scheme: light) {
-  :root[data-theme="auto"] {
-    --bg: #e7f3ea; --rail: #ffffff; --surface: #ffffff; --surface-2: #f3f9f4; --surface-3: #e8f4eb; --line: #dbe9df; --line-2: #c5dacb;
-    --ink: #14281c; --muted: #4d6455; --faint: #879a8d;
-    --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
-    --rail-strip: #1d5b3b; --rail-ink: #c4e0cc; --rail-active-bg: #d3ecd9; --rail-active-ink: #1d5b3b;
-    --top-bg: #1d5b3b; --top-ink: #ffffff; --top-muted: #b9d8c3; --top-line: #1d5b3b; --top-input: #ffffff;
-    --board-bg: #fdecef; --board-line: #f6d3db;
-    --star: #f2b01e; --star-ink: #9a6a00; --danger: #d63a50; --ok: #1f7a4d; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
-    --shadow: 0 1px 2px rgb(20 40 28 / .04), 0 4px 14px rgb(20 40 28 / .06); --shadow-lg: 0 16px 44px rgb(20 40 28 / .16); --glow: 0 4px 14px rgb(31 107 69 / .22);
-    --k-important: #d63a50; --k-caution: #c78800; --k-rule: #1f7a4d; --k-memo: #c2577a;
-    --p1: #1f7a4d; --p2: #d0456a; --p3: #2f6fb0; --p4: #b86a10; --p5: #7a4fc0; --p6: #0e8a7e;
-    color-scheme: light;
-  }
 }
 
 /* ============================================================
@@ -186,7 +170,7 @@
   --p1: #109157; --p2: #f0476b; --p3: #2f7fd0; --p4: #e07a10; --p5: #8a55d6; --p6: #0aa59a;
 }
 
-/* ネオン：黒い画面 × 蛍光グリーンと蛍光ピンク（光る感じ。ダークがベース） */
+/* ネオン：黒い画面 × 蛍光グリーンと蛍光ピンク（光る感じ） */
 :root[data-theme="neon"] {
   --bg: #07070d; --rail: #0c0c16; --surface: #11111d; --surface-2: #161626; --surface-3: #1c1c30;
   --ink: #f4f4ff; --muted: #a6a6c4; --faint: #6e6e8c; --line: #24243a; --line-2: #36365a;
@@ -293,8 +277,6 @@ svg { flex-shrink: 0; }
 .tbtn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-radius: 8px; padding: 7px 10px; font-size: .8rem; color: var(--top-ink); text-decoration: none; white-space: nowrap; }
 .tbtn:hover { background: color-mix(in srgb, var(--top-ink) 12%, transparent); }
 .tbtn svg { color: var(--top-muted); }
-.round-btn { width: 36px; height: 36px; margin-left: 8px; border-radius: 50%; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--top-ink) 30%, transparent); background: color-mix(in srgb, var(--top-ink) 10%, transparent); color: var(--top-ink); }
-.round-btn:hover { border-color: var(--top-ink); }
 
 /* ============================================================
    ■ 7. 見出し（「資料一覧」）と表示切り替え・追加ボタン
@@ -777,7 +759,6 @@ kbd { font-family: var(--font-mono); font-size: .68rem; border: 1px solid var(--
       <button class="tbtn" id="btn-export" type="button" title="書き出し（バックアップ・配布用）"><svg width="16" height="16"><use href="#i-down"/></svg><span>書き出し</span></button>
       <button class="tbtn" id="btn-import" type="button" title="読み込み"><svg width="16" height="16"><use href="#i-up"/></svg><span>読み込み</span></button>
       <input type="file" id="import-file" accept="application/json,.json" hidden>
-      <button class="round-btn" id="btn-theme" type="button" title="ダーク／ライトの切り替え" aria-label="ダーク／ライトの切り替え"></button>
     </div>
   </header>
 
@@ -2270,9 +2251,9 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
   });
 
   /* ============================================================
-     ■ JS-17. メニュー（⋯・⚙）・画面の色（ダーク／ライト）・表のチェックとページ切り替え
+     ■ JS-17. メニュー（⋯・⚙）・画面の色（配色）・表のチェックとページ切り替え
      ============================================================ */
-  // 画面の色。dark / light / auto（PC の設定に合わせる）。最初の色は <head> 内の小さなスクリプトで決めています
+  // 画面の色（配色）。最初の色は <head> 内の小さなスクリプトで決めています
   // 選べる配色（[data-theme の値, 表示名, 見本の色1, 見本の色2]）。CSS の「配色のバリエーション」と合わせます
   const PALETTES = [
     ["light", "フォレスト（濃い緑×ピンク）", "#1d5b3b", "#e04d6c"],
@@ -2282,14 +2263,11 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
     ["neon", "ネオン（黒×蛍光グリーン×蛍光ピンク）", "#39ff88", "#ff2fa0"],
     ["pop", "ポップ（白×蛍光グリーン×蛍光ピンク）", "#00d66b", "#ff1f8f"]
   ];
-  const effTheme = () => { const t = document.documentElement.dataset.theme; return t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t; };
   function setTheme(v) {
+    if (!PALETTES.some((p) => p[0] === v)) v = "light";   // 一覧にない値（以前のダークなど）はフォレストにする
     document.documentElement.dataset.theme = v; pref("theme", v);
-    if (PALETTES.some((p) => p[0] === v)) pref("palette", v);   // ☀/🌙 でライトに戻すときに使う
-    $("btn-theme").innerHTML = icon(/^(dark|neon)$/.test(effTheme()) ? "i-moon" : "i-sun", 17);
   }
-  setTheme(pref("theme") || document.documentElement.dataset.theme || "light");
-  $("btn-theme").addEventListener("click", () => setTheme(effTheme() === "dark" ? (pref("palette") || "light") : "dark"));
+  setTheme(pref("theme") || document.documentElement.dataset.theme);
 
   // メニューの表示（ボタンの下に出し、画面からはみ出さないようにする）
   let menuFor = null;
@@ -2318,8 +2296,6 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
     const th = pref("theme") || "light";
     showMenu(btn, `<div class="mlabel">画面の色</div>
       ${PALETTES.map(([v, label, c1, c2]) => `<button type="button" class="mi" data-m="theme:${v}" aria-checked="${th === v}"><span class="swatch" style="background:linear-gradient(135deg,${c1} 50%,${c2} 50%)"></span>${label}</button>`).join("")}
-      <button type="button" class="mi" data-m="theme:dark" aria-checked="${th === "dark"}">${icon("i-moon")}ダーク（緑×ピンク）</button>
-      <button type="button" class="mi" data-m="theme:auto" aria-checked="${th === "auto"}">${icon("i-gear")}PC の設定に合わせる</button>
       <hr><a class="mi" href="manual.html">${icon("i-info")}使い方・仕様書</a>`);
     const m = $("menu"), r = btn.getBoundingClientRect();   // アイコンバーの右横に出す
     m.style.left = (r.right + 8) + "px"; m.style.top = Math.max(8, r.bottom - m.offsetHeight) + "px";
