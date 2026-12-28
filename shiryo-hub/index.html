@@ -34,7 +34,7 @@
    ■ 1. テーマ（色・フォント）  ★見た目を変えるときはまずここ
      ここの値を変えると資料ハブ全体の色・フォントが変わります。
      ・最初はライト「フォレスト」（緑×ピンク）。左下の ⚙ で
-       さくらミント／ローズセージ／フレッシュ／ダーク／PC の設定に合わせる、を選べます
+       さくらミント／ローズセージ／フレッシュ／ネオン／ポップ／ダーク／PC の設定に合わせる、を選べます
      ・メインの色（緑）  … ライトは後半「ライトテーマ」の --accent、ダークはすぐ下の --accent
      ・サブの色（ピンク）… --purple（掲示板の背景は --board-bg）
      ・左端のバー・上の検索バーの色 … --rail-strip / --top-bg
@@ -114,7 +114,7 @@
    ほかの配色（さくらミント・ローズセージ・フレッシュ）は、この下の「配色のバリエーション」で
    ここの値の一部を上書きしています。
    ============================================================ */
-:root[data-theme="light"], :root[data-theme="sakura"], :root[data-theme="sage"], :root[data-theme="fresh"] {
+:root[data-theme="light"], :root[data-theme="sakura"], :root[data-theme="sage"], :root[data-theme="fresh"], :root[data-theme="pop"] {
   --bg: #e7f3ea; --rail: #ffffff; --surface: #ffffff; --surface-2: #f3f9f4; --surface-3: #e8f4eb; --line: #dbe9df; --line-2: #c5dacb;
   --ink: #14281c; --muted: #4d6455; --faint: #879a8d;
   --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
@@ -186,6 +186,36 @@
   --p1: #109157; --p2: #f0476b; --p3: #2f7fd0; --p4: #e07a10; --p5: #8a55d6; --p6: #0aa59a;
 }
 
+/* ネオン：黒い画面 × 蛍光グリーンと蛍光ピンク（光る感じ。ダークがベース） */
+:root[data-theme="neon"] {
+  --bg: #07070d; --rail: #0c0c16; --surface: #11111d; --surface-2: #161626; --surface-3: #1c1c30;
+  --ink: #f4f4ff; --muted: #a6a6c4; --faint: #6e6e8c; --line: #24243a; --line-2: #36365a;
+  --accent: #39ff88; --accent-strong: #0fae5c; --accent-ink: #03140a; --accent-soft: rgb(57 255 136 / .12);
+  --purple: #ff2fa0; --purple-ink: #1a0010; --pill-bg: rgb(57 255 136 / .07);
+  --rail-strip: #0c0c16; --rail-ink: #a6a6c4; --rail-active-bg: rgb(57 255 136 / .14); --rail-active-ink: #39ff88;
+  --top-bg: rgb(7 7 13 / .85); --top-ink: #f4f4ff; --top-muted: #a6a6c4; --top-line: #24243a; --top-input: #161626;
+  --board-bg: #160913; --board-line: #42163a;
+  --glow: 0 0 20px rgb(57 255 136 / .45); --logo-bg: linear-gradient(135deg, #39ff88, #ff2fa0); --logo-ink: #07070d;
+  --star: #faff3d; --star-ink: #faff3d; --danger: #ff3b6b;
+  --k-important: #ff3b6b; --k-caution: #faff3d; --k-rule: #39ff88; --k-memo: #ff7ad9;
+  --p1: #39ff88; --p2: #ff2fa0; --p3: #3ad7ff; --p4: #faff3d; --p5: #c07bff; --p6: #ff9a3a;
+  color-scheme: dark;
+}
+:root[data-theme="neon"] .btn.purple { box-shadow: 0 0 18px rgb(255 47 160 / .5); }          /* ピンクのボタンも光らせる */
+:root[data-theme="neon"] .board { box-shadow: 0 0 0 1px rgb(255 47 160 / .25), 0 0 32px rgb(255 47 160 / .12); }
+:root[data-theme="neon"] .trow.sel { box-shadow: 0 0 22px rgb(57 255 136 / .3); }
+/* ポップ：白い画面 × 黒い帯 × 蛍光グリーンと蛍光ピンク（明るく目立つ） */
+:root[data-theme="pop"] {
+  --bg: #f5fff8; --surface-2: #f3fbf6; --surface-3: #e6faee; --line: #def0e4; --line-2: #c4e3cf;
+  --ink: #101014; --muted: #52526a; --faint: #8e8ea4;
+  --accent: #00d66b; --accent-strong: #00a352; --accent-ink: #04210f; --accent-soft: #d9ffe8; --purple: #ff1f8f; --pill-bg: #ecfff3;
+  --rail-strip: #111118; --rail-ink: #c4c4d6; --rail-active-bg: #39ff88; --rail-active-ink: #07070d;
+  --top-bg: #111118; --top-ink: #ffffff; --top-muted: #a9a9c0; --top-line: #111118; --top-input: #ffffff;
+  --board-bg: #fff0f8; --board-line: #ffc6e4;
+  --glow: 0 4px 16px rgb(0 214 107 / .4); --logo-bg: linear-gradient(135deg, #39ff88, #ff2fa0); --logo-ink: #07070d;
+  --k-important: #f0204f; --k-caution: #c79a00; --k-rule: #00a352; --k-memo: #e0189a;
+  --p1: #00a352; --p2: #ff1f8f; --p3: #0a9fe0; --p4: #d97a00; --p5: #8a3df0; --p6: #00a8a0;
+}
 /* ============================================================
    ■ 2. 全体の基本設定
    ============================================================ */
@@ -2248,13 +2278,15 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
     ["light", "フォレスト（濃い緑×ピンク）", "#1d5b3b", "#e04d6c"],
     ["sakura", "さくらミント（ピンク×ミント）", "#e0587c", "#23845a"],
     ["sage", "ローズセージ（くすみ緑×ローズ）", "#5d7f64", "#b8707f"],
-    ["fresh", "フレッシュ（白×緑×コーラル）", "#12a463", "#ff5c7c"]
+    ["fresh", "フレッシュ（白×緑×コーラル）", "#12a463", "#ff5c7c"],
+    ["neon", "ネオン（黒×蛍光グリーン×蛍光ピンク）", "#39ff88", "#ff2fa0"],
+    ["pop", "ポップ（白×蛍光グリーン×蛍光ピンク）", "#00d66b", "#ff1f8f"]
   ];
   const effTheme = () => { const t = document.documentElement.dataset.theme; return t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t; };
   function setTheme(v) {
     document.documentElement.dataset.theme = v; pref("theme", v);
     if (PALETTES.some((p) => p[0] === v)) pref("palette", v);   // ☀/🌙 でライトに戻すときに使う
-    $("btn-theme").innerHTML = icon(effTheme() === "dark" ? "i-moon" : "i-sun", 17);
+    $("btn-theme").innerHTML = icon(/^(dark|neon)$/.test(effTheme()) ? "i-moon" : "i-sun", 17);
   }
   setTheme(pref("theme") || document.documentElement.dataset.theme || "light");
   $("btn-theme").addEventListener("click", () => setTheme(effTheme() === "dark" ? (pref("palette") || "light") : "dark"));
