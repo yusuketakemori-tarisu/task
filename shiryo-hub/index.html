@@ -33,8 +33,8 @@
 /* ============================================================
    ■ 1. テーマ（色・フォント）  ★見た目を変えるときはまずここ
      ここの値を変えると資料ハブ全体の色・フォントが変わります。
-     ・最初はライト（緑×ピンク）。画面右上の ☀ ボタンや左下の ⚙ で
-       ダーク／PC の設定に合わせる、に切り替えられます
+     ・最初はライト「フォレスト」（緑×ピンク）。左下の ⚙ で
+       さくらミント／ローズセージ／フレッシュ／ダーク／PC の設定に合わせる、を選べます
      ・メインの色（緑）  … ライトは後半「ライトテーマ」の --accent、ダークはすぐ下の --accent
      ・サブの色（ピンク）… --purple（掲示板の背景は --board-bg）
      ・左端のバー・上の検索バーの色 … --rail-strip / --top-bg
@@ -109,10 +109,12 @@
 }
 
 /* ============================================================
-   ライトテーマ（⚙ で「ライト」、または「PC の設定に合わせる」で PC がライトのとき）
+   ライトテーマ「フォレスト」（緑×ピンク。⚙ で「フォレスト」、または「PC の設定に合わせる」で PC がライトのとき）
    下の2か所は同じ内容です。変えるときは両方変えてください。
+   ほかの配色（さくらミント・ローズセージ・フレッシュ）は、この下の「配色のバリエーション」で
+   ここの値の一部を上書きしています。
    ============================================================ */
-:root[data-theme="light"] {
+:root[data-theme="light"], :root[data-theme="sakura"], :root[data-theme="sage"], :root[data-theme="fresh"] {
   --bg: #e7f3ea; --rail: #ffffff; --surface: #ffffff; --surface-2: #f3f9f4; --surface-3: #e8f4eb; --line: #dbe9df; --line-2: #c5dacb;
   --ink: #14281c; --muted: #4d6455; --faint: #879a8d;
   --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
@@ -142,6 +144,49 @@
 }
 
 /* ============================================================
+   配色のバリエーション（⚙ の「画面の色」で選べます）
+   上の「フォレスト」の値のうち、ここに書いたものだけが置き換わります。
+   新しい配色を作るときは、1つコピーして名前（data-theme="○○"）と色を変え、
+   JS-17 の PALETTES に1行足してください。
+   ============================================================ */
+/* さくらミント：ピンクの帯 × ミントのボタン（やわらかく明るい） */
+:root[data-theme="sakura"] {
+  --bg: #fff4f6; --surface-2: #fff9fa; --surface-3: #fdeef2; --line: #f6dfe5; --line-2: #ecc8d1;
+  --ink: #2b1a20; --muted: #6e5560; --faint: #a8919a;
+  --accent: #23845a; --accent-strong: #23845a; --accent-soft: #def3e8; --purple: #e0587c; --pill-bg: #fdeaef;
+  --rail-strip: #e0587c; --rail-ink: #ffe1e9; --rail-active-bg: #ffffff; --rail-active-ink: #d0456a;
+  --top-bg: #e0587c; --top-ink: #ffffff; --top-muted: #ffd3de; --top-line: #e0587c;
+  --board-bg: #e9f6ee; --board-line: #cfe8d9;
+  --glow: 0 4px 14px rgb(35 132 90 / .22); --logo-ink: #d0456a;
+  --k-rule: #23845a; --k-memo: #c2577a;
+  --p1: #23845a; --p2: #d0456a; --p3: #2f6fb0; --p4: #b86a10; --p5: #7a4fc0; --p6: #0e8a7e;
+}
+/* ローズセージ：くすんだ緑 × くすんだピンク（落ち着いた大人っぽい色） */
+:root[data-theme="sage"] {
+  --bg: #f5f1ec; --surface-2: #faf7f3; --surface-3: #f0ebe4; --line: #e8e1d8; --line-2: #d8cec2;
+  --ink: #2e2b28; --muted: #6d6660; --faint: #a39a92;
+  --accent: #5d7f64; --accent-strong: #5d7f64; --accent-soft: #e5eee5; --purple: #b8707f; --pill-bg: #f0ebe4;
+  --rail-strip: #5d7f64; --rail-ink: #e2ebe3; --rail-active-bg: #f5f1ec; --rail-active-ink: #4b6b52;
+  --top-bg: #fbf8f4; --top-ink: #2e2b28; --top-muted: #7a736c; --top-line: #e8e1d8; --top-input: #ffffff;
+  --board-bg: #f7e9eb; --board-line: #ebd2d7;
+  --glow: 0 4px 14px rgb(93 127 100 / .2); --logo-ink: #4b6b52;
+  --k-important: #b84a58; --k-caution: #b07d1a; --k-rule: #5d7f64; --k-memo: #a86677;
+  --p1: #5d7f64; --p2: #a86677; --p3: #5b7896; --p4: #a8743a; --p5: #7d6a9a; --p6: #4f8a84;
+}
+/* フレッシュ：白の帯 × あざやかな緑とコーラルピンク（すっきり元気） */
+:root[data-theme="fresh"] {
+  --bg: #f6faf7; --surface-2: #f4f9f5; --surface-3: #ebf6ee; --line: #e3ede6; --line-2: #cfe0d4;
+  --ink: #18261e; --muted: #5a6b61; --faint: #93a399;
+  --accent: #12a463; --accent-strong: #109157; --accent-soft: #e1f6e9; --purple: #ff5c7c; --pill-bg: #eef7f1;
+  --rail-strip: #ffffff; --rail-ink: #7a8b80; --rail-active-bg: #e1f6e9; --rail-active-ink: #109157;
+  --top-bg: #ffffff; --top-ink: #18261e; --top-muted: #6b7c71; --top-line: #e3ede6; --top-input: #f4f9f5;
+  --board-bg: #fff0f3; --board-line: #ffd5de;
+  --glow: 0 4px 14px rgb(18 164 99 / .25); --logo-bg: linear-gradient(135deg, #12a463, #0e8a52); --logo-ink: #ffffff;
+  --k-rule: #109157; --k-memo: #e0587c;
+  --p1: #109157; --p2: #f0476b; --p3: #2f7fd0; --p4: #e07a10; --p5: #8a55d6; --p6: #0aa59a;
+}
+
+/* ============================================================
    ■ 2. 全体の基本設定
    ============================================================ */
 * { box-sizing: border-box; }
@@ -168,7 +213,7 @@ svg { flex-shrink: 0; }
    ■ 4. 左端のアイコンバー
    ============================================================ */
 .rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 16px; background: var(--rail-strip); border-right: 1px solid var(--line); }
-.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--accent-strong); background: #fff; box-shadow: var(--glow); margin-bottom: 20px; }
+.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--logo-ink, var(--accent-strong)); background: var(--logo-bg, #fff); box-shadow: var(--glow); margin-bottom: 20px; }
 .rail-btn { width: 40px; height: 40px; border-radius: 11px; border: 1px solid transparent; background: none; color: var(--rail-ink); display: grid; place-items: center; }
 .rail-btn:hover { background: color-mix(in srgb, var(--rail-ink) 16%, transparent); color: var(--rail-ink); }
 .rail-btn[aria-current="true"] { color: var(--rail-active-ink); background: var(--rail-active-bg); border-color: transparent; }
@@ -534,6 +579,7 @@ dialog form { display: flex; flex-direction: column; }
 .menu .mi.danger, .menu .mi.danger svg { color: var(--danger); }
 .menu .mi[aria-checked="true"] { color: var(--accent); font-weight: 700; }
 .menu .mi[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+.menu .swatch { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }   /* 配色の見本 */
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; }
 .menu .mlabel { font-size: .68rem; letter-spacing: .08em; color: var(--faint); padding: 6px 10px 2px; font-weight: 700; }
 #peek { position: fixed; z-index: 20; width: 300px; max-width: calc(100vw - 32px); background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 14px 16px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
@@ -2197,13 +2243,21 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
      ■ JS-17. メニュー（⋯・⚙）・画面の色（ダーク／ライト）・表のチェックとページ切り替え
      ============================================================ */
   // 画面の色。dark / light / auto（PC の設定に合わせる）。最初の色は <head> 内の小さなスクリプトで決めています
+  // 選べる配色（[data-theme の値, 表示名, 見本の色1, 見本の色2]）。CSS の「配色のバリエーション」と合わせます
+  const PALETTES = [
+    ["light", "フォレスト（濃い緑×ピンク）", "#1d5b3b", "#e04d6c"],
+    ["sakura", "さくらミント（ピンク×ミント）", "#e0587c", "#23845a"],
+    ["sage", "ローズセージ（くすみ緑×ローズ）", "#5d7f64", "#b8707f"],
+    ["fresh", "フレッシュ（白×緑×コーラル）", "#12a463", "#ff5c7c"]
+  ];
   const effTheme = () => { const t = document.documentElement.dataset.theme; return t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t; };
   function setTheme(v) {
     document.documentElement.dataset.theme = v; pref("theme", v);
+    if (PALETTES.some((p) => p[0] === v)) pref("palette", v);   // ☀/🌙 でライトに戻すときに使う
     $("btn-theme").innerHTML = icon(effTheme() === "dark" ? "i-moon" : "i-sun", 17);
   }
   setTheme(pref("theme") || document.documentElement.dataset.theme || "light");
-  $("btn-theme").addEventListener("click", () => setTheme(effTheme() === "dark" ? "light" : "dark"));
+  $("btn-theme").addEventListener("click", () => setTheme(effTheme() === "dark" ? (pref("palette") || "light") : "dark"));
 
   // メニューの表示（ボタンの下に出し、画面からはみ出さないようにする）
   let menuFor = null;
@@ -2231,8 +2285,8 @@ ${notes.map((n) => { const o = { kind: n.kind, title: n.title }; if (n.body) o.b
   function settingsMenu(btn) {
     const th = pref("theme") || "light";
     showMenu(btn, `<div class="mlabel">画面の色</div>
-      <button type="button" class="mi" data-m="theme:dark" aria-checked="${th === "dark"}">${icon("i-moon")}ダーク</button>
-      <button type="button" class="mi" data-m="theme:light" aria-checked="${th === "light"}">${icon("i-sun")}ライト</button>
+      ${PALETTES.map(([v, label, c1, c2]) => `<button type="button" class="mi" data-m="theme:${v}" aria-checked="${th === v}"><span class="swatch" style="background:linear-gradient(135deg,${c1} 50%,${c2} 50%)"></span>${label}</button>`).join("")}
+      <button type="button" class="mi" data-m="theme:dark" aria-checked="${th === "dark"}">${icon("i-moon")}ダーク（緑×ピンク）</button>
       <button type="button" class="mi" data-m="theme:auto" aria-checked="${th === "auto"}">${icon("i-gear")}PC の設定に合わせる</button>
       <hr><a class="mi" href="manual.html">${icon("i-info")}使い方・仕様書</a>`);
     const m = $("menu"), r = btn.getBoundingClientRect();   // アイコンバーの右横に出す

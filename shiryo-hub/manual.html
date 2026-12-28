@@ -257,7 +257,7 @@ footer a { color: var(--accent); font-weight: 700; }
       </ul>
       <h3>画面の見かた</h3>
       <ul>
-        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色（ダーク・ライト・PC の設定に合わせる）</strong>を選べます。右上の ☀／🌙 ボタンでもライト⇔ダークを切り替えられます。最初はライト（緑×ピンク）で開きます。</li>
+        <li><strong>左端のアイコンバー</strong>：ホーム（すべて表示に戻る）／資料一覧／お気に入り／最近開いた／プロジェクトの追加・編集、いちばん下の ⚙ で<strong>画面の色</strong>を選べます：<strong>フォレスト</strong>（濃い緑×ピンク・最初はこれ）／<strong>さくらミント</strong>（ピンク×ミント）／<strong>ローズセージ</strong>（くすみ緑×ローズ）／<strong>フレッシュ</strong>（白×緑×コーラル）／<strong>ダーク</strong>／<strong>PC の設定に合わせる</strong>。右上の ☀／🌙 ボタンでは、選んだ配色とダークを切り替えます。</li>
         <li><strong>サイドバー</strong>：PROJECT（プロジェクトの切り替え）、ライブラリ（すべて・お気に入り・最近開いた）、グループ（業務）で絞り込みます。</li>
         <li><strong>中央</strong>：「資料一覧」の見出し、クイックアクセス（お気に入り）、資料の表。<strong>右の列</strong>が掲示板です。</li>
         <li>画面が狭いとき（タブレット・スマホ）は、掲示板が資料一覧の上に、サイドバーが上部に移動します。</li>
@@ -492,8 +492,9 @@ footer a { color: var(--accent); font-weight: 700; }
       <div class="table-wrap"><table>
         <thead><tr><th>変えたいもの</th><th>場所（検索する見出し）</th></tr></thead>
         <tbody>
+          <tr><td>配色のバリエーション（さくらミント・ローズセージ・フレッシュ）の色、新しい配色の追加</td><td><code>index.html</code> の <code>■ 1. テーマ</code> の「配色のバリエーション」と <code>■ JS-17</code> の <code>PALETTES</code></td></tr>
           <tr><td>色（メインの緑・サブのピンク・背景・文字色など）、フォント、ダーク／ライトそれぞれの色</td><td><code>index.html</code> の <code>■ 1. テーマ</code></td></tr>
-          <tr><td>最初に表示する画面の色（ダーク／ライト）</td><td><code>index.html</code> の <code>&lt;head&gt;</code> 内の小さなスクリプトの <code>"dark"</code></td></tr>
+          <tr><td>最初に表示する画面の色（ダーク／ライト）</td><td><code>index.html</code> の <code>&lt;head&gt;</code> 内の小さなスクリプトの <code>"light"</code>（<code>sakura</code> / <code>sage</code> / <code>fresh</code> / <code>dark</code> も可）</td></tr>
           <tr><td>アイコンバー・サイドバー・掲示板の幅、表の列の幅など</td><td><code>index.html</code> の <code>■ 3. 画面の骨組み</code>、<code>■ 11. 資料の表</code>（<code>--cols</code>）</td></tr>
           <tr><td>各部品のデザイン</td><td><code>index.html</code> の <code>■ 2.</code>〜<code>■ 21.</code>（部品ごとに見出しがあります）</td></tr>
           <tr><td>掲示板のデザイン（種類ごとの色は <code>■ 1. テーマ</code> の <code>--k-○○</code>）</td><td><code>index.html</code> の <code>■ 17. 掲示板</code></td></tr>
