@@ -25,7 +25,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1d5b3b">
 <title>資料ハブ</title>
 <!-- 画面の色を最初に決める（ちらつき防止）。"light" を "dark" にすると最初からダークになります -->
 <script>try { document.documentElement.dataset.theme = localStorage.getItem("shiryo-hub-v1:theme") || "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
@@ -33,9 +33,11 @@
 /* ============================================================
    ■ 1. テーマ（色・フォント）  ★見た目を変えるときはまずここ
      ここの値を変えると資料ハブ全体の色・フォントが変わります。
-     ・最初はライト（白い画面・メインは藍色）。画面右上の ☀ ボタンや左下の ⚙ で
+     ・最初はライト（緑×ピンク）。画面右上の ☀ ボタンや左下の ⚙ で
        ダーク／PC の設定に合わせる、に切り替えられます
-     ・メインの色（藍色）… ライトは後半「ライトテーマ」の --accent、ダークはすぐ下の --accent
+     ・メインの色（緑）  … ライトは後半「ライトテーマ」の --accent、ダークはすぐ下の --accent
+     ・サブの色（ピンク）… --purple（掲示板の背景は --board-bg）
+     ・左端のバー・上の検索バーの色 … --rail-strip / --top-bg
      ・ライトの色          … この節の後半「ライトテーマ」を変更（同じ内容が2か所）
      ・変更したらブラウザで再読み込み（F5。反映されなければ Ctrl+F5）
      ※ manual.html は読みやすさ優先で白い画面のままです。
@@ -43,23 +45,30 @@
 
 :root {
   /* ---- 背景・文字・線（ダーク） ---- */
-  --bg: #080a16;          /* ページの背景 */
-  --rail: #0a0f1b;        /* 左のアイコンバー・サイドバーの背景 */
-  --surface: #0e1526;     /* パネル・表・掲示板の背景 */
-  --surface-2: #121b2e;   /* 入力欄・タイルの背景 */
-  --surface-3: #172238;   /* マウスを乗せたときの背景 */
-  --ink: #e9eef8;         /* 本文の文字 */
-  --muted: #9ba7bd;       /* 補足の文字 */
-  --faint: #66738c;       /* さらに薄い文字（件数など） */
-  --line: #1d2940;        /* 区切り線 */
-  --line-2: #2a3853;      /* 枠線（入力欄・ボタン） */
+  --bg: #07110c;          /* ページの背景 */
+  --rail: #0a1610;        /* サイドバーの背景 */
+  --surface: #0e1c15;     /* パネル・表の背景 */
+  --surface-2: #12241a;   /* 入力欄・タイルの背景 */
+  --surface-3: #173022;   /* マウスを乗せたときの背景 */
+  --ink: #e8f3ec;         /* 本文の文字 */
+  --muted: #9cb5a7;       /* 補足の文字 */
+  --faint: #6a8576;       /* さらに薄い文字（件数など） */
+  --line: #1d3328;        /* 区切り線 */
+  --line-2: #2a463a;      /* 枠線（入力欄・ボタン） */
 
-  /* ---- メインカラー（藍色）とサブカラー（紫） ---- */
-  --accent: #8b8cff;      /* ボタン・選択中の色 */
-  --accent-strong: #5355f2; /* 選択中の行など、塗りつぶしに使う濃い色 */
-  --accent-ink: #11123a;  /* メインカラーのボタン上の文字色 */
-  --accent-soft: rgb(139 140 255 / .14);  /* 選択中の薄い背景 */
-  --purple: #b79bff;      /* 掲示板の「書き込む」など */
+  /* ---- メインカラー（緑）とサブカラー（ピンク） ---- */
+  --accent: #5fd39a;      /* ボタン・選択中の色 */
+  --accent-strong: #1f7a4d; /* 選択中の行など、塗りつぶしに使う濃い色 */
+  --accent-ink: #062615;  /* メインカラーのボタン上の文字色 */
+  --accent-soft: rgb(95 211 154 / .14);  /* 選択中の薄い背景 */
+  --purple: #ff8fab;      /* サブカラー（ピンク）：掲示板の「書き込む」など */
+  --purple-ink: #3a0a18;  /* ピンクのボタン上の文字色 */
+  --pill-bg: rgb(95 211 154 / .08);      /* ラベル（グループ・共通など）の背景 */
+
+  /* ---- 左端のアイコンバー・上の検索バー・掲示板の色 ---- */
+  --rail-strip: #0a1610;  --rail-ink: #9cb5a7;  --rail-active-bg: rgb(95 211 154 / .14);  --rail-active-ink: #5fd39a;
+  --top-bg: rgb(7 17 12 / .85);  --top-ink: #e8f3ec;  --top-muted: #9cb5a7;  --top-line: #1d3328;  --top-input: #12241a;
+  --board-bg: #1a1117;    --board-line: #3a2430;   /* 掲示板（ピンク系） */
 
   /* ---- お気に入り・状態の色 ---- */
   --star: #f6c544;  --star-ink: #f6c544;
@@ -70,7 +79,7 @@
   /* ---- 影 ---- */
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
   --shadow-lg: 0 16px 48px rgb(0 0 0 / .55);
-  --glow: 0 0 18px rgb(110 112 255 / .3);   /* メインカラーのボタンの光 */
+  --glow: 0 0 18px rgb(95 211 154 / .25);   /* メインカラーのボタンの光 */
 
   /* ---- フォント（PC に標準で入っているものだけを使用。Windows: 游ゴシック/メイリオ、Mac: ヒラギノ） ---- */
   --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
@@ -90,11 +99,11 @@
   /* ---- 掲示板の種類ごとの色 ---- */
   --k-important: #ff5d6c;  /* 重要 */
   --k-caution: #ffd23f;    /* 注意 */
-  --k-rule: #b79bff;       /* ルール */
-  --k-memo: #c9bcff;       /* メモ */
+  --k-rule: #5fd39a;       /* ルール */
+  --k-memo: #ff9fbf;       /* メモ */
 
   /* ---- プロジェクトの色（作った順に 1→6 を繰り返して使います） ---- */
-  --p1: #8b8cff; --p2: #b79bff; --p3: #4fd18b; --p4: #ffb45e; --p5: #ff8fb8; --p6: #7aa2ff;
+  --p1: #5fd39a; --p2: #ff8fab; --p3: #7ab8ff; --p4: #ffb45e; --p5: #c9a2ff; --p6: #4fd1c5;
 
   color-scheme: dark;
 }
@@ -104,24 +113,30 @@
    下の2か所は同じ内容です。変えるときは両方変えてください。
    ============================================================ */
 :root[data-theme="light"] {
-  --bg: #f6f7fb; --rail: #ffffff; --surface: #ffffff; --surface-2: #f6f7fb; --surface-3: #f1f2fa; --line: #e7e9f1; --line-2: #d9dce8;
-  --ink: #161a2e; --muted: #5b6178; --faint: #9095a9;
-  --accent: #3b3ee8; --accent-strong: #3b3ee8; --accent-ink: #ffffff; --accent-soft: #eceeff; --purple: #4f46e5;
-  --star: #f5b014; --star-ink: #9a6a00; --danger: #dc3545; --ok: #16a34a; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
-  --shadow: 0 1px 2px rgb(22 26 46 / .04), 0 4px 14px rgb(22 26 46 / .05); --shadow-lg: 0 16px 44px rgb(22 26 46 / .16); --glow: 0 4px 14px rgb(59 62 232 / .25);
-  --k-important: #dc3545; --k-caution: #c78800; --k-rule: #4f46e5; --k-memo: #7c75c9;
-  --p1: #3b3ee8; --p2: #7c3aed; --p3: #15803d; --p4: #c2410c; --p5: #be185d; --p6: #0369a1;
+  --bg: #e7f3ea; --rail: #ffffff; --surface: #ffffff; --surface-2: #f3f9f4; --surface-3: #e8f4eb; --line: #dbe9df; --line-2: #c5dacb;
+  --ink: #14281c; --muted: #4d6455; --faint: #879a8d;
+  --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
+  --rail-strip: #1d5b3b; --rail-ink: #c4e0cc; --rail-active-bg: #d3ecd9; --rail-active-ink: #1d5b3b;
+  --top-bg: #1d5b3b; --top-ink: #ffffff; --top-muted: #b9d8c3; --top-line: #1d5b3b; --top-input: #ffffff;
+  --board-bg: #fdecef; --board-line: #f6d3db;
+  --star: #f2b01e; --star-ink: #9a6a00; --danger: #d63a50; --ok: #1f7a4d; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+  --shadow: 0 1px 2px rgb(20 40 28 / .04), 0 4px 14px rgb(20 40 28 / .06); --shadow-lg: 0 16px 44px rgb(20 40 28 / .16); --glow: 0 4px 14px rgb(31 107 69 / .22);
+  --k-important: #d63a50; --k-caution: #c78800; --k-rule: #1f7a4d; --k-memo: #c2577a;
+  --p1: #1f7a4d; --p2: #d0456a; --p3: #2f6fb0; --p4: #b86a10; --p5: #7a4fc0; --p6: #0e8a7e;
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
   :root[data-theme="auto"] {
-    --bg: #f6f7fb; --rail: #ffffff; --surface: #ffffff; --surface-2: #f6f7fb; --surface-3: #f1f2fa; --line: #e7e9f1; --line-2: #d9dce8;
-    --ink: #161a2e; --muted: #5b6178; --faint: #9095a9;
-    --accent: #3b3ee8; --accent-strong: #3b3ee8; --accent-ink: #ffffff; --accent-soft: #eceeff; --purple: #4f46e5;
-    --star: #f5b014; --star-ink: #9a6a00; --danger: #dc3545; --ok: #16a34a; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
-    --shadow: 0 1px 2px rgb(22 26 46 / .04), 0 4px 14px rgb(22 26 46 / .05); --shadow-lg: 0 16px 44px rgb(22 26 46 / .16); --glow: 0 4px 14px rgb(59 62 232 / .25);
-    --k-important: #dc3545; --k-caution: #c78800; --k-rule: #4f46e5; --k-memo: #7c75c9;
-    --p1: #3b3ee8; --p2: #7c3aed; --p3: #15803d; --p4: #c2410c; --p5: #be185d; --p6: #0369a1;
+    --bg: #e7f3ea; --rail: #ffffff; --surface: #ffffff; --surface-2: #f3f9f4; --surface-3: #e8f4eb; --line: #dbe9df; --line-2: #c5dacb;
+    --ink: #14281c; --muted: #4d6455; --faint: #879a8d;
+    --accent: #1f6b45; --accent-strong: #1f6b45; --accent-ink: #ffffff; --accent-soft: #dcefe1; --purple: #e04d6c; --purple-ink: #ffffff; --pill-bg: #e3f1e6;
+    --rail-strip: #1d5b3b; --rail-ink: #c4e0cc; --rail-active-bg: #d3ecd9; --rail-active-ink: #1d5b3b;
+    --top-bg: #1d5b3b; --top-ink: #ffffff; --top-muted: #b9d8c3; --top-line: #1d5b3b; --top-input: #ffffff;
+    --board-bg: #fdecef; --board-line: #f6d3db;
+    --star: #f2b01e; --star-ink: #9a6a00; --danger: #d63a50; --ok: #1f7a4d; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+    --shadow: 0 1px 2px rgb(20 40 28 / .04), 0 4px 14px rgb(20 40 28 / .06); --shadow-lg: 0 16px 44px rgb(20 40 28 / .16); --glow: 0 4px 14px rgb(31 107 69 / .22);
+    --k-important: #d63a50; --k-caution: #c78800; --k-rule: #1f7a4d; --k-memo: #c2577a;
+    --p1: #1f7a4d; --p2: #d0456a; --p3: #2f6fb0; --p4: #b86a10; --p5: #7a4fc0; --p6: #0e8a7e;
     color-scheme: light;
   }
 }
@@ -152,11 +167,11 @@ svg { flex-shrink: 0; }
 /* ============================================================
    ■ 4. 左端のアイコンバー
    ============================================================ */
-.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 16px; background: var(--rail); border-right: 1px solid var(--line); }
-.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #6d70ff 0%, #3b3ee8 55%, #2a2cb8 100%); box-shadow: var(--glow); margin-bottom: 20px; }
-.rail-btn { width: 40px; height: 40px; border-radius: 11px; border: 1px solid transparent; background: none; color: var(--muted); display: grid; place-items: center; }
-.rail-btn:hover { background: var(--surface-2); color: var(--ink); }
-.rail-btn[aria-current="true"] { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: var(--glow); }
+.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 16px; background: var(--rail-strip); border-right: 1px solid var(--line); }
+.logo { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--accent-strong); background: #fff; box-shadow: var(--glow); margin-bottom: 20px; }
+.rail-btn { width: 40px; height: 40px; border-radius: 11px; border: 1px solid transparent; background: none; color: var(--rail-ink); display: grid; place-items: center; }
+.rail-btn:hover { background: color-mix(in srgb, var(--rail-ink) 16%, transparent); color: var(--rail-ink); }
+.rail-btn[aria-current="true"] { color: var(--rail-active-ink); background: var(--rail-active-bg); border-color: transparent; }
 .rail .spacer { flex: 1; }
 
 /* ============================================================
@@ -192,19 +207,19 @@ svg { flex-shrink: 0; }
 /* ============================================================
    ■ 6. 上の検索バーと右上のボタン
    ============================================================ */
-.topbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: var(--top-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--top-line); color: var(--top-ink); }
 .searchbox { position: relative; flex: 1; max-width: 560px; display: flex; align-items: center; }
 .searchbox svg.lead { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
-.searchbox input { width: 100%; height: 38px; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 0 40px 0 38px; font-size: .86rem; color: var(--ink); }
+.searchbox input { width: 100%; height: 38px; background: var(--top-input); border: 1px solid var(--line-2); border-radius: 10px; padding: 0 40px 0 38px; font-size: .86rem; color: var(--ink); }
 .searchbox input::placeholder { color: var(--faint); }
 .searchbox input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .searchbox .kbd-hint { position: absolute; right: 10px; }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 2px; }
-.tbtn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-radius: 8px; padding: 7px 10px; font-size: .8rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.tbtn:hover { background: var(--surface-2); }
-.tbtn svg { color: var(--muted); }
-.round-btn { width: 36px; height: 36px; margin-left: 8px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: radial-gradient(circle at 30% 30%, var(--surface-3), var(--surface-2)); color: var(--ink); }
-.round-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tbtn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-radius: 8px; padding: 7px 10px; font-size: .8rem; color: var(--top-ink); text-decoration: none; white-space: nowrap; }
+.tbtn:hover { background: color-mix(in srgb, var(--top-ink) 12%, transparent); }
+.tbtn svg { color: var(--top-muted); }
+.round-btn { width: 36px; height: 36px; margin-left: 8px; border-radius: 50%; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--top-ink) 30%, transparent); background: color-mix(in srgb, var(--top-ink) 10%, transparent); color: var(--top-ink); }
+.round-btn:hover { border-color: var(--top-ink); }
 
 /* ============================================================
    ■ 7. 見出し（「資料一覧」）と表示切り替え・追加ボタン
@@ -234,8 +249,8 @@ svg { flex-shrink: 0; }
 .btn.danger { background: transparent; color: var(--danger); box-shadow: none; padding: 0 10px; }
 .btn.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); filter: none; }
 .btn.sm { height: 32px; padding: 0 12px; font-size: .8rem; border-radius: 9px; }
-.btn.purple { background: transparent; color: var(--purple); border-color: color-mix(in srgb, var(--purple) 70%, transparent); box-shadow: none; }
-.btn.purple:hover { background: color-mix(in srgb, var(--purple) 12%, transparent); filter: none; }
+.btn.purple { background: var(--purple); color: var(--purple-ink, #fff); border-color: var(--purple); box-shadow: none; }
+.btn.purple:hover { filter: brightness(1.06); }
 .btn.fav-on { color: var(--star-ink); border-color: var(--star); background: color-mix(in srgb, var(--star) 12%, transparent); }
 .ibtn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--muted); display: inline-grid; place-items: center; text-decoration: none; }
 .ibtn:hover { color: var(--accent); border-color: var(--accent); }
@@ -335,7 +350,7 @@ a.r-name:hover { color: var(--accent); text-decoration: underline; text-underlin
 /* ============================================================
    ■ 12. ラベル（プロジェクト・グループ・タグ）
    ============================================================ */
-.pill { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; font-size: .7rem; line-height: 1.6; padding: 1px 9px; border-radius: 999px; background: transparent; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; font-size: .7rem; line-height: 1.6; padding: 1px 9px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pill.p { --pc: var(--p1); color: var(--pc); border-color: color-mix(in srgb, var(--pc) 60%, transparent); background: color-mix(in srgb, var(--pc) 12%, transparent); }   /* プロジェクト（色はテーマの --p1〜--p6） */
 .pill.g { color: var(--ink); background: var(--surface-2); }   /* グループ（業務） */
 .pill.c { color: var(--muted); background: var(--surface-2); } /* 共通 */
@@ -404,23 +419,23 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
    ■ 17. 掲示板（右の列）
      種類ごとの色は ■ 1. テーマ の --k-○○ で変更できます。
    ============================================================ */
-.board { position: sticky; top: 82px; max-height: calc(100vh - 102px); display: flex; flex-direction: column; overflow: hidden; }   /* 82px = 上の検索バーの高さ＋余白 */
-.board-head { display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--line); }
+.board { background: var(--board-bg); border-color: var(--board-line); position: sticky; top: 82px; max-height: calc(100vh - 102px); display: flex; flex-direction: column; overflow: hidden; }   /* 82px = 上の検索バーの高さ＋余白 */
+.board-head { display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--board-line); }
 .board-head h2 { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; margin: 0; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; white-space: nowrap; }
 .board-head h2 .n { font-size: .86rem; font-weight: 500; color: var(--muted); }
 #board-toggle { width: 30px; height: 30px; }
 #board-toggle svg { transition: transform .2s; }
 .board.collapsed #board-toggle svg { transform: rotate(180deg); }
 .board.collapsed .board-filter, .board.collapsed .notes, .board.collapsed .board-more, .board.collapsed .board-empty { display: none !important; }
-.board-filter { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.board-filter { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--board-line); }
 .board-filter label { display: flex; align-items: center; gap: 8px; font-size: .74rem; color: var(--muted); white-space: nowrap; }
 .board-filter select { flex: 1; min-width: 0; }
 .board-sum { display: flex; gap: 6px; flex-wrap: wrap; }
 .board-sum:empty { display: none; }
 .ksum { --kc: var(--k-memo); font-size: .68rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: var(--kc); background: color-mix(in srgb, var(--kc) 14%, transparent); }
 .notes { list-style: none; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: thin; flex: 1; }
-.note-card { --kc: var(--k-memo); position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); cursor: pointer; min-width: 0; }
-.note-card:hover { background: var(--surface-3); }
+.note-card { --kc: var(--k-memo); position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--board-line); cursor: pointer; min-width: 0; }
+.note-card:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .note-card:focus-visible { outline: 2px solid var(--kc); outline-offset: -2px; }
 .k-important { --kc: var(--k-important); }
 .k-caution { --kc: var(--k-caution); }
@@ -446,7 +461,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
 .note-card.open .n-body { display: block; color: var(--ink); }
 .n-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .note-card.expired { opacity: .5; }
-.board-more { display: block; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); color: var(--accent); font-size: .8rem; font-weight: 700; padding: 10px; }
+.board-more { display: block; width: 100%; background: none; border: 0; border-top: 1px solid var(--board-line); color: var(--purple); font-size: .8rem; font-weight: 700; padding: 10px; }
 .board-more:hover { background: var(--surface-3); }
 .board-empty { padding: 16px; }
 .board-empty > div { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 1.5px dashed var(--line-2); border-radius: 12px; padding: 18px 14px; color: var(--muted); font-size: .8rem; }
